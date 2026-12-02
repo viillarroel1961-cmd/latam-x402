@@ -1,38 +1,38 @@
 {
   "ecosystem": "latam-x402",
   "version": "1.0.0",
-  "updated_at_utc": "2026-12-01T16:02:39.891Z",
+  "updated_at_utc": "2026-12-02T13:52:23.657Z",
   "fx_venezuela": {
-    "date": "2026-12-01",
-    "usd_bcv": 930.0032,
-    "eur_bcv": 1012.5131,
-    "usd_paralelo": 1070.1967,
-    "usdt_p2p_buy": 1063.5,
-    "usdt_p2p_sell": 1069,
-    "usdt_p2p_mid": 1066.25,
-    "spread_vs_bcv_pct": 14.65,
-    "eur_usd_implied": 1.0887
+    "date": "2026-12-02",
+    "usd_bcv": 932.0864,
+    "eur_bcv": 1012.2924,
+    "usd_paralelo": 1065.6735,
+    "usdt_p2p_buy": 1067,
+    "usdt_p2p_sell": 1071,
+    "usdt_p2p_mid": 1069,
+    "spread_vs_bcv_pct": 14.69,
+    "eur_usd_implied": 1.086
   },
   "bvc_caracas": {
     "index": null,
     "coverage": {
       "catalog_total": 38,
-      "live_quotes": 28,
+      "live_quotes": 30,
       "priced_total": 33
     },
     "top_movers": [
       {
-        "ticker": "ICP.B",
-        "name": "Inversiones Crecepymes (B)",
-        "price_ves": 92.24,
-        "change_abs_ves": -23.06,
-        "change_pct": -20,
-        "volume_shares": 403,
-        "turnover_ves": 39805.32,
-        "turnover_usd_bcv": 42.8,
-        "price_usd_bcv": 0.099182,
-        "price_usd_p2p": 0.086509,
-        "last_trade_time": "11:47:29",
+        "ticker": "CCR",
+        "name": "Ceramica Carabobo",
+        "price_ves": 10740,
+        "change_abs_ves": 1782.34,
+        "change_pct": 19.9,
+        "volume_shares": 3,
+        "turnover_ves": 32220,
+        "turnover_usd_bcv": 34.57,
+        "price_usd_bcv": 11.522537,
+        "price_usd_p2p": 10.046773,
+        "last_trade_time": "09:35:34",
         "status": "live"
       },
       {
@@ -41,96 +41,96 @@
         "price_ves": 2815,
         "change_abs_ves": 465,
         "change_pct": 19.79,
-        "volume_shares": 23,
-        "turnover_ves": 64133.2,
-        "turnover_usd_bcv": 68.96,
-        "price_usd_bcv": 3.026871,
-        "price_usd_p2p": 2.640094,
-        "last_trade_time": "11:49:01",
+        "volume_shares": 3,
+        "turnover_ves": 8445,
+        "turnover_usd_bcv": 9.06,
+        "price_usd_bcv": 3.020106,
+        "price_usd_p2p": 2.633302,
+        "last_trade_time": "09:24:07",
         "status": "live"
       },
       {
         "ticker": "MTC.B",
         "name": "Montesco Capital Global (B)",
-        "price_ves": 160,
-        "change_abs_ves": 26,
+        "price_ves": 159.99,
+        "change_abs_ves": 25.99,
         "change_pct": 19.4,
-        "volume_shares": 41922,
-        "turnover_ves": 7706761.45,
-        "turnover_usd_bcv": 8286.81,
-        "price_usd_bcv": 0.172042,
-        "price_usd_p2p": 0.150059,
-        "last_trade_time": "11:58:08",
+        "volume_shares": 570,
+        "turnover_ves": 91094.55,
+        "turnover_usd_bcv": 97.73,
+        "price_usd_bcv": 0.171647,
+        "price_usd_p2p": 0.149663,
+        "last_trade_time": "09:35:34",
         "status": "live"
       },
       {
-        "ticker": "PCP.B",
-        "name": "Fondo Petrolia (B)",
-        "price_ves": 209.99,
-        "change_abs_ves": 19.99,
-        "change_pct": 10.52,
-        "volume_shares": 16706,
-        "turnover_ves": 3349939.43,
-        "turnover_usd_bcv": 3602.07,
-        "price_usd_bcv": 0.225795,
-        "price_usd_p2p": 0.196943,
-        "last_trade_time": "12:01:14",
+        "ticker": "FNC",
+        "name": "Fabrica Nacional de Cementos",
+        "price_ves": 3500,
+        "change_abs_ves": 500,
+        "change_pct": 16.67,
+        "volume_shares": 35,
+        "turnover_ves": 120000,
+        "turnover_usd_bcv": 128.74,
+        "price_usd_bcv": 3.755017,
+        "price_usd_p2p": 3.274088,
+        "last_trade_time": "09:20:38",
         "status": "live"
       },
       {
-        "ticker": "DOM",
-        "name": "Dominguez & Cia",
-        "price_ves": 1170,
-        "change_abs_ves": 85,
-        "change_pct": 7.83,
-        "volume_shares": 1088,
-        "turnover_ves": 1255730.2,
-        "turnover_usd_bcv": 1350.24,
-        "price_usd_bcv": 1.25806,
-        "price_usd_p2p": 1.097304,
-        "last_trade_time": "11:57:52",
+        "ticker": "EFE",
+        "name": "Productos EFE",
+        "price_ves": 248,
+        "change_abs_ves": 33,
+        "change_pct": 15.35,
+        "volume_shares": 1330,
+        "turnover_ves": 297878.3,
+        "turnover_usd_bcv": 319.58,
+        "price_usd_bcv": 0.26607,
+        "price_usd_p2p": 0.231993,
+        "last_trade_time": "09:41:46",
         "status": "live"
       },
       {
-        "ticker": "PGR",
-        "name": "Proagro",
-        "price_ves": 180.99,
-        "change_abs_ves": 9.99,
-        "change_pct": 5.84,
-        "volume_shares": 1477,
-        "turnover_ves": 269381.3,
-        "turnover_usd_bcv": 289.66,
-        "price_usd_bcv": 0.194612,
-        "price_usd_p2p": 0.169744,
-        "last_trade_time": "12:00:39",
+        "ticker": "IVC.A",
+        "name": "Invaca Inmuebles (A)",
+        "price_ves": 1598,
+        "change_abs_ves": 198,
+        "change_pct": 14.14,
+        "volume_shares": 1,
+        "turnover_ves": 1598,
+        "turnover_usd_bcv": 1.71,
+        "price_usd_bcv": 1.714433,
+        "price_usd_p2p": 1.494855,
+        "last_trade_time": "09:13:09",
         "status": "live"
       },
       {
-        "ticker": "SVS",
-        "name": "Sivensa",
-        "price_ves": 1589,
-        "change_abs_ves": 85,
-        "change_pct": 5.65,
-        "volume_shares": 1906,
-        "turnover_ves": 2869411.31,
-        "turnover_usd_bcv": 3085.38,
-        "price_usd_bcv": 1.708596,
-        "price_usd_p2p": 1.49027,
-        "last_trade_time": "11:39:24",
+        "ticker": "ICP.B",
+        "name": "Inversiones Crecepymes (B)",
+        "price_ves": 100,
+        "change_abs_ves": -15.3,
+        "change_pct": -13.27,
+        "volume_shares": 131,
+        "turnover_ves": 12915.2,
+        "turnover_usd_bcv": 13.86,
+        "price_usd_bcv": 0.107286,
+        "price_usd_p2p": 0.093545,
+        "last_trade_time": "09:24:41",
         "status": "live"
       },
       {
-        "ticker": "ENV",
-        "name": "Envases Venezolanos",
-        "price_ves": 1245.68,
-        "change_abs_ves": 45.68,
-        "change_pct": 3.81,
-        "volume_shares": 258,
-        "turnover_ves": 322594.44,
-        "turnover_usd_bcv": 346.87,
-        "price_usd_bcv": 1.339436,
-        "price_usd_p2p": 1.168281,
-        "last_trade_time": "12:00:17",
+        "ticker": "BVL",
+        "name": "Banco de Venezuela",
+        "price_ves": 2219.99,
+        "change_abs_ves": 220.99,
+        "change_pct": 11.06,
+        "volume_shares": 77,
+        "turnover_ves": 161555.27,
+        "turnover_usd_bcv": 173.33,
+        "price_usd_bcv": 2.381743,
+        "price_usd_p2p": 2.076698,
+        "last_trade_time": "09:44:10",
         "status": "live"
       }
     ],
@@ -139,14 +139,14 @@
         "ticker": "ABC.A",
         "name": "Banco del Caribe (A)",
         "price_ves": 2789,
-        "change_abs_ves": 94,
-        "change_pct": 3.49,
-        "volume_shares": 1270,
-        "turnover_ves": 3413281,
-        "turnover_usd_bcv": 3670.18,
-        "price_usd_bcv": 2.998914,
-        "price_usd_p2p": 2.615709,
-        "last_trade_time": "11:55:43",
+        "change_abs_ves": 14,
+        "change_pct": 0.5,
+        "volume_shares": 74,
+        "turnover_ves": 205475,
+        "turnover_usd_bcv": 220.45,
+        "price_usd_bcv": 2.992212,
+        "price_usd_p2p": 2.60898,
+        "last_trade_time": "09:35:33",
         "status": "live"
       },
       {
@@ -157,95 +157,95 @@
         "change_pct": 0,
         "volume_shares": 16,
         "turnover_ves": 20805,
-        "turnover_usd_bcv": 22.37,
-        "price_usd_bcv": 1.397845,
-        "price_usd_p2p": 1.219226,
+        "turnover_usd_bcv": 22.32,
+        "price_usd_bcv": 1.39472,
+        "price_usd_p2p": 1.21609,
         "last_trade_time": "11:50:10",
         "status": "cached"
       },
       {
         "ticker": "BNC",
         "name": "Banco Nacional de Credito",
-        "price_ves": 230,
-        "change_abs_ves": -3,
-        "change_pct": -1.29,
-        "volume_shares": 43378,
-        "turnover_ves": 10064129.09,
-        "turnover_usd_bcv": 10821.61,
-        "price_usd_bcv": 0.247311,
-        "price_usd_p2p": 0.215709,
-        "last_trade_time": "12:00:45",
+        "price_ves": 233.5,
+        "change_abs_ves": 0,
+        "change_pct": 0,
+        "volume_shares": 8556,
+        "turnover_ves": 1994887.96,
+        "turnover_usd_bcv": 2140.24,
+        "price_usd_bcv": 0.250513,
+        "price_usd_p2p": 0.218428,
+        "last_trade_time": "09:44:10",
         "status": "live"
       },
       {
         "ticker": "BPV",
         "name": "Banco Provincial",
-        "price_ves": 3288.89,
-        "change_abs_ves": 88.89,
-        "change_pct": 2.78,
-        "volume_shares": 6697,
-        "turnover_ves": 19259573.63,
-        "turnover_usd_bcv": 20709.15,
-        "price_usd_bcv": 3.536429,
-        "price_usd_p2p": 3.084539,
-        "last_trade_time": "12:02:42",
+        "price_ves": 3200,
+        "change_abs_ves": -49.98,
+        "change_pct": -1.54,
+        "volume_shares": 997,
+        "turnover_ves": 3236167.66,
+        "turnover_usd_bcv": 3471.96,
+        "price_usd_bcv": 3.433158,
+        "price_usd_p2p": 2.993452,
+        "last_trade_time": "09:45:38",
         "status": "live"
       },
       {
         "ticker": "BVCC",
         "name": "Bolsa de Valores de Caracas",
-        "price_ves": 940,
-        "change_abs_ves": 25,
-        "change_pct": 2.73,
-        "volume_shares": 2705,
-        "turnover_ves": 2520763.66,
-        "turnover_usd_bcv": 2710.49,
-        "price_usd_bcv": 1.010749,
-        "price_usd_p2p": 0.881594,
-        "last_trade_time": "12:00:34",
+        "price_ves": 922.01,
+        "change_abs_ves": 2.01,
+        "change_pct": 0.22,
+        "volume_shares": 1098,
+        "turnover_ves": 1024022.46,
+        "turnover_usd_bcv": 1098.63,
+        "price_usd_bcv": 0.989189,
+        "price_usd_p2p": 0.862498,
+        "last_trade_time": "09:44:10",
         "status": "live"
       },
       {
         "ticker": "BVL",
         "name": "Banco de Venezuela",
-        "price_ves": 2097.5,
-        "change_abs_ves": -2.5,
-        "change_pct": -0.12,
-        "volume_shares": 1258,
-        "turnover_ves": 2566971.5,
-        "turnover_usd_bcv": 2760.17,
-        "price_usd_bcv": 2.255369,
-        "price_usd_p2p": 1.967175,
-        "last_trade_time": "11:57:09",
+        "price_ves": 2219.99,
+        "change_abs_ves": 220.99,
+        "change_pct": 11.06,
+        "volume_shares": 77,
+        "turnover_ves": 161555.27,
+        "turnover_usd_bcv": 173.33,
+        "price_usd_bcv": 2.381743,
+        "price_usd_p2p": 2.076698,
+        "last_trade_time": "09:44:10",
         "status": "live"
       },
       {
         "ticker": "CCP.B",
         "name": "Clabe Capital (B)",
-        "price_ves": 640,
-        "change_abs_ves": -20,
-        "change_pct": -3.03,
-        "volume_shares": 530,
-        "turnover_ves": 348544,
-        "turnover_usd_bcv": 374.78,
-        "price_usd_bcv": 0.68817,
-        "price_usd_p2p": 0.600234,
-        "last_trade_time": "12:00:57",
+        "price_ves": 625,
+        "change_abs_ves": -35,
+        "change_pct": -5.3,
+        "volume_shares": 888,
+        "turnover_ves": 551071.36,
+        "turnover_usd_bcv": 591.22,
+        "price_usd_bcv": 0.670539,
+        "price_usd_p2p": 0.584659,
+        "last_trade_time": "09:32:46",
         "status": "live"
       },
       {
         "ticker": "CCR",
         "name": "Ceramica Carabobo",
-        "price_ves": 8957.66,
-        "change_abs_ves": 0,
-        "change_pct": 0,
-        "volume_shares": 10,
-        "turnover_ves": 107400,
-        "turnover_usd_bcv": 115.48,
-        "price_usd_bcv": 9.631859,
-        "price_usd_p2p": 8.401088,
-        "last_trade_time": "12:07:09",
-        "status": "cached"
+        "price_ves": 10740,
+        "change_abs_ves": 1782.34,
+        "change_pct": 19.9,
+        "volume_shares": 3,
+        "turnover_ves": 32220,
+        "turnover_usd_bcv": 34.57,
+        "price_usd_bcv": 11.522537,
+        "price_usd_p2p": 10.046773,
+        "last_trade_time": "09:35:34",
+        "status": "live"
       },
       {
         "ticker": "CGQ",
@@ -253,26 +253,26 @@
         "price_ves": 2815,
         "change_abs_ves": 465,
         "change_pct": 19.79,
-        "volume_shares": 23,
-        "turnover_ves": 64133.2,
-        "turnover_usd_bcv": 68.96,
-        "price_usd_bcv": 3.026871,
-        "price_usd_p2p": 2.640094,
-        "last_trade_time": "11:49:01",
+        "volume_shares": 3,
+        "turnover_ves": 8445,
+        "turnover_usd_bcv": 9.06,
+        "price_usd_bcv": 3.020106,
+        "price_usd_p2p": 2.633302,
+        "last_trade_time": "09:24:07",
         "status": "live"
       },
       {
         "ticker": "CRM.A",
         "name": "Corimon (A)",
-        "price_ves": 740,
-        "change_abs_ves": -19.9,
-        "change_pct": -2.62,
-        "volume_shares": 668,
-        "turnover_ves": 515295.3,
-        "turnover_usd_bcv": 554.08,
-        "price_usd_bcv": 0.795696,
-        "price_usd_p2p": 0.694021,
-        "last_trade_time": "11:53:17",
+        "price_ves": 800,
+        "change_abs_ves": 30,
+        "change_pct": 3.9,
+        "volume_shares": 34,
+        "turnover_ves": 26840,
+        "turnover_usd_bcv": 28.8,
+        "price_usd_bcv": 0.85829,
+        "price_usd_p2p": 0.748363,
+        "last_trade_time": "09:27:37",
         "status": "live"
       }
     ]
@@ -281,48 +281,48 @@
     "btc": {
       "symbol": "BTCUSDT",
       "base": "BTC",
-      "price_usd": 61050.17,
-      "change_24h_pct": 3.4,
-      "high_24h": 61500,
-      "low_24h": 57873,
-      "quote_volume_24h_usd": 1636303090.05,
-      "funding_rate": 0.000075,
-      "funding_rate_pct": 0.0075
+      "price_usd": 59856.01,
+      "change_24h_pct": -1.41,
+      "high_24h": 61317.56,
+      "low_24h": 59501.23,
+      "quote_volume_24h_usd": 1170058854.25,
+      "funding_rate": 0.0001,
+      "funding_rate_pct": 0.01
     },
     "eth": {
       "symbol": "ETHUSDT",
       "base": "ETH",
-      "price_usd": 1700.54,
-      "change_24h_pct": 3.54,
-      "high_24h": 1726,
-      "low_24h": 1618.21,
-      "quote_volume_24h_usd": 787657692.16,
-      "funding_rate": 0.000062,
-      "funding_rate_pct": 0.0062
+      "price_usd": 1679.98,
+      "change_24h_pct": -1.42,
+      "high_24h": 1719.43,
+      "low_24h": 1650,
+      "quote_volume_24h_usd": 453262276.24,
+      "funding_rate": 0.000078,
+      "funding_rate_pct": 0.0078
     },
     "sol": {
       "symbol": "SOLUSDT",
       "base": "SOL",
-      "price_usd": 73.5,
-      "change_24h_pct": 3.76,
-      "high_24h": 74.25,
-      "low_24h": 70.2,
-      "quote_volume_24h_usd": 160196627.47,
-      "funding_rate": 0.000081,
-      "funding_rate_pct": 0.0081
+      "price_usd": 72.46,
+      "change_24h_pct": -1.15,
+      "high_24h": 73.99,
+      "low_24h": 71.93,
+      "quote_volume_24h_usd": 128477628.17,
+      "funding_rate": 0.0001,
+      "funding_rate_pct": 0.01
     },
     "paxg": {
       "symbol": "PAXGUSDT",
       "base": "PAXG",
-      "price_usd": 3598.33,
-      "change_24h_pct": -0.96,
-      "high_24h": 3683.64,
-      "low_24h": 3583,
-      "quote_volume_24h_usd": 11964261.08,
+      "price_usd": 3655.93,
+      "change_24h_pct": 0.29,
+      "high_24h": 3685,
+      "low_24h": 3568.64,
+      "quote_volume_24h_usd": 9313108.01,
       "funding_rate": null,
       "funding_rate_pct": null
     },
-    "avg_funding_rate_pct": 0.0063
+    "avg_funding_rate_pct": 0.0074
   },
   "nyse_benchmarks": {
     "us_indices": [
@@ -332,10 +332,10 @@
         "category": "etf",
         "exchange": "NYSEArca",
         "currency": "USD",
-        "price_usd": 738.1,
+        "price_usd": 739.05,
         "prev_close_usd": 722.29,
-        "change_pct": 2.19,
-        "volume": 12279162,
+        "change_pct": 2.32,
+        "volume": 42045500,
         "source": "yahoo-finance"
       },
       {
@@ -344,10 +344,10 @@
         "category": "etf",
         "exchange": "NasdaqGM",
         "currency": "USD",
-        "price_usd": 666.36,
+        "price_usd": 670.01,
         "prev_close_usd": 651.03,
-        "change_pct": 2.35,
-        "volume": 16104536,
+        "change_pct": 2.92,
+        "volume": 49751600,
         "source": "yahoo-finance"
       },
       {
@@ -356,10 +356,10 @@
         "category": "etf",
         "exchange": "NYSEArca",
         "currency": "USD",
-        "price_usd": 329.98,
+        "price_usd": 330.62,
         "prev_close_usd": 333.02,
-        "change_pct": -0.91,
-        "volume": 2625092,
+        "change_pct": -0.72,
+        "volume": 9387500,
         "source": "yahoo-finance"
       }
     ],
@@ -370,10 +370,10 @@
         "category": "latam_etf",
         "exchange": "NYSEArca",
         "currency": "USD",
-        "price_usd": 31.695,
+        "price_usd": 31.46,
         "prev_close_usd": 29.58,
-        "change_pct": 7.15,
-        "volume": 322141,
+        "change_pct": 6.36,
+        "volume": 1902600,
         "source": "yahoo-finance"
       },
       {
@@ -382,10 +382,10 @@
         "category": "latam_adr",
         "exchange": "NasdaqGS",
         "currency": "USD",
-        "price_usd": 1542.07,
+        "price_usd": 1551.04,
         "prev_close_usd": 1425.08,
-        "change_pct": 8.21,
-        "volume": 115138,
+        "change_pct": 8.84,
+        "volume": 628600,
         "source": "yahoo-finance"
       },
       {
@@ -394,10 +394,10 @@
         "category": "latam_adr",
         "exchange": "NYSE",
         "currency": "USD",
-        "price_usd": 12.975,
+        "price_usd": 12.9,
         "prev_close_usd": 11.8,
-        "change_pct": 9.96,
-        "volume": 12307666,
+        "change_pct": 9.32,
+        "volume": 53193600,
         "source": "yahoo-finance"
       },
       {
@@ -406,114 +406,114 @@
         "category": "latam_adr",
         "exchange": "NYSE",
         "currency": "USD",
-        "price_usd": 16.945,
+        "price_usd": 16.87,
         "prev_close_usd": 15.81,
-        "change_pct": 7.18,
-        "volume": 4962811,
+        "change_pct": 6.7,
+        "volume": 17924300,
         "source": "yahoo-finance"
       }
     ]
   },
   "cross_market_metrics": {
-    "venezuela_fx_spread_pct": 14.65,
-    "btc_price_ves_bcv": 56776853.46,
-    "btc_price_ves_p2p": 65094743.76,
-    "spy_price_ves_bcv": 686435.36,
-    "btc_per_spy_ratio": 82.71,
-    "paxg_vs_gld_10x_spread_pct": 9.05
+    "venezuela_fx_spread_pct": 14.69,
+    "btc_price_ves_bcv": 55790972.88,
+    "btc_price_ves_p2p": 63986074.69,
+    "spy_price_ves_bcv": 688858.45,
+    "btc_per_spy_ratio": 80.99,
+    "paxg_vs_gld_10x_spread_pct": 10.58
   },
   "latam_fx_spreads": [
     {
       "code": "VE",
       "currency": "VES",
-      "official_usd": 930.0032,
-      "usdt_p2p_mid": 1066.25,
-      "spread_vs_official_pct": 14.65
+      "official_usd": 932.0864,
+      "usdt_p2p_mid": 1069,
+      "spread_vs_official_pct": 14.69
     },
     {
       "code": "AR",
       "currency": "ARS",
-      "official_usd": 1635,
-      "usdt_p2p_mid": 1736.25,
-      "spread_vs_official_pct": 6.19
+      "official_usd": 1640,
+      "usdt_p2p_mid": 1732.105,
+      "spread_vs_official_pct": 5.62
     },
     {
       "code": "CO",
       "currency": "COP",
-      "official_usd": 3490.5263,
-      "usdt_p2p_mid": 3479.5,
-      "spread_vs_official_pct": -0.32
+      "official_usd": 3511.6054,
+      "usdt_p2p_mid": 3426.56,
+      "spread_vs_official_pct": -2.42
     },
     {
       "code": "BR",
       "currency": "BRL",
-      "official_usd": 5.558,
+      "official_usd": 5.5664,
       "usdt_p2p_mid": null,
       "spread_vs_official_pct": null
     },
     {
       "code": "MX",
       "currency": "MXN",
-      "official_usd": 19.6917,
-      "usdt_p2p_mid": 19.745,
-      "spread_vs_official_pct": 0.27
+      "official_usd": 19.6455,
+      "usdt_p2p_mid": 19.64,
+      "spread_vs_official_pct": -0.03
     },
     {
       "code": "CL",
       "currency": "CLP",
-      "official_usd": 1031.2699,
-      "usdt_p2p_mid": 1035.615,
-      "spread_vs_official_pct": 0.42
+      "official_usd": 1035.6368,
+      "usdt_p2p_mid": 1031.805,
+      "spread_vs_official_pct": -0.37
     },
     {
       "code": "PE",
       "currency": "PEN",
-      "official_usd": 3.4779,
-      "usdt_p2p_mid": 3.4865,
-      "spread_vs_official_pct": 0.25
+      "official_usd": 3.4787,
+      "usdt_p2p_mid": 3.4915,
+      "spread_vs_official_pct": 0.37
     },
     {
       "code": "BO",
       "currency": "BOB",
-      "official_usd": 11.91,
-      "usdt_p2p_mid": 12.01,
-      "spread_vs_official_pct": 0.84
+      "official_usd": 11.96,
+      "usdt_p2p_mid": 12.005,
+      "spread_vs_official_pct": 0.38
     }
   ],
   "crypto_signals_highlights": [
     {
       "base": "BTC",
-      "rsi_14_1d": 35,
+      "rsi_14_1d": 29.35,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "ETH",
-      "rsi_14_1d": 34.54,
+      "rsi_14_1d": 32.06,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "SOL",
-      "rsi_14_1d": 40.83,
+      "rsi_14_1d": 38.02,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "BNB",
-      "rsi_14_1d": 34.55,
+      "rsi_14_1d": 35.67,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "XRP",
-      "rsi_14_1d": 38.25,
+      "rsi_14_1d": 34.72,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "ADA",
-      "rsi_14_1d": 40.56,
+      "rsi_14_1d": 38.44,
       "trend": "bearish",
       "funding_status": "unknown"
     }
@@ -524,11 +524,11 @@
       "chain": "Base",
       "project": "harvest-finance",
       "symbol": "USDC",
-      "tvl_usd": 1568968,
-      "apy_total": 25.77,
-      "apy_base": 25.77,
+      "tvl_usd": 1554505,
+      "apy_total": 26.2,
+      "apy_base": 26.2,
       "apy_reward": null,
-      "apy_mean_30d": 25.45,
+      "apy_mean_30d": 25.56,
       "il_risk": "no"
     },
     {
@@ -536,29 +536,44 @@
       "chain": "Base",
       "project": "veranta",
       "symbol": "USDC",
-      "tvl_usd": 9700115,
-      "apy_total": 13.89,
-      "apy_base": 13.89,
+      "tvl_usd": 9468222,
+      "apy_total": 13.79,
+      "apy_base": 13.79,
       "apy_reward": null,
-      "apy_mean_30d": 26.99,
+      "apy_mean_30d": 26.63,
       "il_risk": "no"
     }
   ],
   "top_predictions": [
     {
-      "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+      "question": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
       "topic": "macro",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 1.5
+          "probability_pct": 0.05
         },
         {
           "outcome": "No",
-          "probability_pct": 98.5
+          "probability_pct": 99.95
         }
       ],
-      "volume_24h_usd": 1918623.94
+      "volume_24h_usd": 2167233.72
+    },
+    {
+      "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "topic": "macro",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 94.75
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 5.25
+        }
+      ],
+      "volume_24h_usd": 1839890.08
     },
     {
       "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
@@ -573,52 +588,37 @@
           "probability_pct": 96.25
         }
       ],
-      "volume_24h_usd": 1866243.21
+      "volume_24h_usd": 1481259.88
     },
     {
-      "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
       "topic": "macro",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 94.65
+          "probability_pct": 1.35
         },
         {
           "outcome": "No",
-          "probability_pct": 5.35
+          "probability_pct": 98.65
         }
       ],
-      "volume_24h_usd": 1589351.14
+      "volume_24h_usd": 1333822.68
     },
     {
-      "question": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
-      "topic": "macro",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.15
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.85
-        }
-      ],
-      "volume_24h_usd": 829705.79
-    },
-    {
-      "question": "Trnava: Oskari Paldanius vs Ivan Ivanov",
+      "question": "Counter-Strike: FURIA vs NIP (BO3) - PGL Major Singapore Stage 3",
       "topic": "other",
       "probabilities": [
         {
-          "outcome": "Oskari Paldanius",
-          "probability_pct": 0.05
+          "outcome": "FURIA",
+          "probability_pct": 91.5
         },
         {
-          "outcome": "Ivan Ivanov",
-          "probability_pct": 99.95
+          "outcome": "NIP",
+          "probability_pct": 8.5
         }
       ],
-      "volume_24h_usd": 677604.37
+      "volume_24h_usd": 896334.68
     }
   ]
 }
