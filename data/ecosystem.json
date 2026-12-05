@@ -1,16 +1,16 @@
 {
   "ecosystem": "latam-x402",
   "version": "1.0.0",
-  "updated_at_utc": "2026-12-04T19:02:06.470Z",
+  "updated_at_utc": "2026-12-05T02:26:04.056Z",
   "fx_venezuela": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "usd_bcv": 935.4819,
     "eur_bcv": 1012.0698,
-    "usd_paralelo": 1078.8794,
-    "usdt_p2p_buy": 1085,
-    "usdt_p2p_sell": 1092,
-    "usdt_p2p_mid": 1088.5,
-    "spread_vs_bcv_pct": 16.36,
+    "usd_paralelo": 1080.6671,
+    "usdt_p2p_buy": 1098,
+    "usdt_p2p_sell": 1102,
+    "usdt_p2p_mid": 1100,
+    "spread_vs_bcv_pct": 17.59,
     "eur_usd_implied": 1.0819
   },
   "bvc_caracas": {
@@ -31,7 +31,7 @@
         "turnover_ves": 510829.49,
         "turnover_usd_bcv": 546.06,
         "price_usd_bcv": 1.550003,
-        "price_usd_p2p": 1.332108,
+        "price_usd_p2p": 1.318182,
         "last_trade_time": "12:44:46",
         "status": "live"
       },
@@ -45,7 +45,7 @@
         "turnover_ves": 643203.85,
         "turnover_usd_bcv": 687.56,
         "price_usd_bcv": 0.245863,
-        "price_usd_p2p": 0.2113,
+        "price_usd_p2p": 0.209091,
         "last_trade_time": "12:52:59",
         "status": "live"
       },
@@ -59,7 +59,7 @@
         "turnover_ves": 1360095.59,
         "turnover_usd_bcv": 1453.9,
         "price_usd_bcv": 2.779316,
-        "price_usd_p2p": 2.388608,
+        "price_usd_p2p": 2.363636,
         "last_trade_time": "12:31:24",
         "status": "live"
       },
@@ -73,7 +73,7 @@
         "turnover_ves": 11805546.43,
         "turnover_usd_bcv": 12619.75,
         "price_usd_bcv": 3.206903,
-        "price_usd_p2p": 2.756086,
+        "price_usd_p2p": 2.727273,
         "last_trade_time": "13:00:25",
         "status": "live"
       },
@@ -87,7 +87,7 @@
         "turnover_ves": 1710618.07,
         "turnover_usd_bcv": 1828.6,
         "price_usd_bcv": 0.219138,
-        "price_usd_p2p": 0.188333,
+        "price_usd_p2p": 0.186364,
         "last_trade_time": "13:00:26",
         "status": "live"
       },
@@ -101,7 +101,7 @@
         "turnover_ves": 1011465.85,
         "turnover_usd_bcv": 1081.22,
         "price_usd_bcv": 1.710295,
-        "price_usd_p2p": 1.469867,
+        "price_usd_p2p": 1.4545,
         "last_trade_time": "12:41:55",
         "status": "live"
       },
@@ -115,7 +115,7 @@
         "turnover_ves": 1978569.27,
         "turnover_usd_bcv": 2115.03,
         "price_usd_bcv": 0.619926,
-        "price_usd_p2p": 0.532779,
+        "price_usd_p2p": 0.527209,
         "last_trade_time": "12:34:47",
         "status": "live"
       },
@@ -129,7 +129,7 @@
         "turnover_ves": 2690868.45,
         "turnover_usd_bcv": 2876.45,
         "price_usd_bcv": 2.233074,
-        "price_usd_p2p": 1.919155,
+        "price_usd_p2p": 1.899091,
         "last_trade_time": "12:56:03",
         "status": "live"
       }
@@ -145,7 +145,7 @@
         "turnover_ves": 1360095.59,
         "turnover_usd_bcv": 1453.9,
         "price_usd_bcv": 2.779316,
-        "price_usd_p2p": 2.388608,
+        "price_usd_p2p": 2.363636,
         "last_trade_time": "12:31:24",
         "status": "live"
       },
@@ -159,7 +159,7 @@
         "turnover_ves": 13000,
         "turnover_usd_bcv": 13.9,
         "price_usd_bcv": 1.389658,
-        "price_usd_p2p": 1.194304,
+        "price_usd_p2p": 1.181818,
         "last_trade_time": "12:50:24",
         "status": "cached"
       },
@@ -173,7 +173,7 @@
         "turnover_ves": 15003712.75,
         "turnover_usd_bcv": 16038.49,
         "price_usd_bcv": 0.250138,
-        "price_usd_p2p": 0.214975,
+        "price_usd_p2p": 0.212727,
         "last_trade_time": "12:53:08",
         "status": "live"
       },
@@ -187,7 +187,7 @@
         "turnover_ves": 11805546.43,
         "turnover_usd_bcv": 12619.75,
         "price_usd_bcv": 3.206903,
-        "price_usd_p2p": 2.756086,
+        "price_usd_p2p": 2.727273,
         "last_trade_time": "13:00:25",
         "status": "live"
       },
@@ -201,7 +201,7 @@
         "turnover_ves": 1870131.27,
         "turnover_usd_bcv": 1999.11,
         "price_usd_bcv": 0.992002,
-        "price_usd_p2p": 0.852549,
+        "price_usd_p2p": 0.843636,
         "last_trade_time": "12:56:03",
         "status": "live"
       },
@@ -215,7 +215,7 @@
         "turnover_ves": 2690868.45,
         "turnover_usd_bcv": 2876.45,
         "price_usd_bcv": 2.233074,
-        "price_usd_p2p": 1.919155,
+        "price_usd_p2p": 1.899091,
         "last_trade_time": "12:56:03",
         "status": "live"
       },
@@ -229,7 +229,7 @@
         "turnover_ves": 479009.02,
         "turnover_usd_bcv": 512.05,
         "price_usd_bcv": 0.65207,
-        "price_usd_p2p": 0.560404,
+        "price_usd_p2p": 0.554545,
         "last_trade_time": "12:52:58",
         "status": "live"
       },
@@ -243,7 +243,7 @@
         "turnover_ves": 450000,
         "turnover_usd_bcv": 481.04,
         "price_usd_bcv": 9.57545,
-        "price_usd_p2p": 8.229362,
+        "price_usd_p2p": 8.143327,
         "last_trade_time": "09:47:13",
         "status": "live"
       },
@@ -257,7 +257,7 @@
         "turnover_ves": 33500,
         "turnover_usd_bcv": 35.81,
         "price_usd_bcv": 2.512074,
-        "price_usd_p2p": 2.158934,
+        "price_usd_p2p": 2.136364,
         "last_trade_time": "11:38:02",
         "status": "live"
       },
@@ -271,7 +271,7 @@
         "turnover_ves": 332043.25,
         "turnover_usd_bcv": 354.94,
         "price_usd_bcv": 0.823105,
-        "price_usd_p2p": 0.707395,
+        "price_usd_p2p": 0.7,
         "last_trade_time": "12:52:59",
         "status": "live"
       }
@@ -281,48 +281,48 @@
     "btc": {
       "symbol": "BTCUSDT",
       "base": "BTC",
-      "price_usd": 49115.64,
-      "change_24h_pct": -5.34,
-      "high_24h": 54574.01,
-      "low_24h": 48900,
-      "quote_volume_24h_usd": 4947069862.11,
-      "funding_rate": 0.0001,
-      "funding_rate_pct": 0.01
+      "price_usd": 43996.44,
+      "change_24h_pct": -15.85,
+      "high_24h": 52762.34,
+      "low_24h": 42000,
+      "quote_volume_24h_usd": 6901600162.09,
+      "funding_rate": 0.000038,
+      "funding_rate_pct": 0.0038
     },
     "eth": {
       "symbol": "ETHUSDT",
       "base": "ETH",
-      "price_usd": 1543.27,
-      "change_24h_pct": -2.33,
-      "high_24h": 1665,
-      "low_24h": 1529.51,
-      "quote_volume_24h_usd": 1339833748.78,
-      "funding_rate": -0.000012,
-      "funding_rate_pct": -0.0012
+      "price_usd": 1389.73,
+      "change_24h_pct": -13.29,
+      "high_24h": 1604.89,
+      "low_24h": 1300,
+      "quote_volume_24h_usd": 2234824237.49,
+      "funding_rate": 0.000099,
+      "funding_rate_pct": 0.0099
     },
     "sol": {
       "symbol": "SOLUSDT",
       "base": "SOL",
-      "price_usd": 62.25,
-      "change_24h_pct": -7.43,
-      "high_24h": 70.9,
-      "low_24h": 62.06,
-      "quote_volume_24h_usd": 504331048.54,
-      "funding_rate": 0.0001,
-      "funding_rate_pct": 0.01
+      "price_usd": 55.85,
+      "change_24h_pct": -18.64,
+      "high_24h": 69.04,
+      "low_24h": 52,
+      "quote_volume_24h_usd": 757893219.61,
+      "funding_rate": -0.000078,
+      "funding_rate_pct": -0.0078
     },
     "paxg": {
       "symbol": "PAXGUSDT",
       "base": "PAXG",
-      "price_usd": 3744.65,
-      "change_24h_pct": 0.09,
-      "high_24h": 3753,
+      "price_usd": 3757.04,
+      "change_24h_pct": 1.39,
+      "high_24h": 3781.12,
       "low_24h": 3614.59,
-      "quote_volume_24h_usd": 18044093.31,
+      "quote_volume_24h_usd": 39451036.6,
       "funding_rate": null,
       "funding_rate_pct": null
     },
-    "avg_funding_rate_pct": 0.006
+    "avg_funding_rate_pct": 0.0017
   },
   "nyse_benchmarks": {
     "us_indices": [
@@ -332,10 +332,10 @@
         "category": "etf",
         "exchange": "NYSEArca",
         "currency": "USD",
-        "price_usd": 728.34,
+        "price_usd": 728.08,
         "prev_close_usd": 728.32,
-        "change_pct": 0,
-        "volume": 27629801,
+        "change_pct": -0.03,
+        "volume": 53833000,
         "source": "yahoo-finance"
       },
       {
@@ -344,10 +344,10 @@
         "category": "etf",
         "exchange": "NasdaqGM",
         "currency": "USD",
-        "price_usd": 655.62,
+        "price_usd": 654.41,
         "prev_close_usd": 650.99,
-        "change_pct": 0.71,
-        "volume": 31252123,
+        "change_pct": 0.53,
+        "volume": 53018200,
         "source": "yahoo-finance"
       },
       {
@@ -356,10 +356,10 @@
         "category": "etf",
         "exchange": "NYSEArca",
         "currency": "USD",
-        "price_usd": 345.08,
+        "price_usd": 346.91,
         "prev_close_usd": 334.4,
-        "change_pct": 3.19,
-        "volume": 7747326,
+        "change_pct": 3.74,
+        "volume": 13229900,
         "source": "yahoo-finance"
       }
     ],
@@ -370,10 +370,10 @@
         "category": "latam_etf",
         "exchange": "NYSEArca",
         "currency": "USD",
-        "price_usd": 30.52,
+        "price_usd": 30.5,
         "prev_close_usd": 31.64,
-        "change_pct": -3.54,
-        "volume": 439513,
+        "change_pct": -3.6,
+        "volume": 786800,
         "source": "yahoo-finance"
       },
       {
@@ -382,10 +382,10 @@
         "category": "latam_adr",
         "exchange": "NasdaqGS",
         "currency": "USD",
-        "price_usd": 1462.44,
+        "price_usd": 1479.54,
         "prev_close_usd": 1532.92,
-        "change_pct": -4.6,
-        "volume": 199115,
+        "change_pct": -3.48,
+        "volume": 442900,
         "source": "yahoo-finance"
       },
       {
@@ -394,10 +394,10 @@
         "category": "latam_adr",
         "exchange": "NYSE",
         "currency": "USD",
-        "price_usd": 12.025,
+        "price_usd": 11.99,
         "prev_close_usd": 12.91,
-        "change_pct": -6.86,
-        "volume": 31752116,
+        "change_pct": -7.13,
+        "volume": 49974600,
         "source": "yahoo-finance"
       },
       {
@@ -406,114 +406,114 @@
         "category": "latam_adr",
         "exchange": "NYSE",
         "currency": "USD",
-        "price_usd": 16.386,
+        "price_usd": 16.49,
         "prev_close_usd": 16.84,
-        "change_pct": -2.7,
-        "volume": 6459872,
+        "change_pct": -2.08,
+        "volume": 9496000,
         "source": "yahoo-finance"
       }
     ]
   },
   "cross_market_metrics": {
-    "venezuela_fx_spread_pct": 16.36,
-    "btc_price_ves_bcv": 45946792.23,
-    "btc_price_ves_p2p": 53462374.14,
-    "spy_price_ves_bcv": 681348.89,
-    "btc_per_spy_ratio": 67.44,
-    "paxg_vs_gld_10x_spread_pct": 8.52
+    "venezuela_fx_spread_pct": 17.59,
+    "btc_price_ves_bcv": 41157873.28,
+    "btc_price_ves_p2p": 48396084,
+    "spy_price_ves_bcv": 681105.66,
+    "btc_per_spy_ratio": 60.43,
+    "paxg_vs_gld_10x_spread_pct": 8.3
   },
   "latam_fx_spreads": [
     {
       "code": "VE",
       "currency": "VES",
       "official_usd": 935.4819,
-      "usdt_p2p_mid": 1088.5,
-      "spread_vs_official_pct": 16.36
+      "usdt_p2p_mid": 1100,
+      "spread_vs_official_pct": 17.59
     },
     {
       "code": "AR",
       "currency": "ARS",
       "official_usd": 1645,
-      "usdt_p2p_mid": 1740.205,
-      "spread_vs_official_pct": 5.79
+      "usdt_p2p_mid": 1760.78,
+      "spread_vs_official_pct": 7.04
     },
     {
       "code": "CO",
       "currency": "COP",
-      "official_usd": 3469.7725,
-      "usdt_p2p_mid": 3480,
-      "spread_vs_official_pct": 0.29
+      "official_usd": 3466.3978,
+      "usdt_p2p_mid": 3490,
+      "spread_vs_official_pct": 0.68
     },
     {
       "code": "BR",
       "currency": "BRL",
-      "official_usd": 5.6164,
+      "official_usd": 5.6793,
       "usdt_p2p_mid": null,
       "spread_vs_official_pct": null
     },
     {
       "code": "MX",
       "currency": "MXN",
-      "official_usd": 19.6817,
-      "usdt_p2p_mid": 19.77,
-      "spread_vs_official_pct": 0.45
+      "official_usd": 19.7626,
+      "usdt_p2p_mid": 19.915,
+      "spread_vs_official_pct": 0.77
     },
     {
       "code": "CL",
       "currency": "CLP",
-      "official_usd": 1021.5159,
-      "usdt_p2p_mid": 1042.24,
-      "spread_vs_official_pct": 2.03
+      "official_usd": 1028.1388,
+      "usdt_p2p_mid": 1048.34,
+      "spread_vs_official_pct": 1.96
     },
     {
       "code": "PE",
       "currency": "PEN",
-      "official_usd": 3.4796,
-      "usdt_p2p_mid": 3.4915,
-      "spread_vs_official_pct": 0.34
+      "official_usd": 3.4785,
+      "usdt_p2p_mid": 3.5215,
+      "spread_vs_official_pct": 1.24
     },
     {
       "code": "BO",
       "currency": "BOB",
       "official_usd": 12.07,
-      "usdt_p2p_mid": 12.09,
-      "spread_vs_official_pct": 0.17
+      "usdt_p2p_mid": 12.13,
+      "spread_vs_official_pct": 0.5
     }
   ],
   "crypto_signals_highlights": [
     {
       "base": "BTC",
-      "rsi_14_1d": 14.73,
+      "rsi_14_1d": 11.77,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "ETH",
-      "rsi_14_1d": 22.48,
+      "rsi_14_1d": 17.07,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "SOL",
-      "rsi_14_1d": 24.2,
+      "rsi_14_1d": 19.51,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "BNB",
-      "rsi_14_1d": 20.19,
+      "rsi_14_1d": 15.48,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "XRP",
-      "rsi_14_1d": 19.71,
+      "rsi_14_1d": 16.98,
       "trend": "bearish",
       "funding_status": "normal"
     },
     {
       "base": "ADA",
-      "rsi_14_1d": 27.72,
+      "rsi_14_1d": 20.5,
       "trend": "bearish",
       "funding_status": "unknown"
     }
@@ -524,11 +524,11 @@
       "chain": "Base",
       "project": "harvest-finance",
       "symbol": "USDC",
-      "tvl_usd": 1573825,
+      "tvl_usd": 1522573,
       "apy_total": 22.06,
       "apy_base": 22.06,
       "apy_reward": null,
-      "apy_mean_30d": 25.59,
+      "apy_mean_30d": 25.58,
       "il_risk": "no"
     },
     {
@@ -536,11 +536,23 @@
       "chain": "Base",
       "project": "veranta",
       "symbol": "USDC",
-      "tvl_usd": 9302040,
-      "apy_total": 12.99,
-      "apy_base": 12.99,
+      "tvl_usd": 9249384,
+      "apy_total": 14.53,
+      "apy_base": 14.53,
       "apy_reward": null,
-      "apy_mean_30d": 25.69,
+      "apy_mean_30d": 25.55,
+      "il_risk": "no"
+    },
+    {
+      "pool_id": "2f6ff86c-3d82-4cd9-8e7d-bc3eb3471493",
+      "chain": "Base",
+      "project": "beefy",
+      "symbol": "USDC",
+      "tvl_usd": 1274617,
+      "apy_total": 12.23,
+      "apy_base": null,
+      "apy_reward": null,
+      "apy_mean_30d": 5.12,
       "il_risk": "no"
     }
   ],
@@ -551,29 +563,29 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 1.65
+          "probability_pct": 1.95
         },
         {
           "outcome": "No",
-          "probability_pct": 98.35
+          "probability_pct": 98.05
         }
       ],
-      "volume_24h_usd": 2505527.16
+      "volume_24h_usd": 3273950.48
     },
     {
-      "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
-      "topic": "macro",
+      "question": "76ers vs. Hawks",
+      "topic": "sports",
       "probabilities": [
         {
-          "outcome": "Yes",
-          "probability_pct": 2.05
+          "outcome": "76ers",
+          "probability_pct": 19.5
         },
         {
-          "outcome": "No",
-          "probability_pct": 97.95
+          "outcome": "Hawks",
+          "probability_pct": 80.5
         }
       ],
-      "volume_24h_usd": 2217026.17
+      "volume_24h_usd": 2434378.52
     },
     {
       "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
@@ -581,44 +593,44 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 96.15
+          "probability_pct": 96.5
         },
         {
           "outcome": "No",
-          "probability_pct": 3.85
+          "probability_pct": 3.5
         }
       ],
-      "volume_24h_usd": 1905874.35
+      "volume_24h_usd": 2409198.93
     },
     {
-      "question": "Dota 2: Team Liquid vs OG (BO3) - DreamLeague Group Stage",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Team Liquid",
-          "probability_pct": 99.95
-        },
-        {
-          "outcome": "OG",
-          "probability_pct": 0.05
-        }
-      ],
-      "volume_24h_usd": 1617858.77
-    },
-    {
-      "question": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "topic": "crypto",
+      "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+      "topic": "macro",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 99.95
+          "probability_pct": 1.45
         },
         {
           "outcome": "No",
-          "probability_pct": 0.05
+          "probability_pct": 98.55
         }
       ],
-      "volume_24h_usd": 1362077.82
+      "volume_24h_usd": 1882509.42
+    },
+    {
+      "question": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+      "topic": "macro",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.15
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.85
+        }
+      ],
+      "volume_24h_usd": 1810980.71
     }
   ]
 }
