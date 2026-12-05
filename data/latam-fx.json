@@ -1,6 +1,6 @@
 {
   "market": "LATAM_FX_P2P",
-  "updated_at_utc": "2026-12-05T02:26:04.056Z",
+  "updated_at_utc": "2026-12-05T13:17:38.052Z",
   "sources": [
     "open.er-api.com",
     "dolarapi.com/ar",
@@ -15,10 +15,10 @@
       "currency": "VES",
       "official_usd": 935.4819,
       "parallel_usd": 1080.6671,
-      "usdt_p2p_buy": 1098,
-      "usdt_p2p_sell": 1102,
-      "usdt_p2p_mid": 1100,
-      "spread_vs_official_pct": 17.59
+      "usdt_p2p_buy": 1099,
+      "usdt_p2p_sell": 1100,
+      "usdt_p2p_mid": 1099.5,
+      "spread_vs_official_pct": 17.53
     },
     {
       "code": "AR",
@@ -26,10 +26,10 @@
       "currency": "ARS",
       "official_usd": 1645,
       "parallel_usd": 1660,
-      "usdt_p2p_buy": 1765.9,
-      "usdt_p2p_sell": 1755.66,
-      "usdt_p2p_mid": 1760.78,
-      "spread_vs_official_pct": 7.04,
+      "usdt_p2p_buy": 1768.95,
+      "usdt_p2p_sell": 1768.2,
+      "usdt_p2p_mid": 1768.575,
+      "spread_vs_official_pct": 7.51,
       "mep_usd": 1659.4,
       "ccl_usd": 1749.1,
       "cripto_usd": 1744.69
@@ -41,8 +41,8 @@
       "official_usd": 3466.3978,
       "parallel_usd": null,
       "usdt_p2p_buy": 3500,
-      "usdt_p2p_sell": 3480,
-      "usdt_p2p_mid": 3490,
+      "usdt_p2p_sell": 3479.9,
+      "usdt_p2p_mid": 3489.95,
       "spread_vs_official_pct": 0.68
     },
     {
@@ -62,10 +62,10 @@
       "currency": "MXN",
       "official_usd": 19.7626,
       "parallel_usd": null,
-      "usdt_p2p_buy": 19.92,
-      "usdt_p2p_sell": 19.91,
-      "usdt_p2p_mid": 19.915,
-      "spread_vs_official_pct": 0.77
+      "usdt_p2p_buy": 20.01,
+      "usdt_p2p_sell": 19.88,
+      "usdt_p2p_mid": 19.945,
+      "spread_vs_official_pct": 0.92
     },
     {
       "code": "CL",
@@ -73,10 +73,10 @@
       "currency": "CLP",
       "official_usd": 1028.1388,
       "parallel_usd": null,
-      "usdt_p2p_buy": 1051.48,
-      "usdt_p2p_sell": 1045.2,
-      "usdt_p2p_mid": 1048.34,
-      "spread_vs_official_pct": 1.96
+      "usdt_p2p_buy": 1051.9,
+      "usdt_p2p_sell": 1048,
+      "usdt_p2p_mid": 1049.95,
+      "spread_vs_official_pct": 2.12
     },
     {
       "code": "PE",
@@ -84,10 +84,10 @@
       "currency": "PEN",
       "official_usd": 3.4785,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3.531,
-      "usdt_p2p_sell": 3.512,
-      "usdt_p2p_mid": 3.5215,
-      "spread_vs_official_pct": 1.24
+      "usdt_p2p_buy": 3.525,
+      "usdt_p2p_sell": 3.506,
+      "usdt_p2p_mid": 3.5155,
+      "spread_vs_official_pct": 1.06
     },
     {
       "code": "BO",
