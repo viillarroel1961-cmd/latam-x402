@@ -1,21 +1,21 @@
 {
   "market": "BCV_FX_VE",
-  "updated_at_utc": "2026-12-07T15:15:52.960Z",
+  "updated_at_utc": "2026-12-08T05:00:04.690Z",
   "sources": [
     "ve.dolarapi.com/dolares",
     "ve.dolarapi.com/euros",
     "binance-p2p-ves"
   ],
   "latest": {
-    "date": "2026-12-07",
-    "usd_bcv": 936.3518,
-    "eur_bcv": 1013.2544,
-    "usd_paralelo": 1078.225,
-    "usdt_p2p_buy": 1078.5,
-    "usdt_p2p_sell": 1084.5,
-    "usdt_p2p_mid": 1081.5,
-    "spread_vs_bcv_pct": 15.5,
-    "eur_usd_implied": 1.0821
+    "date": "2026-12-08",
+    "usd_bcv": 936.9604,
+    "eur_bcv": 1017.3985,
+    "usd_paralelo": 1085.1938,
+    "usdt_p2p_buy": 1085,
+    "usdt_p2p_sell": 1088.51,
+    "usdt_p2p_mid": 1086.755,
+    "spread_vs_bcv_pct": 15.99,
+    "eur_usd_implied": 1.0859
   },
   "history": [
     {
@@ -129,6 +129,13 @@
       "eur_bcv": 1013.2544,
       "usdt_p2p_mid": 1081.5,
       "spread_vs_bcv_pct": 15.5
+    },
+    {
+      "date": "2026-12-08",
+      "usd_bcv": 936.9604,
+      "eur_bcv": 1017.3985,
+      "usdt_p2p_mid": 1086.755,
+      "spread_vs_bcv_pct": 15.99
     }
   ]
 }
