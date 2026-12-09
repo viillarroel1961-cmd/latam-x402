@@ -1,6 +1,6 @@
 {
   "market": "NYSE_US_LATAM",
-  "updated_at_utc": "2026-12-08T18:19:16.533Z",
+  "updated_at_utc": "2026-12-09T04:46:16.638Z",
   "delay_notice": "Standard delayed / end-of-day quotes (~15 min)",
   "coverage": {
     "total": 20,
@@ -13,10 +13,10 @@
       "category": "etf",
       "exchange": "NYSEArca",
       "currency": "USD",
-      "price_usd": 723.691,
+      "price_usd": 724.36,
       "prev_close_usd": 739.05,
-      "change_pct": -2.08,
-      "volume": 15744644,
+      "change_pct": -1.99,
+      "volume": 33637600,
       "source": "yahoo-finance"
     },
     {
@@ -25,10 +25,10 @@
       "category": "etf",
       "exchange": "NasdaqGM",
       "currency": "USD",
-      "price_usd": 649.13,
+      "price_usd": 649.73,
       "prev_close_usd": 670.01,
-      "change_pct": -3.12,
-      "volume": 19934863,
+      "change_pct": -3.03,
+      "volume": 32716500,
       "source": "yahoo-finance"
     },
     {
@@ -37,10 +37,10 @@
       "category": "etf",
       "exchange": "NYSEArca",
       "currency": "USD",
-      "price_usd": 506.15,
+      "price_usd": 507.52,
       "prev_close_usd": 509.16,
-      "change_pct": -0.59,
-      "volume": 1030718,
+      "change_pct": -0.32,
+      "volume": 1873300,
       "source": "yahoo-finance"
     },
     {
@@ -49,10 +49,10 @@
       "category": "etf",
       "exchange": "NYSEArca",
       "currency": "USD",
-      "price_usd": 345.79,
+      "price_usd": 344.61,
       "prev_close_usd": 330.62,
-      "change_pct": 4.59,
-      "volume": 2960306,
+      "change_pct": 4.23,
+      "volume": 6143900,
       "source": "yahoo-finance"
     },
     {
@@ -61,10 +61,10 @@
       "category": "etf",
       "exchange": "NYSEArca",
       "currency": "USD",
-      "price_usd": 136.54,
+      "price_usd": 137.17,
       "prev_close_usd": 143.55,
-      "change_pct": -4.88,
-      "volume": 740405,
+      "change_pct": -4.44,
+      "volume": 1281400,
       "source": "yahoo-finance"
     },
     {
@@ -73,10 +73,10 @@
       "category": "latam_etf",
       "exchange": "NYSEArca",
       "currency": "USD",
-      "price_usd": 30.12,
+      "price_usd": 30.19,
       "prev_close_usd": 31.46,
-      "change_pct": -4.26,
-      "volume": 536677,
+      "change_pct": -4.04,
+      "volume": 910500,
       "source": "yahoo-finance"
     },
     {
@@ -85,10 +85,10 @@
       "category": "us_equity",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 352.48,
+      "price_usd": 354.05,
       "prev_close_usd": 351.19,
-      "change_pct": 0.37,
-      "volume": 13290863,
+      "change_pct": 0.81,
+      "volume": 38035600,
       "source": "yahoo-finance"
     },
     {
@@ -97,10 +97,10 @@
       "category": "us_equity",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 472.46,
+      "price_usd": 476.88,
       "prev_close_usd": 475.46,
-      "change_pct": -0.63,
-      "volume": 11215801,
+      "change_pct": 0.3,
+      "volume": 27281700,
       "source": "yahoo-finance"
     },
     {
@@ -109,10 +109,10 @@
       "category": "us_equity",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 130.934,
+      "price_usd": 129.86,
       "prev_close_usd": 156.67,
-      "change_pct": -16.43,
-      "volume": 140631330,
+      "change_pct": -17.11,
+      "volume": 230735700,
       "source": "yahoo-finance"
     },
     {
@@ -121,10 +121,10 @@
       "category": "us_equity",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 260.37,
+      "price_usd": 259.43,
       "prev_close_usd": 262.48,
-      "change_pct": -0.8,
-      "volume": 15109792,
+      "change_pct": -1.16,
+      "volume": 30928700,
       "source": "yahoo-finance"
     },
     {
@@ -133,10 +133,10 @@
       "category": "us_equity",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 286.56,
+      "price_usd": 284.55,
       "prev_close_usd": 299.98,
-      "change_pct": -4.47,
-      "volume": 12339158,
+      "change_pct": -5.14,
+      "volume": 32667400,
       "source": "yahoo-finance"
     },
     {
@@ -145,10 +145,10 @@
       "category": "us_equity",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 666.213,
+      "price_usd": 660.62,
       "prev_close_usd": 647.97,
-      "change_pct": 2.82,
-      "volume": 10346347,
+      "change_pct": 1.95,
+      "volume": 16818800,
       "source": "yahoo-finance"
     },
     {
@@ -157,10 +157,10 @@
       "category": "us_equity",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 358.581,
+      "price_usd": 364.7,
       "prev_close_usd": 424.46,
-      "change_pct": -15.52,
-      "volume": 23673661,
+      "change_pct": -14.08,
+      "volume": 41035300,
       "source": "yahoo-finance"
     },
     {
@@ -169,10 +169,10 @@
       "category": "us_equity",
       "exchange": "NYSE",
       "currency": "USD",
-      "price_usd": 309.585,
+      "price_usd": 311.53,
       "prev_close_usd": 324.11,
-      "change_pct": -4.48,
-      "volume": 6165805,
+      "change_pct": -3.88,
+      "volume": 9980000,
       "source": "yahoo-finance"
     },
     {
@@ -181,10 +181,10 @@
       "category": "latam_adr",
       "exchange": "NasdaqGS",
       "currency": "USD",
-      "price_usd": 1452.68,
+      "price_usd": 1479.13,
       "prev_close_usd": 1551.04,
-      "change_pct": -6.34,
-      "volume": 309366,
+      "change_pct": -4.64,
+      "volume": 508500,
       "source": "yahoo-finance"
     },
     {
@@ -193,10 +193,10 @@
       "category": "latam_adr",
       "exchange": "NYSE",
       "currency": "USD",
-      "price_usd": 12.03,
+      "price_usd": 12.01,
       "prev_close_usd": 12.9,
-      "change_pct": -6.74,
-      "volume": 35494980,
+      "change_pct": -6.9,
+      "volume": 62397900,
       "source": "yahoo-finance"
     },
     {
@@ -205,10 +205,10 @@
       "category": "latam_adr",
       "exchange": "NYSE",
       "currency": "USD",
-      "price_usd": 16.315,
+      "price_usd": 16.35,
       "prev_close_usd": 16.87,
-      "change_pct": -3.29,
-      "volume": 17740930,
+      "change_pct": -3.08,
+      "volume": 35985000,
       "source": "yahoo-finance"
     },
     {
@@ -217,10 +217,10 @@
       "category": "latam_adr",
       "exchange": "NYSE",
       "currency": "USD",
-      "price_usd": 10.155,
+      "price_usd": 10.21,
       "prev_close_usd": 10.17,
-      "change_pct": -0.15,
-      "volume": 10729719,
+      "change_pct": 0.39,
+      "volume": 19960100,
       "source": "yahoo-finance"
     },
     {
@@ -229,10 +229,10 @@
       "category": "latam_adr",
       "exchange": "NYSE",
       "currency": "USD",
-      "price_usd": 12.54,
+      "price_usd": 12.59,
       "prev_close_usd": 13.98,
-      "change_pct": -10.3,
-      "volume": 482556,
+      "change_pct": -9.94,
+      "volume": 874400,
       "source": "yahoo-finance"
     },
     {
@@ -241,10 +241,10 @@
       "category": "latam_adr",
       "exchange": "NYSE",
       "currency": "USD",
-      "price_usd": 32.38,
+      "price_usd": 32.56,
       "prev_close_usd": 34.49,
-      "change_pct": -6.12,
-      "volume": 238272,
+      "change_pct": -5.6,
+      "volume": 747400,
       "source": "yahoo-finance"
     }
   ]
