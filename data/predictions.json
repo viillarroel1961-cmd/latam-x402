@@ -1,170 +1,150 @@
 {
   "market": "PREDICTION_MARKETS_POLYMARKET",
-  "updated_at_utc": "2026-12-11T05:51:14.517Z",
+  "updated_at_utc": "2026-12-11T23:26:01.557Z",
   "sources": [
     "gamma-api.polymarket.com/markets"
   ],
   "count": 40,
   "markets": [
     {
-      "id": "7415561",
-      "question": "Jazz vs. Lakers",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Jazz",
-          "probability_pct": 99.95
-        },
-        {
-          "outcome": "Lakers",
-          "probability_pct": 0.05
-        }
-      ],
-      "volume_24h_usd": 1057918.45,
-      "volume_total_usd": 1002693.98,
-      "liquidity_usd": 2967932.78,
-      "end_date": "2026-12-11T03:00:00Z",
-      "url": "https://polymarket.com/event/nba-uta-lal-2026-12-10"
-    },
-    {
-      "id": "7676434",
-      "question": "Counter-Strike: FURIA vs Spirit (BO3) - PGL Major Singapore Playoffs",
+      "id": "7743957",
+      "question": "Dota 2: Natus Vincere vs DO KONCA - Game 2 Winner",
       "topic": "other",
       "probabilities": [
         {
-          "outcome": "FURIA",
-          "probability_pct": 50.5
-        },
-        {
-          "outcome": "Spirit",
-          "probability_pct": 49.5
-        }
-      ],
-      "volume_24h_usd": 974136.44,
-      "volume_total_usd": 1190298.36,
-      "liquidity_usd": 1678525.81,
-      "end_date": "2026-12-11T18:00:00Z",
-      "url": "https://polymarket.com/event/cs2-furia-ts7-2026-12-11"
-    },
-    {
-      "id": "3215012",
-      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-      "topic": "macro",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 31.5
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 68.5
-        }
-      ],
-      "volume_24h_usd": 830607.7,
-      "volume_total_usd": 2700734.46,
-      "liquidity_usd": 607543.05,
-      "end_date": "2027-01-28T04:59:00Z",
-      "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
-    },
-    {
-      "id": "7415562",
-      "question": "Timberwolves vs. Kings",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Timberwolves",
+          "outcome": "Natus Vincere",
           "probability_pct": 0.05
         },
         {
-          "outcome": "Kings",
+          "outcome": "DO KONCA",
           "probability_pct": 99.95
         }
       ],
-      "volume_24h_usd": 724874.89,
-      "volume_total_usd": 590553.4,
-      "liquidity_usd": 1090446.3,
-      "end_date": "2026-12-11T03:00:00Z",
-      "url": "https://polymarket.com/event/nba-min-sac-2026-12-10"
+      "volume_24h_usd": 1768255.35,
+      "volume_total_usd": 1768255.35,
+      "liquidity_usd": 1123642.94,
+      "end_date": "2026-12-12T00:30:00Z",
+      "url": "https://polymarket.com/event/dota2-navi-konca-2026-12-11-game2"
     },
     {
-      "id": "7675372",
-      "question": "Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playoffs",
+      "id": "7743956",
+      "question": "Dota 2: Natus Vincere vs DO KONCA - Game 1 Winner",
       "topic": "other",
       "probabilities": [
         {
-          "outcome": "THE ONE",
-          "probability_pct": 12.5
+          "outcome": "Natus Vincere",
+          "probability_pct": 0.05
         },
         {
-          "outcome": "Vitality",
-          "probability_pct": 87.5
+          "outcome": "DO KONCA",
+          "probability_pct": 99.95
         }
       ],
-      "volume_24h_usd": 699025.76,
-      "volume_total_usd": 809829.71,
-      "liquidity_usd": 1215584.54,
-      "end_date": "2026-12-11T15:00:00Z",
-      "url": "https://polymarket.com/event/cs2-one6-vit-2026-12-11"
+      "volume_24h_usd": 1735862.48,
+      "volume_total_usd": 1735862.48,
+      "liquidity_usd": 620165.22,
+      "end_date": "2026-12-12T00:30:00Z",
+      "url": "https://polymarket.com/event/dota2-navi-konca-2026-12-11-game1"
     },
     {
-      "id": "679022",
-      "question": "Will David Lisnard win the 2027 French presidential election?",
-      "topic": "politics",
+      "id": "6053357",
+      "question": "Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Fury",
+          "probability_pct": 60.5
+        },
+        {
+          "outcome": "Joshua",
+          "probability_pct": 39.5
+        }
+      ],
+      "volume_24h_usd": 1719395.81,
+      "volume_total_usd": 2004942.61,
+      "liquidity_usd": 2736306.8,
+      "end_date": "2026-12-12T04:59:00Z",
+      "url": "https://polymarket.com/event/zuffa-fury-joshu-2026-12-11"
+    },
+    {
+      "id": "7698335",
+      "question": "Spurs vs. Celtics",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Spurs",
+          "probability_pct": 54.5
+        },
+        {
+          "outcome": "Celtics",
+          "probability_pct": 45.5
+        }
+      ],
+      "volume_24h_usd": 1560898.02,
+      "volume_total_usd": 1610947.05,
+      "liquidity_usd": 633916.86,
+      "end_date": "2026-12-12T01:00:00Z",
+      "url": "https://polymarket.com/event/nba-sas-bos-2026-12-11"
+    },
+    {
+      "id": "7743958",
+      "question": "Dota 2: Natus Vincere vs DO KONCA (BO3) - DreamLeague Playoffs",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Natus Vincere",
+          "probability_pct": 0.05
+        },
+        {
+          "outcome": "DO KONCA",
+          "probability_pct": 99.95
+        }
+      ],
+      "volume_24h_usd": 625193.48,
+      "volume_total_usd": 625193.48,
+      "liquidity_usd": 401788.22,
+      "end_date": "2026-12-12T00:30:00Z",
+      "url": "https://polymarket.com/event/dota2-navi-konca-2026-12-11"
+    },
+    {
+      "id": "7658061",
+      "question": "Next Gen ATP Finals, Group A: Darwin Blanch vs Joel Schwaerzler",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Darwin Blanch",
+          "probability_pct": 99.95
+        },
+        {
+          "outcome": "Joel Schwaerzler",
+          "probability_pct": 0.05
+        }
+      ],
+      "volume_24h_usd": 487787.31,
+      "volume_total_usd": 488988.49,
+      "liquidity_usd": 263065.55,
+      "end_date": "2026-12-16T13:00:00Z",
+      "url": "https://polymarket.com/event/atp-blanc-schwaer-2026-12-09"
+    },
+    {
+      "id": "7565596",
+      "question": "Will Frosinone Calcio win on 2026-12-11?",
+      "topic": "other",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 33.85
+          "probability_pct": 99.95
         },
         {
           "outcome": "No",
-          "probability_pct": 66.15
+          "probability_pct": 0.05
         }
       ],
-      "volume_24h_usd": 675370.98,
-      "volume_total_usd": 11729544.47,
-      "liquidity_usd": 600999.86,
-      "end_date": "2027-04-19T03:59:00Z",
-      "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election"
-    },
-    {
-      "id": "3215013",
-      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-      "topic": "macro",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 66.5
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 33.5
-        }
-      ],
-      "volume_24h_usd": 657852.74,
-      "volume_total_usd": 3127090.03,
-      "liquidity_usd": 521303.44,
-      "end_date": "2027-01-28T04:59:00Z",
-      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
-    },
-    {
-      "id": "3215011",
-      "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
-      "topic": "macro",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.85
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.15
-        }
-      ],
-      "volume_24h_usd": 481381.13,
-      "volume_total_usd": 2108543.01,
-      "liquidity_usd": 357282.73,
-      "end_date": "2027-01-28T04:59:00Z",
-      "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
+      "volume_24h_usd": 479171.14,
+      "volume_total_usd": 484227.46,
+      "liquidity_usd": 386132.09,
+      "end_date": "2026-12-11T19:45:00Z",
+      "url": "https://polymarket.com/event/sea-udi-fro-2026-12-11-fro"
     },
     {
       "id": "3215010",
@@ -180,56 +160,116 @@
           "probability_pct": 99.35
         }
       ],
-      "volume_24h_usd": 446509.12,
-      "volume_total_usd": 2008471.93,
-      "liquidity_usd": 309026.24,
+      "volume_24h_usd": 424234.49,
+      "volume_total_usd": 2267021.76,
+      "liquidity_usd": 151768.54,
       "end_date": "2027-01-28T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
     },
     {
-      "id": "3215014",
-      "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+      "id": "561248",
+      "question": "Will Vivek Ramaswamy win the 2028 US Presidential Election?",
+      "topic": "politics",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.15
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.85
+        }
+      ],
+      "volume_24h_usd": 402287.66,
+      "volume_total_usd": 38598100.04,
+      "liquidity_usd": 1014056.79,
+      "end_date": "2028-11-08T04:59:00Z",
+      "url": "https://polymarket.com/event/will-vivek-ramaswamy-win-the-2028-us-presidential-election"
+    },
+    {
+      "id": "678416",
+      "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 40.95
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 59.05
+        }
+      ],
+      "volume_24h_usd": 364165.72,
+      "volume_total_usd": 3894880.5,
+      "liquidity_usd": 119902.61,
+      "end_date": "2027-01-08T04:59:00Z",
+      "url": "https://polymarket.com/event/will-avengers-doomsday-be-the-top-grossing-movie-of-2026"
+    },
+    {
+      "id": "3215013",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
       "topic": "macro",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 1.15
+          "probability_pct": 74.5
         },
         {
           "outcome": "No",
-          "probability_pct": 98.85
+          "probability_pct": 25.5
         }
       ],
-      "volume_24h_usd": 412194.93,
-      "volume_total_usd": 1592310.9,
-      "liquidity_usd": 158635.79,
+      "volume_24h_usd": 358658.07,
+      "volume_total_usd": 3371343.91,
+      "liquidity_usd": 426950.13,
       "end_date": "2027-01-28T04:59:00Z",
-      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
+      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
     },
     {
-      "id": "7415563",
-      "question": "Rockets vs. Clippers",
+      "id": "7647466",
+      "question": "Flames vs. Flyers",
       "topic": "sports",
       "probabilities": [
         {
-          "outcome": "Rockets",
-          "probability_pct": 99.95
+          "outcome": "Flames",
+          "probability_pct": 33.5
         },
         {
-          "outcome": "Clippers",
-          "probability_pct": 0.05
+          "outcome": "Flyers",
+          "probability_pct": 66.5
         }
       ],
-      "volume_24h_usd": 382873.09,
-      "volume_total_usd": 378299.18,
-      "liquidity_usd": 136639.2,
-      "end_date": "2026-12-11T03:30:00Z",
-      "url": "https://polymarket.com/event/nba-hou-lac-2026-12-10"
+      "volume_24h_usd": 319749.47,
+      "volume_total_usd": 331437.35,
+      "liquidity_usd": 406007.24,
+      "end_date": "2026-12-12T00:00:00Z",
+      "url": "https://polymarket.com/event/nhl-cal-phi-2026-12-11"
     },
     {
-      "id": "561257",
-      "question": "Will Michelle Obama win the 2028 US Presidential Election?",
-      "topic": "politics",
+      "id": "663583",
+      "question": "Will the Iranian regime fall before 2027?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 1
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99
+        }
+      ],
+      "volume_24h_usd": 294899.51,
+      "volume_total_usd": 32977038.77,
+      "liquidity_usd": 704955.87,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026"
+    },
+    {
+      "id": "703257",
+      "question": "Will the US confirm that aliens exist before 2027?",
+      "topic": "other",
       "probabilities": [
         {
           "outcome": "Yes",
@@ -240,11 +280,251 @@
           "probability_pct": 99.45
         }
       ],
-      "volume_24h_usd": 362296.66,
-      "volume_total_usd": 20205748.89,
-      "liquidity_usd": 779718.95,
-      "end_date": "2028-11-08T04:59:00Z",
-      "url": "https://polymarket.com/event/will-michelle-obama-win-the-2028-us-presidential-election"
+      "volume_24h_usd": 287689.96,
+      "volume_total_usd": 49594183.72,
+      "liquidity_usd": 1502023.22,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/will-the-us-confirm-that-aliens-exist-before-2027-789-924-249"
+    },
+    {
+      "id": "3215014",
+      "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+      "topic": "macro",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 1.55
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 98.45
+        }
+      ],
+      "volume_24h_usd": 279899.13,
+      "volume_total_usd": 1728361.46,
+      "liquidity_usd": 202026.1,
+      "end_date": "2027-01-28T04:59:00Z",
+      "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
+    },
+    {
+      "id": "7647471",
+      "question": "Rangers vs. Red Wings",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Rangers",
+          "probability_pct": 46.5
+        },
+        {
+          "outcome": "Red Wings",
+          "probability_pct": 53.5
+        }
+      ],
+      "volume_24h_usd": 279236.93,
+      "volume_total_usd": 287662.06,
+      "liquidity_usd": 384818.85,
+      "end_date": "2026-12-12T00:00:00Z",
+      "url": "https://polymarket.com/event/nhl-nyr-det-2026-12-11"
+    },
+    {
+      "id": "3215012",
+      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+      "topic": "macro",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 23.5
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 76.5
+        }
+      ],
+      "volume_24h_usd": 261778.9,
+      "volume_total_usd": 2867297.85,
+      "liquidity_usd": 554143.86,
+      "end_date": "2027-01-28T04:59:00Z",
+      "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
+    },
+    {
+      "id": "678414",
+      "question": "Will Spider-Man: Brand New Day be the top grossing movie of 2026?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 59.5
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 40.5
+        }
+      ],
+      "volume_24h_usd": 243000.63,
+      "volume_total_usd": 2505759.02,
+      "liquidity_usd": 87521.77,
+      "end_date": "2027-01-08T04:59:00Z",
+      "url": "https://polymarket.com/event/will-spider-man-brand-new-day-be-the-top-grossing-movie-of-2026"
+    },
+    {
+      "id": "3215011",
+      "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+      "topic": "macro",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.8
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.2
+        }
+      ],
+      "volume_24h_usd": 241587.14,
+      "volume_total_usd": 2209455,
+      "liquidity_usd": 352920.38,
+      "end_date": "2027-01-28T04:59:00Z",
+      "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
+    },
+    {
+      "id": "7287077",
+      "question": "Jensen Huang announced resignation or removal again by December 31, 2026?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 5.25
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 94.75
+        }
+      ],
+      "volume_24h_usd": 229496.62,
+      "volume_total_usd": 3779223.91,
+      "liquidity_usd": 279030.38,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/jensen-huang-announced-resignation-or-removal-again-by-december-31-2026"
+    },
+    {
+      "id": "1057883",
+      "question": "Will Bitcoin reach $250,000 by December 31, 2026?",
+      "topic": "crypto",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.15
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.85
+        }
+      ],
+      "volume_24h_usd": 226823.31,
+      "volume_total_usd": 6274216.86,
+      "liquidity_usd": 167438.77,
+      "end_date": "2027-01-01T05:00:00Z",
+      "url": "https://polymarket.com/event/will-bitcoin-reach-250000-by-december-31-2026-579-442"
+    },
+    {
+      "id": "6364436",
+      "question": "Government shutdown by December 12?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 5.1
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 94.9
+        }
+      ],
+      "volume_24h_usd": 225285.19,
+      "volume_total_usd": 893700.09,
+      "liquidity_usd": 68597.02,
+      "end_date": "2026-12-13T04:59:00Z",
+      "url": "https://polymarket.com/event/government-shutdown-by-december-12"
+    },
+    {
+      "id": "2243319",
+      "question": "Will New Orleans Pelicans win the 2027 NBA Finals?",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.15
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.85
+        }
+      ],
+      "volume_24h_usd": 217914.95,
+      "volume_total_usd": 1467416.52,
+      "liquidity_usd": 214086.24,
+      "end_date": "2027-07-01T03:59:00Z",
+      "url": "https://polymarket.com/event/will-new-orleans-pelicans-win-the-2027-nba-finals"
+    },
+    {
+      "id": "6684984",
+      "question": "Will FURIA Win the PGL Major Singapore 2026?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 53.5
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 46.5
+        }
+      ],
+      "volume_24h_usd": 214080.56,
+      "volume_total_usd": 930954.46,
+      "liquidity_usd": 176526.43,
+      "end_date": "2026-12-15T04:59:00Z",
+      "url": "https://polymarket.com/event/will-furia-win-the-pgl-major-singapore-2026-1793811600000"
+    },
+    {
+      "id": "701503",
+      "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+      "topic": "crypto",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 13.95
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 86.05
+        }
+      ],
+      "volume_24h_usd": 203365.76,
+      "volume_total_usd": 6833679.76,
+      "liquidity_usd": 135127.3,
+      "end_date": "2027-01-01T05:00:00Z",
+      "url": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
+    },
+    {
+      "id": "6684998",
+      "question": "Will THE ONE (1win) Win the PGL Major Singapore 2026?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 7.15
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 92.85
+        }
+      ],
+      "volume_24h_usd": 191334.81,
+      "volume_total_usd": 573300.44,
+      "liquidity_usd": 144926.36,
+      "end_date": "2026-12-15T04:59:00Z",
+      "url": "https://polymarket.com/event/will-1win-win-the-pgl-major-singapore-2026-1793811600000"
     },
     {
       "id": "1144471",
@@ -260,451 +540,11 @@
           "probability_pct": 98.5
         }
       ],
-      "volume_24h_usd": 342276.55,
-      "volume_total_usd": 21585040.08,
-      "liquidity_usd": 350087.42,
+      "volume_24h_usd": 182163.99,
+      "volume_total_usd": 21742229.72,
+      "liquidity_usd": 335231.7,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
-    },
-    {
-      "id": "7287077",
-      "question": "Jensen Huang announced resignation or removal again by December 31, 2026?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 6.95
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 93.05
-        }
-      ],
-      "volume_24h_usd": 321833.39,
-      "volume_total_usd": 3690768.17,
-      "liquidity_usd": 316815.66,
-      "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/jensen-huang-announced-resignation-or-removal-again-by-december-31-2026"
-    },
-    {
-      "id": "3344896",
-      "question": "Will Grand Theft Auto VI win Game of the Year at the 2026 Game Awards?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 99.95
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 0.05
-        }
-      ],
-      "volume_24h_usd": 275927.27,
-      "volume_total_usd": 911938.58,
-      "liquidity_usd": 467933.07,
-      "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/will-grand-theft-auto-vi-win-game-of-the-year-at-the-2026-game-awards-20260804145651075"
-    },
-    {
-      "id": "6053357",
-      "question": "Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Fury",
-          "probability_pct": 59.5
-        },
-        {
-          "outcome": "Joshua",
-          "probability_pct": 40.5
-        }
-      ],
-      "volume_24h_usd": 264785.39,
-      "volume_total_usd": 363642.81,
-      "liquidity_usd": 1298431.45,
-      "end_date": "2026-12-12T04:59:00Z",
-      "url": "https://polymarket.com/event/zuffa-fury-joshu-2026-12-11"
-    },
-    {
-      "id": "7715383",
-      "question": "Jazz vs. Lakers: O/U 243.5",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Over",
-          "probability_pct": 0.05
-        },
-        {
-          "outcome": "Under",
-          "probability_pct": 99.95
-        }
-      ],
-      "volume_24h_usd": 261172.82,
-      "volume_total_usd": 260931.52,
-      "liquidity_usd": 91258.26,
-      "end_date": "2026-12-11T03:00:00Z",
-      "url": "https://polymarket.com/event/nba-uta-lal-2026-12-10-total-243pt5"
-    },
-    {
-      "id": "679026",
-      "question": "Will Gabriel Attal win the 2027 French presidential election?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.25
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.75
-        }
-      ],
-      "volume_24h_usd": 247872.61,
-      "volume_total_usd": 5228944.8,
-      "liquidity_usd": 632940.74,
-      "end_date": "2027-04-19T03:59:00Z",
-      "url": "https://polymarket.com/event/will-gabriel-attal-win-the-2027-french-presidential-election"
-    },
-    {
-      "id": "678416",
-      "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 37
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 63
-        }
-      ],
-      "volume_24h_usd": 210285.2,
-      "volume_total_usd": 3638278.3,
-      "liquidity_usd": 215247.74,
-      "end_date": "2027-01-08T04:59:00Z",
-      "url": "https://polymarket.com/event/will-avengers-doomsday-be-the-top-grossing-movie-of-2026"
-    },
-    {
-      "id": "7698585",
-      "question": "Spread: Rockets (-9.5)",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Rockets",
-          "probability_pct": 86.5
-        },
-        {
-          "outcome": "Clippers",
-          "probability_pct": 13.5
-        }
-      ],
-      "volume_24h_usd": 192563.47,
-      "volume_total_usd": 192627.82,
-      "liquidity_usd": 21291.28,
-      "end_date": "2026-12-11T03:30:00Z",
-      "url": "https://polymarket.com/event/nba-hou-lac-2026-12-10-spread-away-9pt5"
-    },
-    {
-      "id": "7698357",
-      "question": "Nonthaburi 3: Matthew Dellavedova vs Ognjen Milic",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Matthew Dellavedova",
-          "probability_pct": 99.95
-        },
-        {
-          "outcome": "Ognjen Milic",
-          "probability_pct": 0.05
-        }
-      ],
-      "volume_24h_usd": 187625.74,
-      "volume_total_usd": 190047.48,
-      "liquidity_usd": 524477.12,
-      "end_date": "2026-12-18T03:00:00Z",
-      "url": "https://polymarket.com/event/atp-dellave-milic-2026-12-10"
-    },
-    {
-      "id": "665374",
-      "question": "Will the U.S. invade Iran before 2027?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 2.95
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 97.05
-        }
-      ],
-      "volume_24h_usd": 182571.78,
-      "volume_total_usd": 83507936.01,
-      "liquidity_usd": 260421.68,
-      "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027"
-    },
-    {
-      "id": "678414",
-      "question": "Will Spider-Man: Brand New Day be the top grossing movie of 2026?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 63.5
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 36.5
-        }
-      ],
-      "volume_24h_usd": 169373.35,
-      "volume_total_usd": 2277963.4,
-      "liquidity_usd": 183568.22,
-      "end_date": "2027-01-08T04:59:00Z",
-      "url": "https://polymarket.com/event/will-spider-man-brand-new-day-be-the-top-grossing-movie-of-2026"
-    },
-    {
-      "id": "559651",
-      "question": "Xi Jinping out before 2027?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.45
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.55
-        }
-      ],
-      "volume_24h_usd": 168122.19,
-      "volume_total_usd": 18636053.88,
-      "liquidity_usd": 510945.16,
-      "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/xi-jinping-out-before-2027"
-    },
-    {
-      "id": "6831496",
-      "question": "US x Iran Effective Ceasefire by November 30?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 91.1
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 8.9
-        }
-      ],
-      "volume_24h_usd": 167553.76,
-      "volume_total_usd": 1149895.51,
-      "liquidity_usd": 29712.84,
-      "end_date": "2026-11-30T20:29:00Z",
-      "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-by-november-30-20261108"
-    },
-    {
-      "id": "6367369",
-      "question": "Israel x Iran ceasefire continues through December 15?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 97.7
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 2.3
-        }
-      ],
-      "volume_24h_usd": 165710.92,
-      "volume_total_usd": 2473705.3,
-      "liquidity_usd": 103603.67,
-      "end_date": "2026-12-16T04:59:00Z",
-      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-15"
-    },
-    {
-      "id": "7494401",
-      "question": "Will Elon Musk post 320-339 tweets from December 4 to December 11, 2026?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.05
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.95
-        }
-      ],
-      "volume_24h_usd": 165557.97,
-      "volume_total_usd": 296388.69,
-      "liquidity_usd": 60113.58,
-      "end_date": "2026-12-11T17:00:00Z",
-      "url": "https://polymarket.com/event/elon-musk-of-tweets-december-4-december-11-2026-320-339"
-    },
-    {
-      "id": "701503",
-      "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-      "topic": "crypto",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 16.4
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 83.6
-        }
-      ],
-      "volume_24h_usd": 164388.48,
-      "volume_total_usd": 6739616.63,
-      "liquidity_usd": 144053.44,
-      "end_date": "2027-01-01T05:00:00Z",
-      "url": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
-    },
-    {
-      "id": "7716695",
-      "question": "Counter-Strike: LAG Gaming vs Voca (BO3) - ESL Challenger League North America Cup #4 Playoffs",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "LAG Gaming",
-          "probability_pct": 0.05
-        },
-        {
-          "outcome": "Voca",
-          "probability_pct": 99.95
-        }
-      ],
-      "volume_24h_usd": 151352.65,
-      "volume_total_usd": 151352.65,
-      "liquidity_usd": 157801.84,
-      "end_date": "2026-12-11T08:20:00Z",
-      "url": "https://polymarket.com/event/cs2-lag-voc-2026-12-10"
-    },
-    {
-      "id": "561993",
-      "question": "Will John Thune win the 2028 Republican presidential nomination?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.05
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.95
-        }
-      ],
-      "volume_24h_usd": 150000,
-      "volume_total_usd": 39476558.51,
-      "liquidity_usd": 997622.66,
-      "end_date": "2028-11-08T04:59:00Z",
-      "url": "https://polymarket.com/event/will-john-thune-win-the-2028-republican-presidential-nomination"
-    },
-    {
-      "id": "7708020",
-      "question": "Rockets vs. Clippers: O/U 221.5",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Over",
-          "probability_pct": 89
-        },
-        {
-          "outcome": "Under",
-          "probability_pct": 11
-        }
-      ],
-      "volume_24h_usd": 146791.03,
-      "volume_total_usd": 146811.03,
-      "liquidity_usd": 3576.01,
-      "end_date": "2026-12-11T03:30:00Z",
-      "url": "https://polymarket.com/event/nba-hou-lac-2026-12-10-total-221pt5"
-    },
-    {
-      "id": "679018",
-      "question": "Will Marine Le Pen win the 2027 French presidential election?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 38.45
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 61.55
-        }
-      ],
-      "volume_24h_usd": 142080.69,
-      "volume_total_usd": 7632356.97,
-      "liquidity_usd": 739248.19,
-      "end_date": "2027-04-19T03:59:00Z",
-      "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election"
-    },
-    {
-      "id": "1057883",
-      "question": "Will Bitcoin reach $250,000 by December 31, 2026?",
-      "topic": "crypto",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.05
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.95
-        }
-      ],
-      "volume_24h_usd": 138111.95,
-      "volume_total_usd": 6184547.21,
-      "liquidity_usd": 257368.75,
-      "end_date": "2027-01-01T05:00:00Z",
-      "url": "https://polymarket.com/event/will-bitcoin-reach-250000-by-december-31-2026-579-442"
-    },
-    {
-      "id": "679019",
-      "question": "Will Jordan Bardella win the 2027 French presidential election?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 2.3
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 97.7
-        }
-      ],
-      "volume_24h_usd": 137357.86,
-      "volume_total_usd": 4887825.16,
-      "liquidity_usd": 315425.49,
-      "end_date": "2027-04-19T03:59:00Z",
-      "url": "https://polymarket.com/event/will-jordan-bardella-win-the-2027-french-presidential-election"
-    },
-    {
-      "id": "7715375",
-      "question": "Jazz vs. Lakers: O/U 241.5",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Over",
-          "probability_pct": 0.05
-        },
-        {
-          "outcome": "Under",
-          "probability_pct": 99.95
-        }
-      ],
-      "volume_24h_usd": 135638.8,
-      "volume_total_usd": 135396.52,
-      "liquidity_usd": 92492.89,
-      "end_date": "2026-12-11T03:00:00Z",
-      "url": "https://polymarket.com/event/nba-uta-lal-2026-12-10-total-241pt5"
     },
     {
       "id": "3399468",
@@ -713,98 +553,258 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 90
+          "probability_pct": 90.5
         },
         {
           "outcome": "No",
-          "probability_pct": 10
+          "probability_pct": 9.5
         }
       ],
-      "volume_24h_usd": 133855.39,
-      "volume_total_usd": 4910054.89,
-      "liquidity_usd": 249972.02,
+      "volume_24h_usd": 181524.88,
+      "volume_total_usd": 5087269.11,
+      "liquidity_usd": 60833.74,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415"
     },
     {
-      "id": "559667",
-      "question": "Will Michelle Obama win the 2028 Democratic presidential nomination?",
+      "id": "4370942",
+      "question": "Will Union Saint-Gilloise finish first in UEL league phase?",
       "topic": "other",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 0.75
+          "probability_pct": 0.65
         },
         {
           "outcome": "No",
-          "probability_pct": 99.25
+          "probability_pct": 99.35
         }
       ],
-      "volume_24h_usd": 127756.59,
-      "volume_total_usd": 27099647.75,
-      "liquidity_usd": 547898.08,
-      "end_date": "2028-11-08T04:59:00Z",
-      "url": "https://polymarket.com/event/will-michelle-obama-win-the-2028-democratic-presidential-nomination-777"
+      "volume_24h_usd": 178281.58,
+      "volume_total_usd": 183000.44,
+      "liquidity_usd": 3038.24,
+      "end_date": "2027-02-28T23:59:00Z",
+      "url": "https://polymarket.com/event/will-union-saint-gilloise-finish-first-in-uel-league-phase"
     },
     {
-      "id": "701541",
-      "question": "Will Ethereum reach $7,500 by December 31, 2026?",
-      "topic": "crypto",
+      "id": "7647461",
+      "question": "Islanders vs. Hurricanes",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Islanders",
+          "probability_pct": 21.5
+        },
+        {
+          "outcome": "Hurricanes",
+          "probability_pct": 78.5
+        }
+      ],
+      "volume_24h_usd": 177047.56,
+      "volume_total_usd": 186643.58,
+      "liquidity_usd": 399934.54,
+      "end_date": "2026-12-12T00:00:00Z",
+      "url": "https://polymarket.com/event/nhl-nyi-car-2026-12-11"
+    },
+    {
+      "id": "679022",
+      "question": "Will David Lisnard win the 2027 French presidential election?",
+      "topic": "politics",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 0.05
+          "probability_pct": 31.65
         },
         {
           "outcome": "No",
-          "probability_pct": 99.95
+          "probability_pct": 68.35
         }
       ],
-      "volume_24h_usd": 127000.91,
-      "volume_total_usd": 487612.49,
-      "liquidity_usd": 221710.7,
-      "end_date": "2027-01-01T05:00:00Z",
-      "url": "https://polymarket.com/event/will-ethereum-reach-7500-by-december-31-2026"
+      "volume_24h_usd": 176225.57,
+      "volume_total_usd": 11875370.88,
+      "liquidity_usd": 608008.9,
+      "end_date": "2027-04-19T03:59:00Z",
+      "url": "https://polymarket.com/event/will-david-lisnard-win-the-2027-french-presidential-election"
     },
     {
-      "id": "663583",
-      "question": "Will the Iranian regime fall before 2027?",
+      "id": "679018",
+      "question": "Will Marine Le Pen win the 2027 French presidential election?",
+      "topic": "politics",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 42.95
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 57.05
+        }
+      ],
+      "volume_24h_usd": 171732.07,
+      "volume_total_usd": 7784815.21,
+      "liquidity_usd": 786827.37,
+      "end_date": "2027-04-19T03:59:00Z",
+      "url": "https://polymarket.com/event/will-marine-le-pen-win-the-2027-french-presidential-election"
+    },
+    {
+      "id": "1393322",
+      "question": "Predict.fun FDV above $600M one day after launch?",
       "topic": "other",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 1.05
+          "probability_pct": 93.2
         },
         {
           "outcome": "No",
-          "probability_pct": 98.95
+          "probability_pct": 6.8
         }
       ],
-      "volume_24h_usd": 127000.1,
-      "volume_total_usd": 32688746.25,
-      "liquidity_usd": 501179.94,
+      "volume_24h_usd": 169698.49,
+      "volume_total_usd": 857223.37,
+      "liquidity_usd": 26556.95,
+      "end_date": "2028-01-01T05:00:00Z",
+      "url": "https://polymarket.com/event/predictfun-fdv-above-600m-one-day-after-launch"
+    },
+    {
+      "id": "1393324",
+      "question": "Predict.fun FDV above $1B one day after launch?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 31.1
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 68.9
+        }
+      ],
+      "volume_24h_usd": 166895.02,
+      "volume_total_usd": 2129045.38,
+      "liquidity_usd": 32516.84,
+      "end_date": "2028-01-01T05:00:00Z",
+      "url": "https://polymarket.com/event/predictfun-fdv-above-1b-one-day-after-launch"
+    },
+    {
+      "id": "1294368",
+      "question": "Will Gold (GC) hit (HIGH) $6,000 by end of December?",
+      "topic": "macro",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.85
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.15
+        }
+      ],
+      "volume_24h_usd": 165857.36,
+      "volume_total_usd": 1925810.71,
+      "liquidity_usd": 149551.93,
+      "end_date": "2026-12-31T00:00:00Z",
+      "url": "https://polymarket.com/event/will-gold-gc-hit-high-6000-by-end-of-december"
+    },
+    {
+      "id": "7718892",
+      "question": "W15 Hamilton: Zayah Baker vs Junhan Zhang",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Zayah Baker",
+          "probability_pct": 20.5
+        },
+        {
+          "outcome": "Junhan Zhang",
+          "probability_pct": 79.5
+        }
+      ],
+      "volume_24h_usd": 165440.11,
+      "volume_total_usd": 165533.62,
+      "liquidity_usd": 22965.05,
+      "end_date": "2026-12-17T21:00:00Z",
+      "url": "https://polymarket.com/event/itf-baker5-zhang3-2026-12-10"
+    },
+    {
+      "id": "2264328",
+      "question": "Russia x Ukraine ceasefire by December 31, 2026?",
+      "topic": "politics",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 2.85
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 97.15
+        }
+      ],
+      "volume_24h_usd": 158683.04,
+      "volume_total_usd": 2474215.44,
+      "liquidity_usd": 94967.96,
       "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026"
+      "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by-december-31-2026"
     },
     {
-      "id": "7287078",
-      "question": "Jensen Huang announced resignation or removal again by March 31, 2027?",
-      "topic": "other",
+      "id": "666861",
+      "question": "Trump out as President before 2027?",
+      "topic": "politics",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 28.5
+          "probability_pct": 0.65
         },
         {
           "outcome": "No",
-          "probability_pct": 71.5
+          "probability_pct": 99.35
         }
       ],
-      "volume_24h_usd": 125810.06,
-      "volume_total_usd": 1433959.85,
-      "liquidity_usd": 32747.27,
-      "end_date": "2027-04-01T03:59:00Z",
-      "url": "https://polymarket.com/event/jensen-huang-announced-resignation-or-removal-again-by-march-31-2027"
+      "volume_24h_usd": 156084.23,
+      "volume_total_usd": 16614690.55,
+      "liquidity_usd": 504452.4,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/trump-out-as-president-before-2027"
+    },
+    {
+      "id": "7746721",
+      "question": "Counter-Strike: THE ONE vs FURIA (BO3) - PGL Major Singapore Playoffs",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "THE ONE",
+          "probability_pct": 20.5
+        },
+        {
+          "outcome": "FURIA",
+          "probability_pct": 79.5
+        }
+      ],
+      "volume_24h_usd": 146458.07,
+      "volume_total_usd": 146458.07,
+      "liquidity_usd": 480546.74,
+      "end_date": "2026-12-12T18:00:00Z",
+      "url": "https://polymarket.com/event/cs2-one6-furia-2026-12-12"
+    },
+    {
+      "id": "567621",
+      "question": "Will China invade Taiwan by end of 2026?",
+      "topic": "politics",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.55
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.45
+        }
+      ],
+      "volume_24h_usd": 140945.39,
+      "volume_total_usd": 48710183.09,
+      "liquidity_usd": 227378.83,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/will-china-invade-taiwan-before-2027"
     }
   ]
 }
