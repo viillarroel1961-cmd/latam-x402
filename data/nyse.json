@@ -1,6 +1,6 @@
 {
   "market": "NYSE_US_LATAM",
-  "updated_at_utc": "2026-12-18T05:17:37.249Z",
+  "updated_at_utc": "2026-12-18T12:40:38.341Z",
   "delay_notice": "Standard delayed / end-of-day quotes (~15 min)",
   "coverage": {
     "total": 20,
@@ -148,7 +148,7 @@
       "price_usd": 703.8,
       "prev_close_usd": 649.34,
       "change_pct": 8.39,
-      "volume": 16946790,
+      "volume": 16970200,
       "source": "yahoo-finance"
     },
     {
@@ -196,7 +196,7 @@
       "price_usd": 12.64,
       "prev_close_usd": 12.23,
       "change_pct": 3.35,
-      "volume": 51673401,
+      "volume": 52811200,
       "source": "yahoo-finance"
     },
     {
