@@ -1,6 +1,6 @@
 {
   "market": "NYSE_US_LATAM",
-  "updated_at_utc": "2026-12-17T23:37:23.513Z",
+  "updated_at_utc": "2026-12-18T05:17:37.249Z",
   "delay_notice": "Standard delayed / end-of-day quotes (~15 min)",
   "coverage": {
     "total": 20,
@@ -16,7 +16,7 @@
       "price_usd": 719.14,
       "prev_close_usd": 703.5,
       "change_pct": 2.22,
-      "volume": 74581650,
+      "volume": 75666100,
       "source": "yahoo-finance"
     },
     {
@@ -28,7 +28,7 @@
       "price_usd": 667.39,
       "prev_close_usd": 632.6,
       "change_pct": 5.5,
-      "volume": 58032734,
+      "volume": 59438000,
       "source": "yahoo-finance"
     },
     {
@@ -40,7 +40,7 @@
       "price_usd": 490.23,
       "prev_close_usd": 491.58,
       "change_pct": -0.27,
-      "volume": 3374209,
+      "volume": 3530400,
       "source": "yahoo-finance"
     },
     {
@@ -52,7 +52,7 @@
       "price_usd": 339.19,
       "prev_close_usd": 338.14,
       "change_pct": 0.31,
-      "volume": 7484725,
+      "volume": 7506100,
       "source": "yahoo-finance"
     },
     {
@@ -64,7 +64,7 @@
       "price_usd": 136.02,
       "prev_close_usd": 136.33,
       "change_pct": -0.23,
-      "volume": 1850578,
+      "volume": 1854300,
       "source": "yahoo-finance"
     },
     {
@@ -76,7 +76,7 @@
       "price_usd": 29.03,
       "prev_close_usd": 29.69,
       "change_pct": -2.22,
-      "volume": 2103216,
+      "volume": 2103200,
       "source": "yahoo-finance"
     },
     {
@@ -88,7 +88,7 @@
       "price_usd": 328.73,
       "prev_close_usd": 341.43,
       "change_pct": -3.72,
-      "volume": 61762618,
+      "volume": 62507700,
       "source": "yahoo-finance"
     },
     {
@@ -100,7 +100,7 @@
       "price_usd": 439.2,
       "prev_close_usd": 441.6,
       "change_pct": -0.54,
-      "volume": 35083352,
+      "volume": 35551100,
       "source": "yahoo-finance"
     },
     {
@@ -112,7 +112,7 @@
       "price_usd": 137.77,
       "prev_close_usd": 125.57,
       "change_pct": 9.72,
-      "volume": 382040245,
+      "volume": 386340900,
       "source": "yahoo-finance"
     },
     {
@@ -124,7 +124,7 @@
       "price_usd": 259.43,
       "prev_close_usd": 249.89,
       "change_pct": 3.82,
-      "volume": 47356451,
+      "volume": 47497400,
       "source": "yahoo-finance"
     },
     {
@@ -136,7 +136,7 @@
       "price_usd": 279.92,
       "prev_close_usd": 271.98,
       "change_pct": 2.92,
-      "volume": 35127656,
+      "volume": 36221400,
       "source": "yahoo-finance"
     },
     {
@@ -160,7 +160,7 @@
       "price_usd": 376.03,
       "prev_close_usd": 347.87,
       "change_pct": 8.09,
-      "volume": 25799701,
+      "volume": 26533700,
       "source": "yahoo-finance"
     },
     {
@@ -172,7 +172,7 @@
       "price_usd": 300.9,
       "prev_close_usd": 303.18,
       "change_pct": -0.75,
-      "volume": 9122970,
+      "volume": 9342500,
       "source": "yahoo-finance"
     },
     {
@@ -184,7 +184,7 @@
       "price_usd": 1445.32,
       "prev_close_usd": 1420,
       "change_pct": 1.78,
-      "volume": 487542,
+      "volume": 487900,
       "source": "yahoo-finance"
     },
     {
@@ -208,7 +208,7 @@
       "price_usd": 15.87,
       "prev_close_usd": 16.24,
       "change_pct": -2.28,
-      "volume": 21299566,
+      "volume": 21300700,
       "source": "yahoo-finance"
     },
     {
@@ -220,7 +220,7 @@
       "price_usd": 9.7,
       "prev_close_usd": 9.94,
       "change_pct": -2.41,
-      "volume": 36521439,
+      "volume": 36711600,
       "source": "yahoo-finance"
     },
     {
@@ -232,7 +232,7 @@
       "price_usd": 12.55,
       "prev_close_usd": 12.7,
       "change_pct": -1.18,
-      "volume": 2025624,
+      "volume": 2025600,
       "source": "yahoo-finance"
     },
     {
@@ -244,7 +244,7 @@
       "price_usd": 36.02,
       "prev_close_usd": 33.35,
       "change_pct": 8.01,
-      "volume": 1417335,
+      "volume": 1417500,
       "source": "yahoo-finance"
     }
   ]
