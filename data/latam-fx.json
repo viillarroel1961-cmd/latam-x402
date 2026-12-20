@@ -1,6 +1,6 @@
 {
   "market": "LATAM_FX_P2P",
-  "updated_at_utc": "2026-12-19T21:15:11.817Z",
+  "updated_at_utc": "2026-12-20T00:54:52.024Z",
   "sources": [
     "open.er-api.com",
     "dolarapi.com/ar",
@@ -15,10 +15,10 @@
       "currency": "VES",
       "official_usd": 940.7704,
       "parallel_usd": 1093.5423,
-      "usdt_p2p_buy": 1096.5,
-      "usdt_p2p_sell": 1097,
-      "usdt_p2p_mid": 1096.75,
-      "spread_vs_official_pct": 16.58
+      "usdt_p2p_buy": 1096.99,
+      "usdt_p2p_sell": 1097.2,
+      "usdt_p2p_mid": 1097.095,
+      "spread_vs_official_pct": 16.62
     },
     {
       "code": "AR",
@@ -26,10 +26,10 @@
       "currency": "ARS",
       "official_usd": 1650,
       "parallel_usd": 1690,
-      "usdt_p2p_buy": 1751.99,
-      "usdt_p2p_sell": 1748,
-      "usdt_p2p_mid": 1749.995,
-      "spread_vs_official_pct": 6.06,
+      "usdt_p2p_buy": 1753.98,
+      "usdt_p2p_sell": 1750.25,
+      "usdt_p2p_mid": 1752.115,
+      "spread_vs_official_pct": 6.19,
       "mep_usd": 1661.3,
       "ccl_usd": 1748.2,
       "cripto_usd": 1747.91
@@ -38,18 +38,18 @@
       "code": "CO",
       "country": "Colombia",
       "currency": "COP",
-      "official_usd": 3470.817,
+      "official_usd": 3470.0769,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3405,
-      "usdt_p2p_sell": 3400,
-      "usdt_p2p_mid": 3402.5,
-      "spread_vs_official_pct": -1.97
+      "usdt_p2p_buy": 3415,
+      "usdt_p2p_sell": 3410,
+      "usdt_p2p_mid": 3412.5,
+      "spread_vs_official_pct": -1.66
     },
     {
       "code": "BR",
       "country": "Brazil",
       "currency": "BRL",
-      "official_usd": 5.6707,
+      "official_usd": 5.6716,
       "parallel_usd": null,
       "usdt_p2p_buy": null,
       "usdt_p2p_sell": null,
@@ -60,34 +60,34 @@
       "code": "MX",
       "country": "Mexico",
       "currency": "MXN",
-      "official_usd": 20.0627,
+      "official_usd": 20.077,
       "parallel_usd": null,
-      "usdt_p2p_buy": 20.28,
-      "usdt_p2p_sell": 20.19,
-      "usdt_p2p_mid": 20.235,
+      "usdt_p2p_buy": 20.3,
+      "usdt_p2p_sell": 20.2,
+      "usdt_p2p_mid": 20.25,
       "spread_vs_official_pct": 0.86
     },
     {
       "code": "CL",
       "country": "Chile",
       "currency": "CLP",
-      "official_usd": 1013.4195,
+      "official_usd": 1013.3979,
       "parallel_usd": null,
-      "usdt_p2p_buy": 1027,
-      "usdt_p2p_sell": 1026.6,
-      "usdt_p2p_mid": 1026.8,
-      "spread_vs_official_pct": 1.32
+      "usdt_p2p_buy": 1029.23,
+      "usdt_p2p_sell": 1026.26,
+      "usdt_p2p_mid": 1027.745,
+      "spread_vs_official_pct": 1.42
     },
     {
       "code": "PE",
       "country": "Peru",
       "currency": "PEN",
-      "official_usd": 3.4738,
+      "official_usd": 3.4731,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3.47,
-      "usdt_p2p_sell": 3.461,
-      "usdt_p2p_mid": 3.4655,
-      "spread_vs_official_pct": -0.24
+      "usdt_p2p_buy": 3.476,
+      "usdt_p2p_sell": 3.473,
+      "usdt_p2p_mid": 3.4745,
+      "spread_vs_official_pct": 0.04
     },
     {
       "code": "BO",
@@ -95,8 +95,8 @@
       "currency": "BOB",
       "official_usd": 11.74,
       "parallel_usd": 11.91,
-      "usdt_p2p_buy": 11.9,
-      "usdt_p2p_sell": 11.88,
+      "usdt_p2p_buy": 11.91,
+      "usdt_p2p_sell": 11.87,
       "usdt_p2p_mid": 11.89,
       "spread_vs_official_pct": 1.28
     }
