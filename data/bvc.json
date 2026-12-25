@@ -1,20 +1,20 @@
 {
   "market": "BVC_CARACAS",
-  "updated_at_utc": "2026-12-24T22:50:52.091Z",
+  "updated_at_utc": "2026-12-25T05:56:33.818Z",
   "sources": [
     "https://www.bolsadecaracas.com/resumen-mercado/"
   ],
   "fx_reference": {
     "usd_bcv": 948.9664,
-    "usdt_p2p_mid": 1101.5
+    "usdt_p2p_mid": 1103.4
   },
   "market_summary": {
     "trades_count": 2969,
     "shares_traded": 267541,
     "turnover_ves": 80241561.8,
-    "as_of_time": "18:50:53",
+    "as_of_time": "01:56:35",
     "turnover_usd_bcv": 84556.8,
-    "turnover_usd_p2p": 72847.54
+    "turnover_usd_p2p": 72722.1
   },
   "index": null,
   "coverage": {
@@ -33,7 +33,7 @@
       "turnover_ves": 912328.89,
       "turnover_usd_bcv": 961.39,
       "price_usd_bcv": 2.837824,
-      "price_usd_p2p": 2.444848,
+      "price_usd_p2p": 2.440638,
       "last_trade_time": "13:00:16",
       "status": "live"
     },
@@ -61,7 +61,7 @@
       "turnover_ves": 2000010,
       "turnover_usd_bcv": 2107.57,
       "price_usd_bcv": 2.107567,
-      "price_usd_p2p": 1.815715,
+      "price_usd_p2p": 1.812588,
       "last_trade_time": "09:22:49",
       "status": "cached"
     },
@@ -75,7 +75,7 @@
       "turnover_ves": 110368500,
       "turnover_usd_bcv": 116303.91,
       "price_usd_bcv": 1.580667,
-      "price_usd_p2p": 1.361779,
+      "price_usd_p2p": 1.359434,
       "last_trade_time": "11:34:08",
       "status": "cached"
     },
@@ -89,7 +89,7 @@
       "turnover_ves": 13523258.5,
       "turnover_usd_bcv": 14250.51,
       "price_usd_bcv": 0.268713,
-      "price_usd_p2p": 0.231502,
+      "price_usd_p2p": 0.231104,
       "last_trade_time": "13:00:17",
       "status": "live"
     },
@@ -103,7 +103,7 @@
       "turnover_ves": 9749242.93,
       "turnover_usd_bcv": 10273.54,
       "price_usd_bcv": 1.779304,
-      "price_usd_p2p": 1.53291,
+      "price_usd_p2p": 1.53027,
       "last_trade_time": "13:00:17",
       "status": "live"
     },
@@ -117,7 +117,7 @@
       "turnover_ves": 7243783.63,
       "turnover_usd_bcv": 7633.34,
       "price_usd_bcv": 0.990551,
-      "price_usd_p2p": 0.853382,
+      "price_usd_p2p": 0.851912,
       "last_trade_time": "13:00:18",
       "status": "live"
     },
@@ -131,7 +131,7 @@
       "turnover_ves": 2922413.91,
       "turnover_usd_bcv": 3079.58,
       "price_usd_bcv": 2.413141,
-      "price_usd_p2p": 2.078974,
+      "price_usd_p2p": 2.075394,
       "last_trade_time": "12:50:36",
       "status": "live"
     },
@@ -145,7 +145,7 @@
       "turnover_ves": 921866.03,
       "turnover_usd_bcv": 971.44,
       "price_usd_bcv": 0.631213,
-      "price_usd_p2p": 0.543804,
+      "price_usd_p2p": 0.542868,
       "last_trade_time": "12:48:30",
       "status": "live"
     },
@@ -159,7 +159,7 @@
       "turnover_ves": 73500,
       "turnover_usd_bcv": 77.45,
       "price_usd_bcv": 9.439386,
-      "price_usd_p2p": 8.132238,
+      "price_usd_p2p": 8.118235,
       "last_trade_time": "12:28:28",
       "status": "live"
     },
@@ -173,7 +173,7 @@
       "turnover_ves": 101614,
       "turnover_usd_bcv": 107.08,
       "price_usd_bcv": 2.484809,
-      "price_usd_p2p": 2.140717,
+      "price_usd_p2p": 2.137031,
       "last_trade_time": "10:41:45",
       "status": "live"
     },
@@ -187,7 +187,7 @@
       "turnover_ves": 203567.8,
       "turnover_usd_bcv": 214.52,
       "price_usd_bcv": 0.94839,
-      "price_usd_p2p": 0.817059,
+      "price_usd_p2p": 0.815652,
       "last_trade_time": "11:37:16",
       "status": "live"
     },
@@ -201,7 +201,7 @@
       "turnover_ves": 247767.87,
       "turnover_usd_bcv": 261.09,
       "price_usd_bcv": 1.196038,
-      "price_usd_p2p": 1.030413,
+      "price_usd_p2p": 1.028639,
       "last_trade_time": "12:54:28",
       "status": "live"
     },
@@ -215,7 +215,7 @@
       "turnover_ves": 1078184.2,
       "turnover_usd_bcv": 1136.17,
       "price_usd_bcv": 0.202325,
-      "price_usd_p2p": 0.174308,
+      "price_usd_p2p": 0.174008,
       "last_trade_time": "12:50:35",
       "status": "live"
     },
@@ -229,7 +229,7 @@
       "turnover_ves": 898624,
       "turnover_usd_bcv": 946.95,
       "price_usd_bcv": 1.221329,
-      "price_usd_p2p": 1.052202,
+      "price_usd_p2p": 1.05039,
       "last_trade_time": "12:35:30",
       "status": "live"
     },
@@ -271,7 +271,7 @@
       "turnover_ves": 259140,
       "turnover_usd_bcv": 273.08,
       "price_usd_bcv": 2.892621,
-      "price_usd_p2p": 2.492056,
+      "price_usd_p2p": 2.487765,
       "last_trade_time": "12:38:31",
       "status": "live"
     },
@@ -285,7 +285,7 @@
       "turnover_ves": 208982.6,
       "turnover_usd_bcv": 220.22,
       "price_usd_bcv": 0.084302,
-      "price_usd_p2p": 0.072628,
+      "price_usd_p2p": 0.072503,
       "last_trade_time": "13:00:19",
       "status": "live"
     },
@@ -299,7 +299,7 @@
       "turnover_ves": 510000,
       "turnover_usd_bcv": 537.43,
       "price_usd_bcv": 8.957114,
-      "price_usd_p2p": 7.71675,
+      "price_usd_p2p": 7.703462,
       "last_trade_time": "12:12:17",
       "status": "live"
     },
@@ -313,7 +313,7 @@
       "turnover_ves": 203270,
       "turnover_usd_bcv": 214.2,
       "price_usd_bcv": 1.664969,
-      "price_usd_p2p": 1.434408,
+      "price_usd_p2p": 1.431938,
       "last_trade_time": "12:48:03",
       "status": "live"
     },
@@ -327,7 +327,7 @@
       "turnover_ves": 66211.29,
       "turnover_usd_bcv": 69.77,
       "price_usd_bcv": 0.121501,
-      "price_usd_p2p": 0.104675,
+      "price_usd_p2p": 0.104495,
       "last_trade_time": "12:48:33",
       "status": "live"
     },
@@ -355,7 +355,7 @@
       "turnover_ves": 7500,
       "turnover_usd_bcv": 7.9,
       "price_usd_bcv": 1.475289,
-      "price_usd_p2p": 1.270994,
+      "price_usd_p2p": 1.268806,
       "last_trade_time": "12:15:08",
       "status": "live"
     },
@@ -369,7 +369,7 @@
       "turnover_ves": 84687.78,
       "turnover_usd_bcv": 89.24,
       "price_usd_bcv": 0.864098,
-      "price_usd_p2p": 0.744439,
+      "price_usd_p2p": 0.743158,
       "last_trade_time": "12:54:29",
       "status": "live"
     },
@@ -383,7 +383,7 @@
       "turnover_ves": 5427726,
       "turnover_usd_bcv": 5719.62,
       "price_usd_bcv": 0.258176,
-      "price_usd_p2p": 0.222424,
+      "price_usd_p2p": 0.222041,
       "last_trade_time": "13:00:20",
       "status": "live"
     },
@@ -397,7 +397,7 @@
       "turnover_ves": 169439.16,
       "turnover_usd_bcv": 178.55,
       "price_usd_bcv": 0.141206,
-      "price_usd_p2p": 0.121652,
+      "price_usd_p2p": 0.121443,
       "last_trade_time": "12:38:50",
       "status": "live"
     },
@@ -411,7 +411,7 @@
       "turnover_ves": 5105952,
       "turnover_usd_bcv": 5380.54,
       "price_usd_bcv": 13.48836,
-      "price_usd_p2p": 11.620517,
+      "price_usd_p2p": 11.600508,
       "last_trade_time": "12:54:30",
       "status": "live"
     },
@@ -425,7 +425,7 @@
       "turnover_ves": 659489.87,
       "turnover_usd_bcv": 694.96,
       "price_usd_bcv": 10.537781,
-      "price_usd_p2p": 9.078529,
+      "price_usd_p2p": 9.062897,
       "last_trade_time": "12:53:50",
       "status": "live"
     },
@@ -439,7 +439,7 @@
       "turnover_ves": 3744498.32,
       "turnover_usd_bcv": 3945.87,
       "price_usd_bcv": 0.205487,
-      "price_usd_p2p": 0.177031,
+      "price_usd_p2p": 0.176726,
       "last_trade_time": "12:51:09",
       "status": "live"
     },
@@ -453,7 +453,7 @@
       "turnover_ves": 725876,
       "turnover_usd_bcv": 764.91,
       "price_usd_bcv": 0.295058,
-      "price_usd_p2p": 0.254199,
+      "price_usd_p2p": 0.253761,
       "last_trade_time": "12:50:27",
       "status": "live"
     },
@@ -467,7 +467,7 @@
       "turnover_ves": 1274726,
       "turnover_usd_bcv": 1343.28,
       "price_usd_bcv": 1.712389,
-      "price_usd_p2p": 1.475261,
+      "price_usd_p2p": 1.472721,
       "last_trade_time": "13:00:22",
       "status": "live"
     },
@@ -481,7 +481,7 @@
       "turnover_ves": 83.5,
       "turnover_usd_bcv": 0.09,
       "price_usd_bcv": 0.014753,
-      "price_usd_p2p": 0.01271,
+      "price_usd_p2p": 0.012688,
       "last_trade_time": "11:01:11",
       "status": "cached"
     },
@@ -495,7 +495,7 @@
       "turnover_ves": 1990587.39,
       "turnover_usd_bcv": 2097.64,
       "price_usd_bcv": 0.914669,
-      "price_usd_p2p": 0.788007,
+      "price_usd_p2p": 0.78665,
       "last_trade_time": "13:00:23",
       "status": "live"
     },
@@ -509,7 +509,7 @@
       "turnover_ves": 1340473.06,
       "turnover_usd_bcv": 1412.56,
       "price_usd_bcv": 0.669149,
-      "price_usd_p2p": 0.576487,
+      "price_usd_p2p": 0.575494,
       "last_trade_time": "12:48:12",
       "status": "live"
     },
@@ -523,7 +523,7 @@
       "turnover_ves": 14595729.6,
       "turnover_usd_bcv": 15380.66,
       "price_usd_bcv": 2.054867,
-      "price_usd_p2p": 1.770313,
+      "price_usd_p2p": 1.767265,
       "last_trade_time": "13:00:24",
       "status": "live"
     },
@@ -537,7 +537,7 @@
       "turnover_ves": 1333027.6,
       "turnover_usd_bcv": 1404.72,
       "price_usd_bcv": 1.686045,
-      "price_usd_p2p": 1.452565,
+      "price_usd_p2p": 1.450063,
       "last_trade_time": "13:00:24",
       "status": "live"
     },
@@ -551,7 +551,7 @@
       "turnover_ves": 552141.77,
       "turnover_usd_bcv": 581.83,
       "price_usd_bcv": 0.010822,
-      "price_usd_p2p": 0.009324,
+      "price_usd_p2p": 0.009308,
       "last_trade_time": "12:54:31",
       "status": "live"
     }
