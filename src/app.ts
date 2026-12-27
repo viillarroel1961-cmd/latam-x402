@@ -12,7 +12,13 @@ import {
   buildWellKnownX402,
   type X402RuntimeConfig,
 } from "./openapi.js";
-import { createSalesTrackingMiddleware, isSalesHookConfigured } from "./sales-hook.js";
+import {
+  createSalesTrackingMiddleware,
+  getRuntimeStats,
+  isInteractionsHookConfigured,
+  isSalesHookConfigured,
+  trackMcpRpcInteraction,
+} from "./sales-hook.js";
 
 try {
   process.loadEnvFile?.();
@@ -336,28 +342,42 @@ export function createApp() {
       loadMarketData<{ updated_at_utc?: string }>("ecosystem.json"),
     ]);
     c.header("Cache-Control", "public, s-maxage=60, stale-while-revalidate=120");
+    const nowMs = Date.now();
+    const feedMeta = (item: { source: string; data: { updated_at_utc?: string } | null }) => {
+      const updated = item.data?.updated_at_utc ?? null;
+      const parsed = updated ? Date.parse(updated) : NaN;
+      const ageSeconds = Number.isFinite(parsed) ? Math.max(0, Math.round((nowMs - parsed) / 1000)) : null;
+      return {
+        source: item.source,
+        updated_at_utc: updated,
+        age_seconds: ageSeconds,
+        stale: ageSeconds === null ? true : ageSeconds > 86400,
+      };
+    };
     return c.json({
       status: "ok",
       service: "latam-x402",
-      version: "1.2.0",
-      now_utc: new Date().toISOString(),
+      version: "1.2.1",
+      now_utc: new Date(nowMs).toISOString(),
       x402: {
         network: cfg.network,
         facilitator: cfg.facilitatorUrl,
         wallet_configured: cfg.payTo !== "0x000000000000000000000000000000000000dEaD",
         sales_hook: isSalesHookConfigured(),
+        interactions_hook: isInteractionsHookConfigured(),
       },
+      runtime_stats: getRuntimeStats(),
       feeds: {
-        bcv: { source: bcv.source, updated_at_utc: bcv.data?.updated_at_utc ?? null },
-        latam_fx: { source: latamFx.source, updated_at_utc: latamFx.data?.updated_at_utc ?? null },
-        bvc: { source: bvc.source, updated_at_utc: bvc.data?.updated_at_utc ?? null },
-        crypto: { source: crypto.source, updated_at_utc: crypto.data?.updated_at_utc ?? null },
-        crypto_signals: { source: signals.source, updated_at_utc: signals.data?.updated_at_utc ?? null },
-        liquidity: { source: liquidity.source, updated_at_utc: liquidity.data?.updated_at_utc ?? null },
-        nyse: { source: nyse.source, updated_at_utc: nyse.data?.updated_at_utc ?? null },
-        defi_yields: { source: defi.source, updated_at_utc: defi.data?.updated_at_utc ?? null },
-        predictions: { source: predictions.source, updated_at_utc: predictions.data?.updated_at_utc ?? null },
-        ecosystem: { source: eco.source, updated_at_utc: eco.data?.updated_at_utc ?? null },
+        bcv: feedMeta(bcv),
+        latam_fx: feedMeta(latamFx),
+        bvc: feedMeta(bvc),
+        crypto: feedMeta(crypto),
+        crypto_signals: feedMeta(signals),
+        liquidity: feedMeta(liquidity),
+        nyse: feedMeta(nyse),
+        defi_yields: feedMeta(defi),
+        predictions: feedMeta(predictions),
+        ecosystem: feedMeta(eco),
       },
     });
   });
@@ -428,18 +448,34 @@ export function createApp() {
 
   app.post("/api/mcp", async (c) => {
     c.header("Cache-Control", "no-store");
+    const startedAt = Date.now();
     try {
       const origin = new URL(c.req.url).origin;
       const body = await c.req.json();
       const paymentSig =
         c.req.header("payment-signature") || c.req.header("x-payment") || undefined;
+      const country = c.req.header("x-vercel-ip-country") || "";
+      const userAgent = c.req.header("user-agent") || "";
 
       if (Array.isArray(body)) {
         const responses = (
           await Promise.all(
-            body.map((item) =>
-              handleMcpJsonRpc(item, { apiBaseUrl: origin, paymentSignatureHeader: paymentSig })
-            )
+            body.map(async (item) => {
+              const res = await handleMcpJsonRpc(item, {
+                apiBaseUrl: origin,
+                paymentSignatureHeader: paymentSig,
+              });
+              await trackMcpRpcInteraction({
+                method: String(item?.method || ""),
+                toolName: String(item?.params?.name || ""),
+                result: res,
+                hadPaymentHeader: Boolean(paymentSig),
+                latencyMs: Date.now() - startedAt,
+                country,
+                userAgent,
+              });
+              return res;
+            })
           )
         ).filter((r) => r !== null);
         return c.json(responses);
@@ -448,6 +484,15 @@ export function createApp() {
       const res = await handleMcpJsonRpc(body, {
         apiBaseUrl: origin,
         paymentSignatureHeader: paymentSig,
+      });
+      await trackMcpRpcInteraction({
+        method: String(body?.method || ""),
+        toolName: String(body?.params?.name || ""),
+        result: res,
+        hadPaymentHeader: Boolean(paymentSig),
+        latencyMs: Date.now() - startedAt,
+        country,
+        userAgent,
       });
       if (res === null) {
         return c.body(null, 202);

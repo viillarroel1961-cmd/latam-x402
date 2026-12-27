@@ -17,6 +17,55 @@ export interface SaleEvent {
   user_agent: string;
 }
 
+export type InteractionEventType =
+  | "x402_challenge"
+  | "x402_payment_failed"
+  | "mcp_call"
+  | "mcp_list";
+
+export interface InteractionEvent {
+  timestamp_utc: string;
+  timestamp_vet: string;
+  event_type: InteractionEventType;
+  endpoint: string;
+  query: string;
+  tool_name: string;
+  status: number;
+  had_payment_header: boolean;
+  price_usd: string;
+  latency_ms: number;
+  country: string;
+  user_agent: string;
+  detail: string;
+}
+
+const runtimeStats = {
+  started_at_utc: new Date().toISOString(),
+  sales_200: 0,
+  challenges_402: 0,
+  payment_failed: 0,
+  mcp_calls: 0,
+  mcp_lists: 0,
+  by_endpoint: {} as Record<string, { sales: number; challenges_402: number; payment_failed: number }>,
+};
+
+function bumpEndpointStat(
+  endpoint: string,
+  field: "sales" | "challenges_402" | "payment_failed"
+): void {
+  if (!runtimeStats.by_endpoint[endpoint]) {
+    runtimeStats.by_endpoint[endpoint] = { sales: 0, challenges_402: 0, payment_failed: 0 };
+  }
+  runtimeStats.by_endpoint[endpoint][field] += 1;
+}
+
+export function getRuntimeStats() {
+  return {
+    ...runtimeStats,
+    by_endpoint: { ...runtimeStats.by_endpoint },
+  };
+}
+
 interface DecodedSettleResponse {
   success?: boolean;
   transaction?: string;
@@ -80,6 +129,172 @@ export function isSalesHookConfigured(): {
   );
   const webhook = Boolean(process.env.SALES_WEBHOOK_URL?.trim());
   return { google_sheets, webhook };
+}
+
+export function isInteractionsHookConfigured(): {
+  google_sheets: boolean;
+  webhook: boolean;
+} {
+  const hasBridge = Boolean(
+    process.env.SALES_SHEET_WEBHOOK_URL?.trim() && process.env.SALES_SHEET_KEY?.trim()
+  );
+  const hasDedicatedSheet = Boolean(process.env.INTERACTIONS_SHEET_ID?.trim());
+  const hasTabOnSalesSheet = Boolean(
+    process.env.SALES_SHEET_ID?.trim() && process.env.INTERACTIONS_SHEET_NAME?.trim()
+  );
+  const google_sheets = hasBridge && (hasDedicatedSheet || hasTabOnSalesSheet);
+  const webhook = Boolean(process.env.INTERACTIONS_WEBHOOK_URL?.trim());
+  return { google_sheets, webhook };
+}
+
+export async function dispatchInteractionEvent(ev: InteractionEvent): Promise<void> {
+  // Structured log always available in Vercel runtime logs
+  console.log(JSON.stringify({ event: "x402_interaction", ...ev }));
+
+  const tasks: Promise<void>[] = [];
+
+  const sheetUrl = process.env.SALES_SHEET_WEBHOOK_URL?.trim();
+  const sheetKey = process.env.SALES_SHEET_KEY?.trim();
+  const dedicatedId = process.env.INTERACTIONS_SHEET_ID?.trim();
+  const tabName = process.env.INTERACTIONS_SHEET_NAME?.trim();
+  const targetSheetId = dedicatedId || (tabName ? process.env.SALES_SHEET_ID?.trim() : "");
+  const targetSheetName = dedicatedId ? tabName || undefined : tabName || undefined;
+
+  if (sheetUrl && sheetKey && targetSheetId) {
+    tasks.push(
+      fetch(sheetUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(4500),
+        body: JSON.stringify({
+          action: "sheet-append",
+          key: sheetKey,
+          sheetId: targetSheetId,
+          ...(targetSheetName ? { sheetName: targetSheetName } : {}),
+          values: [
+            [
+              ev.timestamp_utc,
+              ev.timestamp_vet,
+              ev.event_type,
+              ev.endpoint,
+              ev.query,
+              ev.tool_name,
+              ev.status,
+              ev.had_payment_header ? "true" : "false",
+              ev.price_usd.startsWith("$") ? `'${ev.price_usd}` : ev.price_usd,
+              ev.latency_ms,
+              ev.country,
+              ev.user_agent,
+              ev.detail,
+            ],
+          ],
+        }),
+      })
+        .then(async (res) => {
+          const bodyText = await res.text().catch(() => "");
+          if (!res.ok) {
+            console.error(`interaction-hook sheet HTTP ${res.status}: ${bodyText.slice(0, 160)}`);
+          } else if (bodyText.includes('"error"')) {
+            console.error(`interaction-hook sheet bridge error: ${bodyText.slice(0, 160)}`);
+          }
+        })
+        .catch((err) => {
+          console.error(
+            "interaction-hook sheet error:",
+            err instanceof Error ? err.message : String(err)
+          );
+        })
+    );
+  }
+
+  const webhookUrl = process.env.INTERACTIONS_WEBHOOK_URL?.trim();
+  if (webhookUrl) {
+    const isDiscord = webhookUrl.includes("discord.com/api/webhooks");
+    const body = isDiscord
+      ? {
+          content: `**latam-x402 ${ev.event_type}** | \`${ev.endpoint}${ev.query}\`${ev.tool_name ? ` tool \`${ev.tool_name}\`` : ""} | HTTP ${ev.status} | payHdr=${ev.had_payment_header} | ${ev.country || "??"} | ${ev.detail}`,
+        }
+      : { event: "x402_interaction", ...ev };
+
+    tasks.push(
+      fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(3000),
+        body: JSON.stringify(body),
+      })
+        .then((res) => {
+          if (!res.ok) console.error(`interaction-hook webhook HTTP ${res.status}`);
+        })
+        .catch((err) => {
+          console.error(
+            "interaction-hook webhook error:",
+            err instanceof Error ? err.message : String(err)
+          );
+        })
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.allSettled(tasks);
+  }
+}
+
+export async function trackMcpRpcInteraction(opts: {
+  method: string;
+  toolName?: string;
+  result?: Record<string, unknown> | null;
+  hadPaymentHeader: boolean;
+  latencyMs: number;
+  country: string;
+  userAgent: string;
+}): Promise<void> {
+  if (opts.method !== "tools/call" && opts.method !== "tools/list") {
+    return;
+  }
+  const now = new Date();
+  let detail = "ok";
+  let status = 200;
+
+  if (opts.method === "tools/list") {
+    runtimeStats.mcp_lists += 1;
+    detail = "tools_list";
+  } else {
+    runtimeStats.mcp_calls += 1;
+    const resObj = (opts.result?.result || {}) as {
+      isError?: boolean;
+      content?: Array<{ text?: string }>;
+    };
+    const firstText = resObj?.content?.[0]?.text || "";
+    if (resObj?.isError) {
+      status = 500;
+      detail = firstText.slice(0, 120) || "mcp_error";
+    } else if (firstText.includes('"status": 402') || firstText.includes("HTTP 402")) {
+      status = 402;
+      detail = "mcp_402_no_wallet_or_payment";
+    }
+  }
+
+  try {
+    await dispatchInteractionEvent({
+      timestamp_utc: now.toISOString(),
+      timestamp_vet: formatVetTimestamp(now),
+      event_type: opts.method === "tools/list" ? "mcp_list" : "mcp_call",
+      endpoint: "/api/mcp",
+      query: "",
+      tool_name: opts.toolName || "",
+      status,
+      had_payment_header: opts.hadPaymentHeader,
+      price_usd: "$0",
+      latency_ms: opts.latencyMs,
+      country: opts.country,
+      user_agent: opts.userAgent.slice(0, 160),
+      detail,
+    });
+  } catch (err) {
+    console.error("mcp interaction track error:", err instanceof Error ? err.message : String(err));
+  }
 }
 
 export async function dispatchSaleEvent(sale: SaleEvent): Promise<void> {
@@ -181,7 +396,8 @@ export async function dispatchSaleEvent(sale: SaleEvent): Promise<void> {
 
 /**
  * Middleware que debe registrarse ANTES de paymentMiddleware en `/api/v1/*`.
- * Registra únicamente llamadas pagas liquidadas (HTTP 2xx + cabecera PAYMENT-RESPONSE).
+ * - Registra ventas liquidadas (HTTP 2xx + cabecera PAYMENT-RESPONSE).
+ * - Registra interacciones sin pago (HTTP 402) e intentos de pago fallidos.
  */
 export function createSalesTrackingMiddleware(cfg: X402RuntimeConfig): MiddlewareHandler {
   return async (c, next) => {
@@ -189,6 +405,57 @@ export function createSalesTrackingMiddleware(cfg: X402RuntimeConfig): Middlewar
     await next();
 
     const status = c.res.status;
+    const now = new Date();
+    const url = new URL(c.req.url);
+    const endpoint = c.req.path;
+    const priceUsd = resolveRoutePrice(endpoint, cfg);
+    const paymentHeader =
+      c.req.header("payment-signature") || c.req.header("x-payment");
+    const hadPaymentHeader = Boolean(paymentHeader);
+    const latencyMs = Date.now() - startedAt;
+    const country = c.req.header("x-vercel-ip-country") || "";
+    const userAgent = (c.req.header("user-agent") || "").slice(0, 160);
+
+    // 1) Interacciones HTTP 402 o intentos de pago fallidos
+    if (status === 402 || (status >= 400 && hadPaymentHeader)) {
+      const eventType: InteractionEventType = hadPaymentHeader
+        ? "x402_payment_failed"
+        : "x402_challenge";
+      if (hadPaymentHeader) {
+        runtimeStats.payment_failed += 1;
+        bumpEndpointStat(endpoint, "payment_failed");
+      } else {
+        runtimeStats.challenges_402 += 1;
+        bumpEndpointStat(endpoint, "challenges_402");
+      }
+
+      try {
+        await dispatchInteractionEvent({
+          timestamp_utc: now.toISOString(),
+          timestamp_vet: formatVetTimestamp(now),
+          event_type: eventType,
+          endpoint,
+          query: url.search || "",
+          tool_name: "",
+          status,
+          had_payment_header: hadPaymentHeader,
+          price_usd: priceUsd,
+          latency_ms: latencyMs,
+          country,
+          user_agent: userAgent,
+          detail: hadPaymentHeader
+            ? `payment_rejected_http_${status}`
+            : "402_payment_required",
+        });
+      } catch (err) {
+        console.error(
+          "interaction-hook dispatch error:",
+          err instanceof Error ? err.message : String(err)
+        );
+      }
+      return;
+    }
+
     if (status < 200 || status >= 300) {
       return;
     }
@@ -201,24 +468,40 @@ export function createSalesTrackingMiddleware(cfg: X402RuntimeConfig): Middlewar
 
     const settled = decodeBase64Json<DecodedSettleResponse>(settleHeader);
     if (settled && settled.success === false) {
+      runtimeStats.payment_failed += 1;
+      bumpEndpointStat(endpoint, "payment_failed");
+      try {
+        await dispatchInteractionEvent({
+          timestamp_utc: now.toISOString(),
+          timestamp_vet: formatVetTimestamp(now),
+          event_type: "x402_payment_failed",
+          endpoint,
+          query: url.search || "",
+          tool_name: "",
+          status,
+          had_payment_header: hadPaymentHeader,
+          price_usd: priceUsd,
+          latency_ms: latencyMs,
+          country,
+          user_agent: userAgent,
+          detail: "settlement_returned_success_false",
+        });
+      } catch {
+        // continuar
+      }
       return;
     }
 
-    const paymentHeader =
-      c.req.header("payment-signature") || c.req.header("x-payment");
     const paymentPayload = decodeBase64Json<DecodedPaymentPayload>(paymentHeader);
-
-    const now = new Date();
-    const url = new URL(c.req.url);
-    const endpoint = c.req.path;
-    const priceUsd = resolveRoutePrice(endpoint, cfg);
-
     const rawAtomic = settled?.amount || paymentPayload?.payload?.authorization?.value;
     const atomicNum = rawAtomic ? Number(rawAtomic) : NaN;
     const amountUsdc =
       Number.isFinite(atomicNum) && atomicNum > 0
         ? Number((atomicNum / 1e6).toFixed(6))
         : parseUsdPrice(priceUsd);
+
+    runtimeStats.sales_200 += 1;
+    bumpEndpointStat(endpoint, "sales");
 
     const sale: SaleEvent = {
       timestamp_utc: now.toISOString(),
@@ -231,9 +514,9 @@ export function createSalesTrackingMiddleware(cfg: X402RuntimeConfig): Middlewar
       tx_hash: settled?.transaction || "",
       buyer: settled?.payer || paymentPayload?.payload?.authorization?.from || "",
       status,
-      latency_ms: Date.now() - startedAt,
-      country: c.req.header("x-vercel-ip-country") || "",
-      user_agent: (c.req.header("user-agent") || "").slice(0, 160),
+      latency_ms: latencyMs,
+      country,
+      user_agent: userAgent,
     };
 
     try {

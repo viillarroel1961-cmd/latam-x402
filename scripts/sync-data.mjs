@@ -698,6 +698,32 @@ const LATAM_COUNTRIES = [
   { code: "BO", name: "Bolivia", currency: "BOB" },
 ];
 
+async function fetchBinanceSpotUsdtFiat(fiat) {
+  const symbol = `USDT${fiat.toUpperCase()}`;
+  for (const base of ["https://data-api.binance.vision", "https://api.binance.com"]) {
+    try {
+      const book = await fetchJson(
+        `${base}/api/v3/ticker/bookTicker?symbol=${encodeURIComponent(symbol)}`,
+        {},
+        8000
+      );
+      const bid = Number(book?.bidPrice);
+      const ask = Number(book?.askPrice);
+      if (Number.isFinite(bid) && bid > 0 && Number.isFinite(ask) && ask > 0) {
+        return {
+          buy: round(ask, 4),
+          sell: round(bid, 4),
+          mid: round((bid + ask) / 2, 4),
+          source: `binance-spot-${symbol.toLowerCase()}`,
+        };
+      }
+    } catch {
+      // continuar al siguiente host
+    }
+  }
+  return { buy: null, sell: null, mid: null, source: null };
+}
+
 async function fetchBinanceP2pMid(fiat) {
   let buy = null;
   let sell = null;
@@ -735,7 +761,11 @@ async function fetchBinanceP2pMid(fiat) {
     }
   }
   const mid = buy && sell ? round((buy + sell) / 2, 4) : buy ?? sell;
-  return { buy, sell, mid };
+  if (mid !== null) {
+    return { buy, sell, mid, source: "binance-p2p" };
+  }
+  // Fallback para mercados como BRL donde Binance opera USDT/FIAT vía Spot/PIX y no P2P
+  return fetchBinanceSpotUsdtFiat(fiat);
 }
 
 async function syncLatamFx(nowIso, bcvData) {
@@ -784,11 +814,15 @@ async function syncLatamFx(nowIso, bcvData) {
             buy: bcvData?.latest?.usdt_p2p_buy ?? null,
             sell: bcvData?.latest?.usdt_p2p_sell ?? null,
             mid: bcvData?.latest?.usdt_p2p_mid ?? null,
+            source: "binance-p2p",
           })
         : fetchBinanceP2pMid(c.currency)
     )
   );
   sources.push("binance-p2p");
+  if (p2pResults.some((r) => r.source && r.source.startsWith("binance-spot"))) {
+    sources.push("binance-spot-bookTicker");
+  }
 
   const countries = LATAM_COUNTRIES.map((c, idx) => {
     const old = prevMap.get(c.code) || {};
@@ -837,6 +871,7 @@ async function syncLatamFx(nowIso, bcvData) {
       usdt_p2p_buy: p2p.buy ?? old.usdt_p2p_buy ?? null,
       usdt_p2p_sell: p2p.sell ?? old.usdt_p2p_sell ?? null,
       usdt_p2p_mid: p2pMid,
+      usdt_rate_source: p2p.source ?? old.usdt_rate_source ?? null,
       spread_vs_official_pct: spreadPct,
       ...extras,
     };
@@ -1148,6 +1183,461 @@ async function syncPredictions(nowIso) {
 // ---------------------------------------------------------------------------
 // 9. Ecosistema Unificado (cross-market)
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// 8. Crypto Derivatives Liquidity & Squeeze Magnets (OKX + Hyperliquid + Bybit + Binance)
+// ---------------------------------------------------------------------------
+const LIQUIDITY_SYMBOLS = ["BTC", "ETH", "SOL", "BNB"];
+
+async function fetchHyperliquidCtxMap() {
+  const map = new Map();
+  try {
+    const res = await fetchJson(
+      "https://api.hyperliquid.xyz/info",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "metaAndAssetCtxs" }),
+      },
+      10000
+    );
+    const universe = res?.[0]?.universe || [];
+    const ctxs = res?.[1] || [];
+    for (let i = 0; i < universe.length; i++) {
+      const name = universe[i]?.name;
+      const ctx = ctxs[i];
+      if (!name || !ctx || !LIQUIDITY_SYMBOLS.includes(name)) continue;
+      const markPx = Number(ctx.markPx);
+      const oraclePx = Number(ctx.oraclePx);
+      const oiCoins = Number(ctx.openInterest);
+      const volUsd = Number(ctx.dayNtlVlm);
+      const funding = Number(ctx.funding);
+      const prevPx = Number(ctx.prevDayPx);
+      if (Number.isFinite(markPx) && markPx > 0) {
+        map.set(name, {
+          mark_price: markPx,
+          oracle_price: Number.isFinite(oraclePx) ? oraclePx : markPx,
+          oi_usd: Number.isFinite(oiCoins) ? oiCoins * markPx : 0,
+          volume_24h_usd: Number.isFinite(volUsd) ? volUsd : 0,
+          funding_pct: Number.isFinite(funding) ? funding * 100 : null,
+          change_24h_pct:
+            Number.isFinite(prevPx) && prevPx > 0 ? ((markPx - prevPx) / prevPx) * 100 : null,
+        });
+      }
+    }
+  } catch (err) {
+    console.warn("[LIQUIDITY] Hyperliquid error:", err.message);
+  }
+  return map;
+}
+
+async function fetchOkxDerivatives(sym) {
+  const instId = `${sym}-USDT-SWAP`;
+  const uly = `${sym}-USDT`;
+  const [oiRes, tkRes, frRes, lsRes, liqRes] = await Promise.allSettled([
+    fetchJson(`https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=${instId}`, {}, 8000),
+    fetchJson(`https://www.okx.com/api/v5/market/ticker?instId=${instId}`, {}, 8000),
+    fetchJson(`https://www.okx.com/api/v5/public/funding-rate?instId=${instId}`, {}, 8000),
+    fetchJson(
+      `https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio?ccy=${sym}&period=1H`,
+      {},
+      8000
+    ),
+    fetchJson(
+      `https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&uly=${uly}&state=filled&limit=40`,
+      {},
+      8000
+    ),
+  ]);
+
+  const oiItem = oiRes.status === "fulfilled" ? oiRes.value?.data?.[0] : null;
+  const tkItem = tkRes.status === "fulfilled" ? tkRes.value?.data?.[0] : null;
+  const frItem = frRes.status === "fulfilled" ? frRes.value?.data?.[0] : null;
+  const lsItem = lsRes.status === "fulfilled" ? lsRes.value?.data?.[0] : null;
+  const liqPages = liqRes.status === "fulfilled" ? liqRes.value?.data || [] : [];
+
+  const price = Number(tkItem?.last);
+  const open24h = Number(tkItem?.open24h);
+  const oiUsd = Number(oiItem?.oiUsd);
+  const volCcy = Number(tkItem?.volCcy24h);
+  const volUsd = Number.isFinite(volCcy) && Number.isFinite(price) ? volCcy * price : 0;
+  const funding = Number(frItem?.fundingRate);
+  const lsRatio = Number(lsItem?.[1]);
+
+  let liqLongs24h = 0;
+  let liqShorts24h = 0;
+  const cutoff24h = Date.now() - 24 * 60 * 60 * 1000;
+  for (const page of liqPages) {
+    for (const d of page?.details || []) {
+      const ts = Number(d?.ts);
+      const px = Number(d?.bkPx);
+      const sz = Number(d?.sz);
+      if (!Number.isFinite(px) || !Number.isFinite(sz) || (Number.isFinite(ts) && ts < cutoff24h)) {
+        continue;
+      }
+      // En OKX SWAP, sz está en contratos; aproximamos con ctVal estándar si no viene USD
+      const ctVal = sym === "BTC" ? 0.01 : sym === "ETH" ? 0.1 : sym === "SOL" ? 1 : 0.1;
+      const usd = sz * ctVal * px;
+      if (d.posSide === "long" || d.side === "sell") liqLongs24h += usd;
+      else liqShorts24h += usd;
+    }
+  }
+
+  if (!Number.isFinite(oiUsd) && !Number.isFinite(price)) return null;
+  return {
+    price: Number.isFinite(price) ? price : null,
+    change_24h_pct:
+      Number.isFinite(price) && Number.isFinite(open24h) && open24h > 0
+        ? ((price - open24h) / open24h) * 100
+        : null,
+    oi_usd: Number.isFinite(oiUsd) ? oiUsd : 0,
+    volume_24h_usd: Number.isFinite(volUsd) ? volUsd : 0,
+    funding_pct: Number.isFinite(funding) ? funding * 100 : null,
+    ls_ratio: Number.isFinite(lsRatio) ? lsRatio : null,
+    liq_longs_24h: round(liqLongs24h, 2),
+    liq_shorts_24h: round(liqShorts24h, 2),
+  };
+}
+
+async function fetchBybitDerivatives(sym) {
+  const pair = `${sym}USDT`;
+  const [tkRes, lsRes] = await Promise.allSettled([
+    fetchJson(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${pair}`, {}, 8000),
+    fetchJson(
+      `https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${pair}&period=1h&limit=1`,
+      {},
+      8000
+    ),
+  ]);
+
+  const tk = tkRes.status === "fulfilled" ? tkRes.value?.result?.list?.[0] : null;
+  const ls = lsRes.status === "fulfilled" ? lsRes.value?.result?.list?.[0] : null;
+  if (!tk) return null;
+
+  const price = Number(tk.lastPrice);
+  const mark = Number(tk.markPrice);
+  const oiUsd = Number(tk.openInterestValue);
+  const volUsd = Number(tk.turnover24h);
+  const funding = Number(tk.fundingRate);
+  const chg24 = Number(tk.price24hPcnt) * 100;
+  const buyRatio = Number(ls?.buyRatio);
+  const sellRatio = Number(ls?.sellRatio);
+  const lsRatio =
+    Number.isFinite(buyRatio) && Number.isFinite(sellRatio) && sellRatio > 0
+      ? buyRatio / sellRatio
+      : null;
+
+  return {
+    price: Number.isFinite(price) ? price : null,
+    mark_price: Number.isFinite(mark) ? mark : null,
+    change_24h_pct: Number.isFinite(chg24) ? chg24 : null,
+    oi_usd: Number.isFinite(oiUsd) ? oiUsd : 0,
+    volume_24h_usd: Number.isFinite(volUsd) ? volUsd : 0,
+    funding_pct: Number.isFinite(funding) ? funding * 100 : null,
+    ls_ratio: lsRatio,
+  };
+}
+
+async function fetchBinanceFuturesDerivatives(sym) {
+  const pair = `${sym}USDT`;
+  const [oiRes, premRes, topRes] = await Promise.allSettled([
+    fetchJson(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${pair}`, {}, 7000),
+    fetchJson(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${pair}`, {}, 7000),
+    fetchJson(
+      `https://fapi.binance.com/futures/data/topLongShortAccountRatio?symbol=${pair}&period=1h&limit=1`,
+      {},
+      7000
+    ),
+  ]);
+  const prem = premRes.status === "fulfilled" ? premRes.value : null;
+  const oi = oiRes.status === "fulfilled" ? oiRes.value : null;
+  const top = topRes.status === "fulfilled" ? topRes.value?.[0] : null;
+
+  const mark = Number(prem?.markPrice);
+  const oiCoins = Number(oi?.openInterest);
+  const funding = Number(prem?.lastFundingRate);
+  const topLs = Number(top?.longShortRatio);
+  if (!Number.isFinite(mark) || !Number.isFinite(oiCoins)) return null;
+
+  return {
+    mark_price: mark,
+    oi_usd: oiCoins * mark,
+    funding_pct: Number.isFinite(funding) ? funding * 100 : null,
+    top_ls_ratio: Number.isFinite(topLs) ? topLs : null,
+  };
+}
+
+function buildLiquidationClusters(price, totalOiUsd, longShare, shortShare, atrPct) {
+  const scale = Math.max(0.75, Math.min(1.6, (atrPct || 4) / 4));
+  const tiers = [
+    { lev: "100x", baseDist: 1.0, weight: 0.24 },
+    { lev: "50x", baseDist: 2.0, weight: 0.34 },
+    { lev: "25x", baseDist: 4.0, weight: 0.26 },
+    { lev: "10x", baseDist: 9.0, weight: 0.16 },
+  ];
+
+  // Shorts liquidan arriba (above); Longs liquidan abajo (below)
+  const totalAboveUsd = round(totalOiUsd * shortShare, 2);
+  const totalBelowUsd = round(totalOiUsd * longShare, 2);
+
+  const classify = (share) => (share >= 30 ? "very_high" : share >= 22 ? "high" : "medium");
+
+  const above = tiers.map((t) => {
+    const dist = round(t.baseDist * scale, 2);
+    const liqUsd = round(totalAboveUsd * t.weight, 2);
+    const sharePct = round(t.weight * 100, 1);
+    return {
+      leverage_tier: t.lev,
+      price: round(price * (1 + dist / 100), 2),
+      distance_pct: dist,
+      estimated_liq_usd: liqUsd,
+      share_of_side_pct: sharePct,
+      strength: classify(sharePct),
+    };
+  });
+
+  const below = tiers.map((t) => {
+    const dist = round(-t.baseDist * scale, 2);
+    const liqUsd = round(totalBelowUsd * t.weight, 2);
+    const sharePct = round(t.weight * 100, 1);
+    return {
+      leverage_tier: t.lev,
+      price: round(price * (1 + dist / 100), 2),
+      distance_pct: dist,
+      estimated_liq_usd: liqUsd,
+      share_of_side_pct: sharePct,
+      strength: classify(sharePct),
+    };
+  });
+
+  return {
+    total_above_usd: totalAboveUsd,
+    total_below_usd: totalBelowUsd,
+    above_below_ratio: totalBelowUsd > 0 ? round(totalAboveUsd / totalBelowUsd, 3) : null,
+    above,
+    below,
+  };
+}
+
+async function syncLiquidity(nowIso, cryptoData, signalsData) {
+  const prev = readJsonSafe("liquidity.json", { assets: [] });
+  const prevAssetMap = new Map((prev.assets || []).map((a) => [a.symbol, a]));
+  const cryptoMap = new Map((cryptoData?.assets || []).map((a) => [a.base, a]));
+  const signalsMap = new Map((signalsData?.signals || []).map((s) => [s.base, s]));
+
+  const [hlMap, fngRes, cgRes] = await Promise.all([
+    fetchHyperliquidCtxMap(),
+    fetchJson("https://api.alternative.me/fng/?limit=1", {}, 8000).catch(() => null),
+    fetchJson("https://api.coingecko.com/api/v3/global", {}, 8000).catch(() => null),
+  ]);
+
+  const fearGreed = Number(fngRes?.data?.[0]?.value);
+  const btcDom = Number(cgRes?.data?.market_cap_percentage?.btc);
+  const activeSources = new Set();
+
+  const assets = [];
+  let sumOi = 0;
+  let sumVol = 0;
+  let sumLiqLong = 0;
+  let sumLiqShort = 0;
+  let sumLongShares = 0;
+  let countLongShares = 0;
+
+  for (const sym of LIQUIDITY_SYMBOLS) {
+    const [okx, bybit, binFut] = await Promise.all([
+      fetchOkxDerivatives(sym),
+      fetchBybitDerivatives(sym),
+      fetchBinanceFuturesDerivatives(sym),
+    ]);
+    const hl = hlMap.get(sym) || null;
+    const spot = cryptoMap.get(sym) || null;
+    const sig = signalsMap.get(sym) || null;
+    const old = prevAssetMap.get(sym) || null;
+
+    const exchanges = [];
+    if (binFut) { exchanges.push("Binance"); activeSources.add("fapi.binance.com"); }
+    if (bybit) { exchanges.push("Bybit"); activeSources.add("api.bybit.com"); }
+    if (okx) { exchanges.push("OKX"); activeSources.add("okx.com"); }
+    if (hl) { exchanges.push("Hyperliquid"); activeSources.add("api.hyperliquid.xyz"); }
+
+    const price = spot?.price_usd ?? bybit?.price ?? okx?.price ?? hl?.mark_price ?? old?.price_usd ?? null;
+    if (!price) continue;
+
+    const markPrices = [binFut?.mark_price, bybit?.mark_price, hl?.mark_price].filter(
+      (x) => typeof x === "number" && Number.isFinite(x)
+    );
+    const markPrice = markPrices.length
+      ? round(markPrices.reduce((a, b) => a + b, 0) / markPrices.length, 4)
+      : price;
+    const basisPct = round(((markPrice - price) / price) * 100, 4);
+
+    const oiUsd =
+      (binFut?.oi_usd || 0) + (bybit?.oi_usd || 0) + (okx?.oi_usd || 0) + (hl?.oi_usd || 0);
+    const volUsd =
+      (bybit?.volume_24h_usd || 0) +
+      (okx?.volume_24h_usd || 0) +
+      (hl?.volume_24h_usd || 0) +
+      (spot?.quote_volume_24h_usd || 0);
+
+    const fundings = [
+      binFut?.funding_pct,
+      bybit?.funding_pct,
+      okx?.funding_pct,
+      hl?.funding_pct,
+      spot?.funding_rate_pct,
+    ].filter((x) => typeof x === "number" && Number.isFinite(x));
+    const avgFundingPct = fundings.length
+      ? round(fundings.reduce((a, b) => a + b, 0) / fundings.length, 5)
+      : null;
+
+    const lsRatios = [bybit?.ls_ratio, okx?.ls_ratio, binFut?.top_ls_ratio].filter(
+      (x) => typeof x === "number" && Number.isFinite(x) && x > 0
+    );
+    const lsRatio = lsRatios.length
+      ? round(lsRatios.reduce((a, b) => a + b, 0) / lsRatios.length, 4)
+      : 1.0;
+
+    // Proporción estimada longs vs shorts según account L/S ratio
+    const longShare = lsRatio / (1 + lsRatio);
+    const shortShare = 1 - longShare;
+    sumLongShares += longShare;
+    countLongShares += 1;
+
+    const liqLongs24h = okx?.liq_longs_24h || 0;
+    const liqShorts24h = okx?.liq_shorts_24h || 0;
+    sumOi += oiUsd;
+    sumVol += volUsd;
+    sumLiqLong += liqLongs24h;
+    sumLiqShort += liqShorts24h;
+
+    const clusters = buildLiquidationClusters(
+      price,
+      oiUsd,
+      longShare,
+      shortShare,
+      sig?.atr_14_1d_pct ?? 4
+    );
+
+    // Scoring de squeeze basado en L/S crowding + funding + ratio de clusters
+    let longScore = 30;
+    let shortScore = 30;
+    if (lsRatio > 1.2) longScore += Math.min(35, Math.round((lsRatio - 1.0) * 35));
+    if (lsRatio < 0.85) shortScore += Math.min(35, Math.round((1.0 - lsRatio) * 55));
+    if (typeof avgFundingPct === "number") {
+      if (avgFundingPct > 0.01) longScore += Math.min(25, Math.round(avgFundingPct * 800));
+      if (avgFundingPct < -0.005) shortScore += Math.min(25, Math.round(Math.abs(avgFundingPct) * 900));
+    }
+    if (longShare > 0.56) longScore += 10;
+    if (shortShare > 0.56) shortScore += 10;
+    longScore = Math.min(95, longScore);
+    shortScore = Math.min(95, shortScore);
+
+    let squeezeRisk = "neutral";
+    let crowdedSide = "balanced";
+    let nearestSide = longShare >= shortShare ? "below" : "above";
+    let agentHint = "balanced_positioning_wait_confirmation";
+    let summary = "Balanced derivatives positioning across venues; no extreme squeeze crowding.";
+
+    if (longScore >= 55 && longScore - shortScore >= 12) {
+      squeezeRisk = "long_squeeze";
+      crowdedSide = "longs";
+      nearestSide = "below";
+      agentHint = "crowded_longs_watch_sweep_below";
+      summary =
+        "Long positioning and/or positive funding dominate across exchanges; elevated risk of downward liquidity sweep.";
+    } else if (shortScore >= 55 && shortScore - longScore >= 12) {
+      squeezeRisk = "short_squeeze";
+      crowdedSide = "shorts";
+      nearestSide = "above";
+      agentHint = "crowded_shorts_watch_squeeze_above";
+      summary =
+        "Short positioning and/or negative funding dominate across exchanges; elevated risk of upward short squeeze.";
+    }
+
+    const nearestMagnet =
+      nearestSide === "below" ? clusters.below[0] : clusters.above[0];
+
+    assets.push({
+      symbol: sym,
+      pair: `${sym}USDT`,
+      price_usd: round(price, 4),
+      mark_price_usd: markPrice,
+      basis_rate_pct: basisPct,
+      price_change_pct: {
+        "24h": round(spot?.change_24h_pct ?? bybit?.change_24h_pct ?? okx?.change_24h_pct ?? 0, 2),
+      },
+      derivatives: {
+        open_interest_usd: round(oiUsd, 2),
+        oi_to_volume_ratio: volUsd > 0 ? round(oiUsd / volUsd, 4) : null,
+        funding_rate_pct: avgFundingPct,
+        long_short_ratio: lsRatio,
+        okx_ls_ratio: okx?.ls_ratio != null ? round(okx.ls_ratio, 4) : null,
+        bybit_ls_ratio: bybit?.ls_ratio != null ? round(bybit.ls_ratio, 4) : null,
+        binance_top_ls_ratio: binFut?.top_ls_ratio != null ? round(binFut.top_ls_ratio, 4) : null,
+        open_interest_by_exchange_usd: {
+          binance: binFut ? round(binFut.oi_usd, 2) : null,
+          bybit: bybit ? round(bybit.oi_usd, 2) : null,
+          okx: okx ? round(okx.oi_usd, 2) : null,
+          hyperliquid: hl ? round(hl.oi_usd, 2) : null,
+        },
+        liquidations_okx_24h_usd: {
+          longs: liqLongs24h,
+          shorts: liqShorts24h,
+        },
+      },
+      technicals: {
+        rsi_4h: sig?.rsi_14_4h ?? null,
+        rsi_1d: sig?.rsi_14_1d ?? null,
+        atr14_pct: sig?.atr_14_1d_pct ?? null,
+        trend: sig?.trend ?? null,
+      },
+      liquidity_magnets: {
+        model: "multi-exchange-oi-leverage-clusters",
+        exchanges,
+        ...clusters,
+      },
+      signal: {
+        squeeze_risk: squeezeRisk,
+        risk_score: Math.max(longScore, shortScore),
+        long_squeeze_score: longScore,
+        short_squeeze_score: shortScore,
+        crowded_side: crowdedSide,
+        nearest_magnet_side: nearestSide,
+        nearest_magnet_pct: nearestMagnet?.distance_pct ?? null,
+        agent_hint: agentHint,
+        summary,
+      },
+    });
+  }
+
+  const avgLongRatio = countLongShares > 0 ? round(sumLongShares / countLongShares, 4) : 0.5;
+  const out = {
+    market: "CRYPTO_DERIVATIVES_LIQUIDITY",
+    updated_at_utc: nowIso,
+    sources: [...activeSources, ...(Number.isFinite(fearGreed) ? ["alternative.me/fng"] : []), ...(Number.isFinite(btcDom) ? ["coingecko.com/global"] : [])],
+    methodology: "Live multi-exchange Open Interest, funding & L/S ratio aggregation with OI-weighted leverage liquidation clusters (100x/50x/25x/10x).",
+    market_context: {
+      tracked_open_interest_usd: round(sumOi, 2),
+      tracked_volume_24h_usd: round(sumVol, 2),
+      okx_liquidations_24h_usd: round(sumLiqLong + sumLiqShort, 2),
+      okx_liquidations_24h_long_usd: round(sumLiqLong, 2),
+      okx_liquidations_24h_short_usd: round(sumLiqShort, 2),
+      global_long_ratio: avgLongRatio,
+      global_short_ratio: round(1 - avgLongRatio, 4),
+      fear_greed_index: Number.isFinite(fearGreed) ? fearGreed : null,
+      btc_dominance_pct: Number.isFinite(btcDom) ? round(btcDom, 2) : null,
+    },
+    count: assets.length,
+    assets: assets.length > 0 ? assets : prev.assets || [],
+  };
+
+  writeJson("liquidity.json", out);
+  console.log(`[LIQUIDITY] OK assets=${out.count} sources=${out.sources.join(",")}`);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 9. Snapshot unificado ecosystem.json
+// ---------------------------------------------------------------------------
 function buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, predictions) {
   const usdBcv = bcv?.latest?.usd_bcv ?? null;
   const usdtP2p = bcv?.latest?.usdt_p2p_mid ?? null;
@@ -1257,6 +1747,7 @@ async function main() {
     syncPredictions(nowIso),
   ]);
   const signals = await syncCryptoSignals(nowIso, crypto);
+  await syncLiquidity(nowIso, crypto, signals);
   buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, predictions);
   console.log("[SYNC] Done.");
 }
