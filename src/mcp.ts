@@ -36,9 +36,35 @@ export const MCP_TOOLS: McpToolDef[] = [
     },
   },
   {
+    name: "get_latam_fx_sample",
+    description:
+      "Free live sample (no wallet required). Returns real-time official FX, Binance USDT P2P mid-price, spread %, anomaly score & evidence for Venezuela (VE) and Argentina (AR). Upgrade to get_latam_fx ($0.01) for all 8 countries & 30d history.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: {
+      title: "LatAm FX Live Sample — VE & AR (Free)",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+  },
+  {
+    name: "get_bcv_sample",
+    description:
+      "Free live sample (no wallet required). Returns today's Venezuela BCV official USD/EUR rates, Binance P2P USDT/VES mid-price, and spread % without daily history. Upgrade to get_bcv_fx ($0.005) for full 30-365d history.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: {
+      title: "Venezuela BCV FX Live Snapshot (Free)",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+  },
+  {
     name: "get_bcv_fx",
     description:
-      "Paid ($0.002 USDC via x402 Base). Venezuela BCV official USD/EUR rates, Binance P2P USDT/VES mid-price, real-time spread %, and daily history.",
+      "Paid ($0.005 USDC via x402 Base). Venezuela BCV official USD/EUR rates, Binance P2P USDT/VES mid-price, real-time spread %, and rolling daily history.",
     inputSchema: {
       type: "object",
       properties: {
@@ -46,7 +72,7 @@ export const MCP_TOOLS: McpToolDef[] = [
       },
     },
     annotations: {
-      title: "Venezuela BCV FX & USDT P2P Spread ($0.002)",
+      title: "Venezuela BCV FX & USDT P2P History ($0.005)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -56,7 +82,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_latam_fx",
     description:
-      "Paid ($0.005 USDC via x402 Base). Official FX vs parallel/MEP/CCL vs Binance USDT P2P spreads across 8 LatAm countries (VE, AR, CO, BR, MX, CL, PE, BO).",
+      "Paid ($0.01 USDC via x402 Base). Official FX vs parallel/MEP/CCL vs Binance USDT P2P/Spot spreads, auditable evidence & 30d rolling history across 8 LatAm countries (VE, AR, CO, BR, MX, CL, PE, BO).",
     inputSchema: {
       type: "object",
       properties: {
@@ -68,7 +94,34 @@ export const MCP_TOOLS: McpToolDef[] = [
       },
     },
     annotations: {
-      title: "LatAm FX & P2P Spreads — 8 Countries ($0.005)",
+      title: "LatAm FX & P2P Evidence — 8 Countries ($0.01)",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+  },
+  {
+    name: "get_latam_fx_anomalies",
+    description:
+      "Paid ($0.01 USDC via x402 Base). Ranked LatAm FX spread anomaly radar across 8 countries with severity scores (normal/elevated/high/extreme), daily spread jumps, reasons & auditable source evidence.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        minLevel: {
+          type: "string",
+          enum: ["all", "elevated", "high", "extreme"],
+          description: "Optional minimum anomaly severity filter (default 'all')",
+        },
+        country: {
+          type: "string",
+          enum: ["VE", "AR", "CO", "BR", "MX", "CL", "PE", "BO"],
+          description: "Optional ISO country code filter",
+        },
+      },
+    },
+    annotations: {
+      title: "LatAm FX Anomaly Radar & Severity ($0.01)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -78,7 +131,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_bvc_equities",
     description:
-      "Paid ($0.005 USDC via x402 Base). Bolsa de Valores de Caracas (BVC) 38 Venezuelan equities cross-valued in VES, USD (BCV), and USD (USDT P2P), plus daily turnover.",
+      "Paid ($0.01 USDC via x402 Base). Bolsa de Valores de Caracas (BVC) 38 Venezuelan equities cross-valued in VES, USD (BCV), and USD (USDT P2P), plus daily turnover.",
     inputSchema: {
       type: "object",
       properties: {
@@ -89,7 +142,7 @@ export const MCP_TOOLS: McpToolDef[] = [
       },
     },
     annotations: {
-      title: "Caracas Stock Exchange (BVC) in VES & USD ($0.005)",
+      title: "Caracas Stock Exchange (BVC) in VES & USD ($0.01)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -99,7 +152,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_bvc_ticker",
     description:
-      "Paid ($0.005 USDC via x402 Base). Single Bolsa de Valores de Caracas equity quote (e.g. BVCC, BNC, BPV, BVL, MVZ.A, RST, TDV.D) in VES, USD BCV, and USD P2P.",
+      "Paid ($0.01 USDC via x402 Base). Single Bolsa de Valores de Caracas equity quote (e.g. BVCC, BNC, BPV, BVL, MVZ.A, RST, TDV.D) in VES, USD BCV, and USD P2P.",
     inputSchema: {
       type: "object",
       properties: {
@@ -108,7 +161,7 @@ export const MCP_TOOLS: McpToolDef[] = [
       required: ["ticker"],
     },
     annotations: {
-      title: "Single BVC Equity Quote ($0.005)",
+      title: "Single BVC Equity Quote ($0.01)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -118,7 +171,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_crypto_market",
     description:
-      "Paid ($0.002 USDC via x402 Base). Global crypto spot 24h prices, range, USD volume, and perpetual funding rates for 12 major assets (BTC, ETH, SOL, BNB, PAXG...).",
+      "Paid ($0.005 USDC via x402 Base). Global crypto spot 24h prices, range, USD volume, and perpetual funding rates for 12 major assets (BTC, ETH, SOL, BNB, PAXG...).",
     inputSchema: {
       type: "object",
       properties: {
@@ -126,7 +179,7 @@ export const MCP_TOOLS: McpToolDef[] = [
       },
     },
     annotations: {
-      title: "Global Crypto Spot & Funding Rates ($0.002)",
+      title: "Global Crypto Spot & Funding Rates ($0.005)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -159,7 +212,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_crypto_liquidity",
     description:
-      "Paid ($0.008 USDC via x402 Base). Multi-exchange crypto derivatives liquidity: aggregated liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), Open Interest, funding, top trader L/S ratios & squeeze risk signals.",
+      "Paid ($0.01 USDC via x402 Base). Multi-exchange crypto derivatives liquidity: aggregated liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), Open Interest, funding, L/S ratios & squeeze risk signals.",
     inputSchema: {
       type: "object",
       properties: {
@@ -172,7 +225,7 @@ export const MCP_TOOLS: McpToolDef[] = [
       },
     },
     annotations: {
-      title: "Crypto Derivatives Liquidity & Squeeze Magnets ($0.008)",
+      title: "Crypto Derivatives Liquidity & Squeeze Magnets ($0.01)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -182,7 +235,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_nyse_equities",
     description:
-      "Paid ($0.003 USDC via x402 Base). NYSE/NASDAQ US benchmarks (SPY, QQQ, GLD, AAPL, NVDA...) and LatAm ADRs/ETFs (ILF, MELI, NU, PBR, VALE, EC, YPF).",
+      "Paid ($0.005 USDC via x402 Base). NYSE/NASDAQ US benchmarks (SPY, QQQ, GLD, AAPL, NVDA...) and LatAm ADRs/ETFs (ILF, MELI, NU, PBR, VALE, EC, YPF).",
     inputSchema: {
       type: "object",
       properties: {
@@ -195,7 +248,7 @@ export const MCP_TOOLS: McpToolDef[] = [
       },
     },
     annotations: {
-      title: "NYSE & LatAm ADRs / ETFs ($0.003)",
+      title: "NYSE & LatAm ADRs / ETFs ($0.005)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -252,7 +305,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_unified_ecosystem",
     description:
-      "Paid ($0.01 USDC via x402 Base). All-in-one cross-market JSON combining Venezuela BCV, 8-country LatAm spreads, BVC movers in USD, Crypto & signals, NYSE/LatAm leaders, Base USDC yields, Polymarket & cross-market ratios.",
+      "Paid ($0.015 USDC via x402 Base). All-in-one cross-market JSON combining Venezuela BCV, 8-country LatAm spreads, BVC movers in USD, Crypto & signals, NYSE/LatAm leaders, Base USDC yields, Polymarket & cross-market ratios.",
     inputSchema: {
       type: "object",
       properties: {
@@ -264,7 +317,7 @@ export const MCP_TOOLS: McpToolDef[] = [
       },
     },
     annotations: {
-      title: "Unified Cross-Market Ecosystem ($0.01)",
+      title: "Unified Cross-Market Ecosystem ($0.015)",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -289,12 +342,20 @@ function buildEndpointUrl(baseUrl: string, toolName: string, args: Record<string
   switch (toolName) {
     case "get_api_health":
       return `${base}/api/health`;
+    case "get_latam_fx_sample":
+      return `${base}/api/demo/latam-fx`;
+    case "get_bcv_sample":
+      return `${base}/api/demo/bcv`;
     case "get_bcv_fx":
       addParam("days", args.days);
       return `${base}/api/v1/bcv${suffix()}`;
     case "get_latam_fx":
       addParam("country", args.country);
       return `${base}/api/v1/latam-fx${suffix()}`;
+    case "get_latam_fx_anomalies":
+      addParam("minLevel", args.minLevel);
+      addParam("country", args.country);
+      return `${base}/api/v1/latam-fx/anomalies${suffix()}`;
     case "get_bvc_equities":
       if (args.onlyPriced !== undefined) addParam("onlyPriced", Boolean(args.onlyPriced));
       return `${base}/api/v1/bvc${suffix()}`;
@@ -476,7 +537,7 @@ export async function handleMcpJsonRpc(
         },
         serverInfo: {
           name: "latam-x402-mcp",
-          version: "1.2.0",
+          version: "1.3.0",
         },
       },
     };

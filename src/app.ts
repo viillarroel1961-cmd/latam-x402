@@ -5,6 +5,7 @@ import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { declareDiscoveryExtension } from "@x402/extensions/bazaar";
 import { loadMarketData } from "./data.js";
+import { renderLandingHtml, type LandingCountryPreview } from "./landing.js";
 import { handleMcpJsonRpc, MCP_TOOLS } from "./mcp.js";
 import {
   buildLlmsTxt,
@@ -17,6 +18,7 @@ import {
   getRuntimeStats,
   isInteractionsHookConfigured,
   isSalesHookConfigured,
+  trackDemoInteraction,
   trackMcpRpcInteraction,
 } from "./sales-hook.js";
 
@@ -48,16 +50,17 @@ export function getRuntimeConfig(): X402RuntimeConfig {
     network: normalizeNetwork(process.env.X402_NETWORK),
     facilitatorUrl: (process.env.X402_FACILITATOR_URL || "https://facilitator.payai.network").trim(),
     prices: {
-      bcv: process.env.PRICE_BCV || "$0.002",
-      bvc: process.env.PRICE_BVC || "$0.005",
-      crypto: process.env.PRICE_CRYPTO || "$0.002",
+      bcv: process.env.PRICE_BCV || "$0.005",
+      bvc: process.env.PRICE_BVC || "$0.01",
+      crypto: process.env.PRICE_CRYPTO || "$0.005",
       cryptoSignals: process.env.PRICE_CRYPTO_SIGNALS || "$0.005",
-      liquidity: process.env.PRICE_LIQUIDITY || "$0.008",
-      nyse: process.env.PRICE_NYSE || "$0.003",
-      latamFx: process.env.PRICE_LATAM_FX || "$0.005",
+      liquidity: process.env.PRICE_LIQUIDITY || "$0.01",
+      nyse: process.env.PRICE_NYSE || "$0.005",
+      latamFx: process.env.PRICE_LATAM_FX || "$0.01",
+      latamFxAnomalies: process.env.PRICE_LATAM_FX_ANOMALIES || "$0.01",
       defiYields: process.env.PRICE_DEFI_YIELDS || "$0.005",
       predictions: process.env.PRICE_PREDICTIONS || "$0.005",
-      ecosystem: process.env.PRICE_ECOSYSTEM || "$0.01",
+      ecosystem: process.env.PRICE_ECOSYSTEM || "$0.015",
     },
   };
 }
@@ -106,7 +109,7 @@ export function createApp() {
         },
         "GET /api/v1/latam-fx": {
           accepts: { scheme: "exact", price: cfg.prices.latamFx, network: cfg.network, payTo: cfg.payTo },
-          description: "LatAm FX official vs parallel vs Binance USDT P2P across 8 countries",
+          description: "LatAm FX official vs parallel vs Binance USDT P2P across 8 countries with evidence & 30d history",
           mimeType: "application/json",
           extensions: {
             ...declareDiscoveryExtension({
@@ -117,7 +120,30 @@ export function createApp() {
                 },
               },
               output: {
-                example: { market: "LATAM_FX_P2P", count: 8, countries: [{ code: "AR", official_usd: 1600, usdt_p2p_mid: 1767.7, spread_vs_official_pct: 10.48 }] },
+                example: { market: "LATAM_FX_P2P", count: 8, countries: [{ code: "AR", official_usd: 1655, usdt_p2p_mid: 1764.2, spread_vs_official_pct: 6.6, anomaly_level: "elevated" }] },
+              },
+            }),
+          },
+        },
+        "GET /api/v1/latam-fx/anomalies": {
+          accepts: { scheme: "exact", price: cfg.prices.latamFxAnomalies, network: cfg.network, payTo: cfg.payTo },
+          description: "Ranked LatAm FX spread anomalies, severity scores, daily jumps & auditable evidence across 8 countries",
+          mimeType: "application/json",
+          extensions: {
+            ...declareDiscoveryExtension({
+              input: { minLevel: "elevated" },
+              inputSchema: {
+                properties: {
+                  minLevel: { type: "string", description: "Optional minimum severity filter (all, elevated, high, extreme)" },
+                  country: { type: "string", description: "Optional ISO country code filter (VE, AR, CO, BR, MX, CL, PE, BO)" },
+                },
+              },
+              output: {
+                example: {
+                  market: "LATAM_FX_ANOMALIES",
+                  alert_count: 2,
+                  alerts: [{ code: "VE", spread_vs_official_pct: 16.83, anomaly_level: "extreme", anomaly_score: 69 }],
+                },
               },
             }),
           },
@@ -306,16 +332,35 @@ export function createApp() {
   );
 
   // -------------------------------------------------------------------------
-  // Rutas gratuitas (descubrimiento para humanos y agentes de IA)
+  // Rutas gratuitas (descubrimiento, landing HTML y muestras reales para humanos y agentes)
   // -------------------------------------------------------------------------
-  app.get("/", (c) => {
+  app.get("/", async (c) => {
     const origin = new URL(c.req.url).origin;
+    const accept = c.req.header("accept") || "";
+    const forceJson = c.req.query("format") === "json";
+
+    if (!forceJson && accept.includes("text/html")) {
+      const { data: fx } = await loadMarketData<{
+        updated_at_utc?: string;
+        countries?: LandingCountryPreview[];
+      }>("latam-fx.json");
+      c.header("Cache-Control", "public, s-maxage=120, stale-while-revalidate=300");
+      return c.html(
+        renderLandingHtml({
+          origin,
+          cfg,
+          updatedAtUtc: fx?.updated_at_utc ?? null,
+          countries: Array.isArray(fx?.countries) ? fx.countries : [],
+        })
+      );
+    }
+
     c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     return c.json({
       name: "latam-x402",
-      version: "1.2.0",
+      version: "1.3.0",
       description:
-        "Unified LatAm & Global Market Data API (BCV & 8-country LatAm FX/P2P, Bolsa de Caracas, Crypto, Signals & Derivatives Liquidity, NYSE, DeFi Yields & Polymarket) monetized via x402 USDC on Base.",
+        "LatAm FX Evidence & Global Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, NYSE, DeFi & Polymarket) monetized via x402 USDC on Base.",
       protocol: "x402-v2",
       network: cfg.network,
       facilitator: cfg.facilitatorUrl,
@@ -323,8 +368,89 @@ export function createApp() {
       openapi: `${origin}/openapi.json`,
       x402Manifest: `${origin}/.well-known/x402.json`,
       llms: `${origin}/llms.txt`,
+      mcp: `${origin}/api/mcp`,
       health: `${origin}/api/health`,
+      free_demos: {
+        latam_fx_sample: `${origin}/api/demo/latam-fx`,
+        bcv_sample: `${origin}/api/demo/bcv`,
+      },
       pricing: cfg.prices,
+    });
+  });
+
+  app.get("/api/demo/latam-fx", async (c) => {
+    const startedAt = Date.now();
+    c.header("Cache-Control", "public, s-maxage=120, stale-while-revalidate=300");
+    const origin = new URL(c.req.url).origin;
+    const { data } = await loadMarketData<{
+      updated_at_utc?: string;
+      sources?: string[];
+      anomalies_summary?: unknown;
+      countries?: Array<Record<string, unknown> & { code: string }>;
+    }>("latam-fx.json");
+    if (!data) return c.json({ error: "LatAm FX dataset not synced yet" }, 503);
+
+    const sampleCodes = new Set(["VE", "AR"]);
+    const sampleCountries = (data.countries || []).filter((x) => sampleCodes.has(x.code));
+
+    await trackDemoInteraction({
+      endpoint: "/api/demo/latam-fx",
+      query: new URL(c.req.url).search || "",
+      latencyMs: Date.now() - startedAt,
+      country: c.req.header("x-vercel-ip-country") || "",
+      userAgent: c.req.header("user-agent") || "",
+    });
+
+    return c.json({
+      demo: true,
+      market: "LATAM_FX_P2P_SAMPLE",
+      updated_at_utc: data.updated_at_utc,
+      sources: data.sources,
+      sample_note:
+        "Free live preview limited to 2 of 8 LatAm countries (VE, AR) without 30-day history. Pay via x402 for all 8 countries (VE, AR, CO, BR, MX, CL, PE, BO) and full anomaly radar.",
+      count: sampleCountries.length,
+      total_countries_in_paid_api: (data.countries || []).length,
+      countries: sampleCountries,
+      upgrade: {
+        full_latam_fx: { url: `${origin}/api/v1/latam-fx`, price: cfg.prices.latamFx, network: cfg.network },
+        anomalies_radar: { url: `${origin}/api/v1/latam-fx/anomalies`, price: cfg.prices.latamFxAnomalies, network: cfg.network },
+      },
+    });
+  });
+
+  app.get("/api/demo/bcv", async (c) => {
+    const startedAt = Date.now();
+    c.header("Cache-Control", "public, s-maxage=120, stale-while-revalidate=300");
+    const origin = new URL(c.req.url).origin;
+    const { data } = await loadMarketData<{
+      updated_at_utc?: string;
+      sources?: string[];
+      latest?: Record<string, unknown>;
+      history?: unknown[];
+    }>("bcv.json");
+    if (!data) return c.json({ error: "BCV dataset not synced yet" }, 503);
+
+    await trackDemoInteraction({
+      endpoint: "/api/demo/bcv",
+      query: new URL(c.req.url).search || "",
+      latencyMs: Date.now() - startedAt,
+      country: c.req.header("x-vercel-ip-country") || "",
+      userAgent: c.req.header("user-agent") || "",
+    });
+
+    return c.json({
+      demo: true,
+      market: "BCV_FX_VE_SAMPLE",
+      updated_at_utc: data.updated_at_utc,
+      sources: data.sources,
+      sample_note:
+        "Free live snapshot without rolling daily history. Pay via x402 for full daily history (?days=30..365) or Caracas Stock Exchange (BVC) USD valuations.",
+      latest: data.latest || null,
+      history_days_available_in_paid_api: Array.isArray(data.history) ? data.history.length : 0,
+      upgrade: {
+        bcv_full_history: { url: `${origin}/api/v1/bcv?days=30`, price: cfg.prices.bcv, network: cfg.network },
+        bvc_equities: { url: `${origin}/api/v1/bvc?onlyPriced=true`, price: cfg.prices.bvc, network: cfg.network },
+      },
     });
   });
 
@@ -357,7 +483,7 @@ export function createApp() {
     return c.json({
       status: "ok",
       service: "latam-x402",
-      version: "1.2.1",
+      version: "1.3.0",
       now_utc: new Date(nowMs).toISOString(),
       x402: {
         network: cfg.network,
@@ -438,7 +564,7 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300");
     return c.json({
       name: "latam-x402-mcp",
-      version: "1.2.0",
+      version: "1.3.0",
       transport: "streamable-http",
       endpoint: `${origin}/api/mcp`,
       toolsCount: MCP_TOOLS.length,
@@ -533,6 +659,7 @@ export function createApp() {
     c.header("Cache-Control", "no-store");
     const { data } = await loadMarketData<{
       countries?: Array<{ code: string; currency: string }>;
+      history_by_country?: Record<string, unknown[]>;
     } & Record<string, unknown>>("latam-fx.json");
     if (!data) return c.json({ error: "LatAm FX dataset not synced yet" }, 503);
 
@@ -542,7 +669,65 @@ export function createApp() {
         ? data.countries.filter((x) => x.code === country || x.currency === country)
         : data.countries
       : [];
-    return c.json({ ...data, count: countries.length, countries });
+    const history =
+      country && data.history_by_country
+        ? { [country]: data.history_by_country[country] || [] }
+        : data.history_by_country;
+    return c.json({ ...data, count: countries.length, countries, history_by_country: history });
+  });
+
+  app.get("/api/v1/latam-fx/anomalies", async (c) => {
+    c.header("Cache-Control", "no-store");
+    const { data } = await loadMarketData<{
+      updated_at_utc?: string;
+      sources?: string[];
+      anomalies_summary?: Record<string, unknown>;
+      countries?: Array<{
+        code: string;
+        country: string;
+        currency: string;
+        official_usd: number | null;
+        parallel_usd: number | null;
+        usdt_p2p_mid: number | null;
+        spread_vs_official_pct: number | null;
+        spread_change_24h_pp?: number | null;
+        anomaly_level?: string;
+        anomaly_score?: number;
+        anomaly_reasons?: string[];
+        confidence?: string;
+        evidence?: Record<string, unknown>;
+      }>;
+    }>("latam-fx.json");
+    if (!data) return c.json({ error: "LatAm FX dataset not synced yet" }, 503);
+
+    const levelRank: Record<string, number> = { normal: 0, elevated: 1, high: 2, extreme: 3 };
+    const minLevelRaw = (c.req.query("minLevel") || "all").trim().toLowerCase();
+    const minRank = minLevelRaw in levelRank ? levelRank[minLevelRaw] : 0;
+    const country = (c.req.query("country") || "").trim().toUpperCase();
+
+    let items = [...(data.countries || [])].sort(
+      (a, b) =>
+        (b.anomaly_score || 0) - (a.anomaly_score || 0) ||
+        Math.abs(b.spread_vs_official_pct || 0) - Math.abs(a.spread_vs_official_pct || 0)
+    );
+    if (country) {
+      items = items.filter((x) => x.code === country || x.currency === country);
+    }
+    if (minRank > 0) {
+      items = items.filter((x) => (levelRank[x.anomaly_level || "normal"] || 0) >= minRank);
+    }
+
+    const alerts = items.filter((x) => (x.anomaly_level || "normal") !== "normal");
+    return c.json({
+      market: "LATAM_FX_ANOMALIES",
+      updated_at_utc: data.updated_at_utc,
+      sources: data.sources || [],
+      summary: data.anomalies_summary || null,
+      count: items.length,
+      alert_count: alerts.length,
+      alerts,
+      ranked_countries: items,
+    });
   });
 
   app.get("/api/v1/bvc", async (c) => {

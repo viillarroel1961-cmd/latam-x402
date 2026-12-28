@@ -10,6 +10,7 @@ export interface X402RuntimeConfig {
     liquidity: string;
     nyse: string;
     latamFx: string;
+    latamFxAnomalies: string;
     defiYields: string;
     predictions: string;
     ecosystem: string;
@@ -39,8 +40,17 @@ export function buildWellKnownX402(baseUrl: string, cfg: X402RuntimeConfig) {
       path: "/api/v1/latam-fx",
       url: `${baseUrl}/api/v1/latam-fx`,
       description:
-        "LatAm FX & Binance USDT P2P spreads across 8 countries (VE, AR, CO, BR, MX, CL, PE, BO)",
+        "LatAm FX & Binance USDT P2P spreads across 8 countries (VE, AR, CO, BR, MX, CL, PE, BO) with evidence & 30d history",
       amount: toDecimal(cfg.prices.latamFx),
+      extensions: { bazaar: { discoverable: true } },
+    },
+    {
+      method: "GET",
+      path: "/api/v1/latam-fx/anomalies",
+      url: `${baseUrl}/api/v1/latam-fx/anomalies`,
+      description:
+        "Ranked LatAm FX spread anomalies, severity scores, daily jumps & auditable evidence across 8 countries",
+      amount: toDecimal(cfg.prices.latamFxAnomalies),
       extensions: { bazaar: { discoverable: true } },
     },
     {
@@ -144,17 +154,20 @@ export function buildLlmsTxt(baseUrl: string, cfg: X402RuntimeConfig) {
 
 > Unified LatAm & Global Market Data API monetized via x402 v2 micropayments (USDC on ${cfg.network} via ${cfg.facilitatorUrl}). No API keys or accounts required.
 
-## Discovery
-- Root: ${baseUrl}/
+## Discovery & Free Live Samples (No Wallet Required)
+- Interactive Landing / JSON overview: ${baseUrl}/ (add ?format=json for raw JSON)
 - Health & freshness: ${baseUrl}/api/health
+- Free live sample (LatAm FX VE & AR): ${baseUrl}/api/demo/latam-fx
+- Free live sample (Venezuela BCV latest): ${baseUrl}/api/demo/bcv
 - OpenAPI 3.1: ${baseUrl}/openapi.json
 - x402 manifest: ${baseUrl}/.well-known/x402.json
-- Remote MCP (Streamable HTTP): ${baseUrl}/api/mcp
+- Remote MCP (Streamable HTTP, 15 tools, 3 free): ${baseUrl}/api/mcp
 - Glama MCP Directory: https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402
 
 ## Paid Endpoints (x402 v2, USDC, payTo: ${cfg.payTo})
+- GET ${baseUrl}/api/v1/latam-fx (${cfg.prices.latamFx} USDC): Official FX vs parallel/MEP/CCL vs Binance USDT P2P/Spot spreads, evidence & 30d history for VE, AR, CO, BR, MX, CL, PE, BO (?country=AR).
+- GET ${baseUrl}/api/v1/latam-fx/anomalies (${cfg.prices.latamFxAnomalies} USDC): Ranked LatAm FX spread anomalies, severity scores & daily spread jumps (?minLevel=elevated&country=VE).
 - GET ${baseUrl}/api/v1/bcv (${cfg.prices.bcv} USDC): Venezuela BCV official USD/EUR rates, Binance P2P USDT/VES mid-price, spread %, and daily history (?days=30).
-- GET ${baseUrl}/api/v1/latam-fx (${cfg.prices.latamFx} USDC): Official FX vs parallel/MEP/CCL vs Binance USDT P2P & spreads for VE, AR, CO, BR, MX, CL, PE, BO (?country=AR).
 - GET ${baseUrl}/api/v1/bvc (${cfg.prices.bvc} USDC): Bolsa de Valores de Caracas (BVC) 38 issuers cross-valued in VES, USD (BCV), and USD (USDT P2P) (?onlyPriced=true).
 - GET ${baseUrl}/api/v1/bvc/{ticker} (${cfg.prices.bvc} USDC): Single BVC ticker quote (e.g. BVCC, BNC, BPV, BVL, MVZ.A, RST, TDV.D).
 - GET ${baseUrl}/api/v1/crypto (${cfg.prices.crypto} USDC): Major crypto spot 24h prices, volume, and perpetual funding rates (?symbol=BTC).
@@ -172,10 +185,10 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "latam-x402 — Unified LatAm & Global Market Data API",
-      version: "1.2.0",
+      title: "latam-x402 — LatAm FX Evidence & Global Market Data API",
+      version: "1.3.0",
       description:
-        "Pay-per-call x402 API (USDC on Base via PayAI facilitator) unifying Venezuela BCV + 8-country LatAm FX/P2P spreads, Bolsa de Valores de Caracas (BVC) cross-valued in VES/USD, Global Crypto spot & technical signals, NYSE/LatAm ADRs, DeFi stablecoin yields & Polymarket predictions.",
+        "Pay-per-call x402 API (USDC on Base via PayAI facilitator) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, NYSE/LatAm ADRs, DeFi yields & Polymarket predictions.",
       contact: {
         name: "latam-x402",
         email: "viillarroel1961@gmail.com",
@@ -191,7 +204,8 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
       payTo: cfg.payTo,
       endpoints: [
         { method: "GET", path: "/api/v1/bcv", price: cfg.prices.bcv, description: "BCV USD/EUR official FX, Binance P2P USDT/VES & spread history" },
-        { method: "GET", path: "/api/v1/latam-fx", price: cfg.prices.latamFx, description: "LatAm FX & USDT P2P spreads across 8 countries (VE, AR, CO, BR, MX, CL, PE, BO)" },
+        { method: "GET", path: "/api/v1/latam-fx", price: cfg.prices.latamFx, description: "LatAm FX & USDT P2P spreads across 8 countries with evidence & 30d history" },
+        { method: "GET", path: "/api/v1/latam-fx/anomalies", price: cfg.prices.latamFxAnomalies, description: "Ranked LatAm FX spread anomalies, severity scores & daily jumps across 8 countries" },
         { method: "GET", path: "/api/v1/bvc", price: cfg.prices.bvc, description: "Bolsa de Valores de Caracas (BVC) equities in VES, USD BCV & USD P2P" },
         { method: "GET", path: "/api/v1/bvc/{ticker}", price: cfg.prices.bvc, description: "Single BVC ticker quote with VES & USD cross-valuations" },
         { method: "GET", path: "/api/v1/crypto", price: cfg.prices.crypto, description: "Global crypto spot 24h prices, volume & perpetual funding rates" },
@@ -223,6 +237,30 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
           responses: {
             "200": {
               description: "Machine-readable API & x402 pricing schema",
+              content: { "application/json": { schema: jsonObjectSchema } },
+            },
+          },
+        },
+      },
+      "/api/demo/latam-fx": {
+        get: {
+          summary: "Free live sample: LatAm FX & USDT P2P spreads for VE & AR (free)",
+          security: [],
+          responses: {
+            "200": {
+              description: "Live preview of 2 LatAm countries with spread, anomaly level & evidence",
+              content: { "application/json": { schema: jsonObjectSchema } },
+            },
+          },
+        },
+      },
+      "/api/demo/bcv": {
+        get: {
+          summary: "Free live sample: Venezuela BCV official USD/EUR & USDT P2P snapshot (free)",
+          security: [],
+          responses: {
+            "200": {
+              description: "Latest Venezuela BCV & P2P rates without rolling daily history",
               content: { "application/json": { schema: jsonObjectSchema } },
             },
           },
@@ -264,6 +302,34 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
           responses: {
             "200": {
               description: "Official FX, parallel/MEP/CCL rates, Binance USDT P2P buy/sell/mid & spread %",
+              content: { "application/json": { schema: jsonObjectSchema } },
+            },
+            "402": { description: "Payment Required (x402 Base USDC)" },
+          },
+        },
+      },
+      "/api/v1/latam-fx/anomalies": {
+        get: {
+          summary: `LatAm FX anomaly radar & severity ranking (${cfg.prices.latamFxAnomalies} USDC)`,
+          parameters: [
+            {
+              name: "minLevel",
+              in: "query",
+              required: false,
+              schema: { type: "string", enum: ["all", "elevated", "high", "extreme"], default: "all" },
+              description: "Optional minimum anomaly severity filter",
+            },
+            {
+              name: "country",
+              in: "query",
+              required: false,
+              schema: { type: "string", enum: ["VE", "AR", "CO", "BR", "MX", "CL", "PE", "BO"] },
+              description: "Optional ISO country code filter",
+            },
+          ],
+          responses: {
+            "200": {
+              description: "Ranked LatAm countries with spread anomaly score, reasons, 24h jump & evidence",
               content: { "application/json": { schema: jsonObjectSchema } },
             },
             "402": { description: "Payment Required (x402 Base USDC)" },

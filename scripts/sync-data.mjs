@@ -768,9 +768,48 @@ async function fetchBinanceP2pMid(fiat) {
   return fetchBinanceSpotUsdtFiat(fiat);
 }
 
+function classifyLatamAnomaly(spreadPct, spreadChange24hPp, official, parallel) {
+  const reasons = [];
+  const absSpread = typeof spreadPct === "number" ? Math.abs(spreadPct) : 0;
+  const absJump = typeof spreadChange24hPp === "number" ? Math.abs(spreadChange24hPp) : 0;
+
+  if (absSpread >= 15) reasons.push("spread_above_15pct");
+  else if (absSpread >= 8) reasons.push("spread_above_8pct");
+  else if (absSpread >= 3) reasons.push("spread_above_3pct");
+
+  if (absJump >= 4) reasons.push("daily_spread_jump_gte_4pp");
+  else if (absJump >= 2) reasons.push("daily_spread_jump_gte_2pp");
+  else if (absJump >= 1) reasons.push("daily_spread_jump_gte_1pp");
+
+  if (
+    typeof official === "number" &&
+    typeof parallel === "number" &&
+    official > 0 &&
+    Math.abs(((parallel - official) / official) * 100) >= 5
+  ) {
+    reasons.push("parallel_market_divergence");
+  }
+
+  let level = "normal";
+  if (absSpread >= 15 || absJump >= 4) level = "extreme";
+  else if (absSpread >= 8 || absJump >= 2) level = "high";
+  else if (absSpread >= 3 || absJump >= 1) level = "elevated";
+
+  const severityScore = Math.min(
+    100,
+    Math.round(absSpread * 3.5 + absJump * 10 + (reasons.includes("parallel_market_divergence") ? 10 : 0))
+  );
+
+  return { level, severityScore, reasons };
+}
+
 async function syncLatamFx(nowIso, bcvData) {
-  const prev = readJsonSafe("latam-fx.json", { countries: [] });
+  const prev = readJsonSafe("latam-fx.json", { countries: [], history_by_country: {} });
   const prevMap = new Map((prev.countries || []).map((c) => [c.code, c]));
+  const prevHistory = prev.history_by_country && typeof prev.history_by_country === "object"
+    ? prev.history_by_country
+    : {};
+  const todayDate = nowIso.slice(0, 10);
 
   let officialRates = {};
   let arDolares = [];
@@ -824,16 +863,28 @@ async function syncLatamFx(nowIso, bcvData) {
     sources.push("binance-spot-bookTicker");
   }
 
+  const historyByCountry = {};
+
   const countries = LATAM_COUNTRIES.map((c, idx) => {
     const old = prevMap.get(c.code) || {};
     const p2p = p2pResults[idx];
 
-    let official =
-      c.code === "VE"
-        ? bcvData?.latest?.usd_bcv ?? null
-        : Number.isFinite(Number(officialRates[c.currency]))
-        ? round(Number(officialRates[c.currency]), 4)
-        : old.official_usd ?? null;
+    let officialLive = false;
+    let officialSource = "cached";
+    let official = null;
+
+    if (c.code === "VE") {
+      official = bcvData?.latest?.usd_bcv ?? old.official_usd ?? null;
+      officialLive = bcvData?.latest?.usd_bcv != null;
+      officialSource = officialLive ? "bcv.org.ve / ve.dolarapi.com" : "cached";
+    } else if (Number.isFinite(Number(officialRates[c.currency]))) {
+      official = round(Number(officialRates[c.currency]), 4);
+      officialLive = true;
+      officialSource = "open.er-api.com";
+    } else {
+      official = old.official_usd ?? null;
+      officialSource = old.evidence?.official_source || "cached";
+    }
 
     let parallel = null;
     const extras = {};
@@ -846,7 +897,11 @@ async function syncLatamFx(nowIso, bcvData) {
       const mep = arDolares.find((d) => d.casa === "bolsa");
       const ccl = arDolares.find((d) => d.casa === "contadoconliqui");
       const cripto = arDolares.find((d) => d.casa === "cripto");
-      if (of?.venta) official = round(Number(of.venta), 2);
+      if (of?.venta) {
+        official = round(Number(of.venta), 2);
+        officialLive = true;
+        officialSource = "dolarapi.com/v1/dolares";
+      }
       if (blue?.venta) parallel = round(Number(blue.venta), 2);
       if (mep?.venta) extras.mep_usd = round(Number(mep.venta), 2);
       if (ccl?.venta) extras.ccl_usd = round(Number(ccl.venta), 2);
@@ -854,38 +909,113 @@ async function syncLatamFx(nowIso, bcvData) {
     } else if (c.code === "BO" && boDolares.length) {
       const of = boDolares.find((d) => d.casa === "oficial");
       const bin = boDolares.find((d) => d.casa === "binance");
-      if (of?.venta) official = round(Number(of.venta), 4);
+      if (of?.venta) {
+        official = round(Number(of.venta), 4);
+        officialLive = true;
+        officialSource = "bo.dolarapi.com/v1/dolares";
+      }
       if (bin?.venta) parallel = round(Number(bin.venta), 4);
     }
 
+    const p2pLive = p2p.mid !== null;
     const p2pMid = p2p.mid ?? old.usdt_p2p_mid ?? null;
+    const usdtSource = p2p.source ?? old.usdt_rate_source ?? null;
     const spreadPct =
       official && p2pMid ? round(((p2pMid - official) / official) * 100, 2) : null;
+
+    // Rolling daily history (up to 30 days) per country
+    const prevSeries = Array.isArray(prevHistory[c.code]) ? [...prevHistory[c.code]] : [];
+    const lastDifferentDay = [...prevSeries].reverse().find((pt) => pt.date !== todayDate) || null;
+    const spreadChange24hPp =
+      typeof spreadPct === "number" && typeof lastDifferentDay?.spread_vs_official_pct === "number"
+        ? round(spreadPct - lastDifferentDay.spread_vs_official_pct, 2)
+        : null;
+
+    if (official !== null || p2pMid !== null) {
+      const todayPoint = {
+        date: todayDate,
+        official_usd: official,
+        usdt_p2p_mid: p2pMid,
+        spread_vs_official_pct: spreadPct,
+      };
+      const filtered = prevSeries.filter((pt) => pt.date !== todayDate);
+      filtered.push(todayPoint);
+      historyByCountry[c.code] = filtered.slice(-30);
+    } else {
+      historyByCountry[c.code] = prevSeries.slice(-30);
+    }
+
+    const parallelVal = parallel ?? old.parallel_usd ?? null;
+    const anomaly = classifyLatamAnomaly(spreadPct, spreadChange24hPp, official, parallelVal);
+    const confidence =
+      officialLive && p2pLive
+        ? "high"
+        : official !== null && p2pMid !== null
+        ? "medium"
+        : "low";
 
     return {
       code: c.code,
       country: c.name,
       currency: c.currency,
       official_usd: official,
-      parallel_usd: parallel ?? old.parallel_usd ?? null,
+      parallel_usd: parallelVal,
       usdt_p2p_buy: p2p.buy ?? old.usdt_p2p_buy ?? null,
       usdt_p2p_sell: p2p.sell ?? old.usdt_p2p_sell ?? null,
       usdt_p2p_mid: p2pMid,
-      usdt_rate_source: p2p.source ?? old.usdt_rate_source ?? null,
+      usdt_rate_source: usdtSource,
       spread_vs_official_pct: spreadPct,
+      spread_change_24h_pp: spreadChange24hPp,
+      anomaly_level: anomaly.level,
+      anomaly_score: anomaly.severityScore,
+      anomaly_reasons: anomaly.reasons,
+      confidence,
+      evidence: {
+        observed_at_utc: nowIso,
+        official_live: officialLive,
+        usdt_live: p2pLive,
+        official_source: officialSource,
+        usdt_source: usdtSource || "unavailable",
+        history_days: historyByCountry[c.code].length,
+        methodology:
+          "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate.",
+      },
       ...extras,
     };
   });
+
+  const ranked = [...countries].sort(
+    (a, b) => (b.anomaly_score || 0) - (a.anomaly_score || 0) || Math.abs(b.spread_vs_official_pct || 0) - Math.abs(a.spread_vs_official_pct || 0)
+  );
+  const alerts = ranked.filter((c) => c.anomaly_level !== "normal");
 
   const out = {
     market: "LATAM_FX_P2P",
     updated_at_utc: nowIso,
     sources: [...new Set(sources)],
     count: countries.length,
+    anomalies_summary: {
+      highest_spread_country: ranked[0]
+        ? {
+            code: ranked[0].code,
+            country: ranked[0].country,
+            spread_vs_official_pct: ranked[0].spread_vs_official_pct,
+            anomaly_level: ranked[0].anomaly_level,
+            anomaly_score: ranked[0].anomaly_score,
+          }
+        : null,
+      alert_count: alerts.length,
+      thresholds: {
+        elevated: "abs(spread) >= 3% or 24h jump >= 1pp",
+        high: "abs(spread) >= 8% or 24h jump >= 2pp",
+        extreme: "abs(spread) >= 15% or 24h jump >= 4pp",
+      },
+    },
     countries,
+    history_by_country: historyByCountry,
   };
   writeJson("latam-fx.json", out);
-  console.log(`[LATAM-FX] OK countries=${countries.length}`);
+  console.log(`[LATAM-FX] OK countries=${countries.length} alerts=${alerts.length}`);
   return out;
 }
 

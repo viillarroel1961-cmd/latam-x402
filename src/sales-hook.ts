@@ -21,7 +21,8 @@ export type InteractionEventType =
   | "x402_challenge"
   | "x402_payment_failed"
   | "mcp_call"
-  | "mcp_list";
+  | "mcp_list"
+  | "demo_call";
 
 export interface InteractionEvent {
   timestamp_utc: string;
@@ -46,6 +47,7 @@ const runtimeStats = {
   payment_failed: 0,
   mcp_calls: 0,
   mcp_lists: 0,
+  demo_calls: 0,
   last_interaction_sheet_status: "none",
   by_endpoint: {} as Record<string, { sales: number; challenges_402: number; payment_failed: number }>,
 };
@@ -98,6 +100,7 @@ function decodeBase64Json<T>(raw: string | undefined | null): T | null {
 function resolveRoutePrice(path: string, cfg: X402RuntimeConfig): string {
   if (path === "/api/v1/bcv") return cfg.prices.bcv;
   if (path === "/api/v1/latam-fx") return cfg.prices.latamFx;
+  if (path === "/api/v1/latam-fx/anomalies") return cfg.prices.latamFxAnomalies;
   if (path === "/api/v1/bvc" || path.startsWith("/api/v1/bvc/")) return cfg.prices.bvc;
   if (path === "/api/v1/crypto") return cfg.prices.crypto;
   if (path === "/api/v1/crypto/signals") return cfg.prices.cryptoSignals;
@@ -306,6 +309,36 @@ export async function trackMcpRpcInteraction(opts: {
     });
   } catch (err) {
     console.error("mcp interaction track error:", err instanceof Error ? err.message : String(err));
+  }
+}
+
+export async function trackDemoInteraction(opts: {
+  endpoint: string;
+  query: string;
+  latencyMs: number;
+  country: string;
+  userAgent: string;
+}): Promise<void> {
+  runtimeStats.demo_calls += 1;
+  const now = new Date();
+  try {
+    await dispatchInteractionEvent({
+      timestamp_utc: now.toISOString(),
+      timestamp_vet: formatVetTimestamp(now),
+      event_type: "demo_call",
+      endpoint: opts.endpoint,
+      query: opts.query,
+      tool_name: "",
+      status: 200,
+      had_payment_header: false,
+      price_usd: "$0",
+      latency_ms: opts.latencyMs,
+      country: opts.country,
+      user_agent: opts.userAgent.slice(0, 160),
+      detail: "free_demo_sample",
+    });
+  } catch (err) {
+    console.error("demo interaction track error:", err instanceof Error ? err.message : String(err));
   }
 }
 
