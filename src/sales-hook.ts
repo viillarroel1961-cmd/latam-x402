@@ -119,16 +119,20 @@ function formatVetTimestamp(date: Date): string {
   return vet.toISOString().replace("T", " ").slice(0, 19);
 }
 
+function cleanEnvToken(val: string | undefined): string {
+  return (val || "").replace(/\s+/g, "");
+}
+
 export function isSalesHookConfigured(): {
   google_sheets: boolean;
   webhook: boolean;
 } {
   const google_sheets = Boolean(
-    process.env.SALES_SHEET_WEBHOOK_URL?.trim() &&
-      process.env.SALES_SHEET_KEY?.trim() &&
-      process.env.SALES_SHEET_ID?.trim()
+    cleanEnvToken(process.env.SALES_SHEET_WEBHOOK_URL) &&
+      cleanEnvToken(process.env.SALES_SHEET_KEY) &&
+      cleanEnvToken(process.env.SALES_SHEET_ID)
   );
-  const webhook = Boolean(process.env.SALES_WEBHOOK_URL?.trim());
+  const webhook = Boolean(cleanEnvToken(process.env.SALES_WEBHOOK_URL));
   return { google_sheets, webhook };
 }
 
@@ -137,14 +141,15 @@ export function isInteractionsHookConfigured(): {
   webhook: boolean;
 } {
   const hasBridge = Boolean(
-    process.env.SALES_SHEET_WEBHOOK_URL?.trim() && process.env.SALES_SHEET_KEY?.trim()
+    cleanEnvToken(process.env.SALES_SHEET_WEBHOOK_URL) &&
+      cleanEnvToken(process.env.SALES_SHEET_KEY)
   );
-  const hasDedicatedSheet = Boolean(process.env.INTERACTIONS_SHEET_ID?.trim());
+  const hasDedicatedSheet = Boolean(cleanEnvToken(process.env.INTERACTIONS_SHEET_ID));
   const hasTabOnSalesSheet = Boolean(
-    process.env.SALES_SHEET_ID?.trim() && process.env.INTERACTIONS_SHEET_NAME?.trim()
+    cleanEnvToken(process.env.SALES_SHEET_ID) && process.env.INTERACTIONS_SHEET_NAME?.trim()
   );
   const google_sheets = hasBridge && (hasDedicatedSheet || hasTabOnSalesSheet);
-  const webhook = Boolean(process.env.INTERACTIONS_WEBHOOK_URL?.trim());
+  const webhook = Boolean(cleanEnvToken(process.env.INTERACTIONS_WEBHOOK_URL));
   return { google_sheets, webhook };
 }
 
@@ -154,11 +159,11 @@ export async function dispatchInteractionEvent(ev: InteractionEvent): Promise<vo
 
   const tasks: Promise<void>[] = [];
 
-  const sheetUrl = process.env.SALES_SHEET_WEBHOOK_URL?.trim();
-  const sheetKey = process.env.SALES_SHEET_KEY?.trim();
-  const dedicatedId = process.env.INTERACTIONS_SHEET_ID?.trim();
+  const sheetUrl = cleanEnvToken(process.env.SALES_SHEET_WEBHOOK_URL);
+  const sheetKey = cleanEnvToken(process.env.SALES_SHEET_KEY);
+  const dedicatedId = cleanEnvToken(process.env.INTERACTIONS_SHEET_ID);
   const tabName = process.env.INTERACTIONS_SHEET_NAME?.trim();
-  const targetSheetId = dedicatedId || (tabName ? process.env.SALES_SHEET_ID?.trim() : "");
+  const targetSheetId = dedicatedId || (tabName ? cleanEnvToken(process.env.SALES_SHEET_ID) : "");
   const targetSheetName = dedicatedId ? tabName || undefined : tabName || undefined;
 
   if (sheetUrl && sheetKey && targetSheetId) {
@@ -208,13 +213,14 @@ export async function dispatchInteractionEvent(ev: InteractionEvent): Promise<vo
         })
         .catch((err) => {
           const msg = err instanceof Error ? err.message : String(err);
-          runtimeStats.last_interaction_sheet_status = `fetch_error:${msg.slice(0, 80)}`;
-          console.error("interaction-hook sheet error:", msg);
+          const safeMsg = msg.replace(/https?:\/\/\S+/gi, "[redacted-url]").slice(0, 80);
+          runtimeStats.last_interaction_sheet_status = `fetch_error:${safeMsg}`;
+          console.error("interaction-hook sheet error:", safeMsg);
         })
     );
   }
 
-  const webhookUrl = process.env.INTERACTIONS_WEBHOOK_URL?.trim();
+  const webhookUrl = cleanEnvToken(process.env.INTERACTIONS_WEBHOOK_URL);
   if (webhookUrl) {
     const isDiscord = webhookUrl.includes("discord.com/api/webhooks");
     const body = isDiscord
@@ -310,9 +316,9 @@ export async function dispatchSaleEvent(sale: SaleEvent): Promise<void> {
   const tasks: Promise<void>[] = [];
 
   // Sink 1: Google Sheets via Apps Script bridge
-  const sheetUrl = process.env.SALES_SHEET_WEBHOOK_URL?.trim();
-  const sheetKey = process.env.SALES_SHEET_KEY?.trim();
-  const sheetId = process.env.SALES_SHEET_ID?.trim();
+  const sheetUrl = cleanEnvToken(process.env.SALES_SHEET_WEBHOOK_URL);
+  const sheetKey = cleanEnvToken(process.env.SALES_SHEET_KEY);
+  const sheetId = cleanEnvToken(process.env.SALES_SHEET_ID);
   const sheetName = process.env.SALES_SHEET_NAME?.trim();
 
   if (sheetUrl && sheetKey && sheetId) {
@@ -361,8 +367,8 @@ export async function dispatchSaleEvent(sale: SaleEvent): Promise<void> {
   }
 
   // Sink 2: Optional generic JSON or Discord webhook
-  const webhookUrl = process.env.SALES_WEBHOOK_URL?.trim();
-  const webhookToken = process.env.SALES_WEBHOOK_TOKEN?.trim();
+  const webhookUrl = cleanEnvToken(process.env.SALES_WEBHOOK_URL);
+  const webhookToken = cleanEnvToken(process.env.SALES_WEBHOOK_TOKEN);
 
   if (webhookUrl) {
     const isDiscord = webhookUrl.includes("discord.com/api/webhooks");
