@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { paymentMiddleware, x402ResourceServer } from "@x402/hono";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
+import { ExactSvmScheme } from "@x402/svm/exact/server";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { declareDiscoveryExtension } from "@x402/extensions/bazaar";
 import { loadMarketData } from "./data.js";
@@ -29,26 +30,54 @@ try {
 }
 
 function normalizeAddress(raw: string | undefined): `0x${string}` {
-  const val = (raw || "").trim();
+  const val = (raw || "").replace(/\s+/g, "");
   if (/^0x[a-fA-F0-9]{40}$/.test(val)) {
     return val as `0x${string}`;
   }
   return "0x000000000000000000000000000000000000dEaD";
 }
 
+function normalizeSolanaAddress(raw: string | undefined): string | null {
+  const val = (raw || "").replace(/\s+/g, "");
+  if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(val)) {
+    return val;
+  }
+  return null;
+}
+
 function normalizeNetwork(raw: string | undefined): `${string}:${string}` {
-  const val = (raw || "eip155:84532").trim();
+  const val = (raw || "eip155:84532").replace(/\s+/g, "");
   if (val === "base") return "eip155:8453";
   if (val === "base-sepolia") return "eip155:84532";
   if (val.includes(":")) return val as `${string}:${string}`;
   return "eip155:84532";
 }
 
+function normalizeSolanaNetwork(
+  raw: string | undefined,
+  evmNetwork: `${string}:${string}`
+): `${string}:${string}` {
+  const val = (raw || "").replace(/\s+/g, "");
+  if (val === "solana" || val === "mainnet" || val === "solana-mainnet") {
+    return "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
+  }
+  if (val === "solana-devnet" || val === "devnet") {
+    return "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
+  }
+  if (val.startsWith("solana:")) return val as `${string}:${string}`;
+  return evmNetwork === "eip155:8453"
+    ? "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+    : "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
+}
+
 export function getRuntimeConfig(): X402RuntimeConfig {
+  const network = normalizeNetwork(process.env.X402_NETWORK);
   return {
     payTo: normalizeAddress(process.env.PAY_TO_ADDRESS),
-    network: normalizeNetwork(process.env.X402_NETWORK),
-    facilitatorUrl: (process.env.X402_FACILITATOR_URL || "https://facilitator.payai.network").trim(),
+    network,
+    solanaPayTo: normalizeSolanaAddress(process.env.SOLANA_PAY_TO_ADDRESS),
+    solanaNetwork: normalizeSolanaNetwork(process.env.X402_SOLANA_NETWORK, network),
+    facilitatorUrl: (process.env.X402_FACILITATOR_URL || "https://facilitator.payai.network").replace(/\s+/g, ""),
     prices: {
       bcv: process.env.PRICE_BCV || "$0.005",
       bvc: process.env.PRICE_BVC || "$0.01",
@@ -79,6 +108,30 @@ export function createApp() {
     cfg.network,
     new ExactEvmScheme()
   );
+  if (cfg.solanaPayTo) {
+    resourceServer.register(cfg.solanaNetwork, new ExactSvmScheme());
+  }
+
+  const buildAccepts = (price: string) => {
+    const evmOption = {
+      scheme: "exact" as const,
+      price,
+      network: cfg.network,
+      payTo: cfg.payTo,
+    };
+    if (!cfg.solanaPayTo) {
+      return evmOption;
+    }
+    return [
+      evmOption,
+      {
+        scheme: "exact" as const,
+        price,
+        network: cfg.solanaNetwork,
+        payTo: cfg.solanaPayTo,
+      },
+    ];
+  };
 
   // Hook de registro de ventas (se ejecuta antes de paymentMiddleware para capturar
   // ruta exacta + query + tx_hash + buyer una vez liquidado el pago con HTTP 2xx)
@@ -90,7 +143,7 @@ export function createApp() {
     paymentMiddleware(
       {
         "GET /api/v1/bcv": {
-          accepts: { scheme: "exact", price: cfg.prices.bcv, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.bcv),
           description: "Venezuela BCV official USD/EUR FX, Binance P2P USDT/VES & spread history",
           mimeType: "application/json",
           extensions: {
@@ -108,7 +161,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/latam-fx": {
-          accepts: { scheme: "exact", price: cfg.prices.latamFx, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.latamFx),
           description: "LatAm FX official vs parallel vs Binance USDT P2P across 8 countries with evidence & 30d history",
           mimeType: "application/json",
           extensions: {
@@ -126,7 +179,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/latam-fx/anomalies": {
-          accepts: { scheme: "exact", price: cfg.prices.latamFxAnomalies, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.latamFxAnomalies),
           description: "Ranked LatAm FX spread anomalies, severity scores, daily jumps & auditable evidence across 8 countries",
           mimeType: "application/json",
           extensions: {
@@ -149,7 +202,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/bvc": {
-          accepts: { scheme: "exact", price: cfg.prices.bvc, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.bvc),
           description: "Bolsa de Valores de Caracas (BVC) equities in VES, USD BCV & USD P2P",
           mimeType: "application/json",
           extensions: {
@@ -167,7 +220,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/bvc/[ticker]": {
-          accepts: { scheme: "exact", price: cfg.prices.bvc, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.bvc),
           description: "Single Bolsa de Valores de Caracas ticker in VES, USD BCV & USD P2P",
           mimeType: "application/json",
           extensions: {
@@ -186,7 +239,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/crypto": {
-          accepts: { scheme: "exact", price: cfg.prices.crypto, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.crypto),
           description: "Global crypto spot prices, 24h volume & perpetual funding rates",
           mimeType: "application/json",
           extensions: {
@@ -204,7 +257,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/crypto/signals": {
-          accepts: { scheme: "exact", price: cfg.prices.cryptoSignals, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.cryptoSignals),
           description: "Pre-computed crypto technical signals (RSI 14, EMA 20/50/200, ATR%, S/R, funding)",
           mimeType: "application/json",
           extensions: {
@@ -223,7 +276,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/liquidity": {
-          accepts: { scheme: "exact", price: cfg.prices.liquidity, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.liquidity),
           description: "Multi-exchange crypto derivatives liquidity: liquidation magnet clusters, OI, funding, top L/S & squeeze risk score",
           mimeType: "application/json",
           extensions: {
@@ -251,7 +304,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/nyse": {
-          accepts: { scheme: "exact", price: cfg.prices.nyse, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.nyse),
           description: "NYSE/NASDAQ US benchmarks & LatAm ADRs/ETFs quotes",
           mimeType: "application/json",
           extensions: {
@@ -270,7 +323,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/defi/yields": {
-          accepts: { scheme: "exact", price: cfg.prices.defiYields, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.defiYields),
           description: "Top DeFi stablecoin yields (TVL >= $1M) on Base, Solana, Arbitrum & Ethereum",
           mimeType: "application/json",
           extensions: {
@@ -290,7 +343,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/predictions": {
-          accepts: { scheme: "exact", price: cfg.prices.predictions, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.predictions),
           description: "Most liquid Polymarket prediction markets with live probabilities & 24h volume",
           mimeType: "application/json",
           extensions: {
@@ -309,7 +362,7 @@ export function createApp() {
           },
         },
         "GET /api/v1/ecosystem": {
-          accepts: { scheme: "exact", price: cfg.prices.ecosystem, network: cfg.network, payTo: cfg.payTo },
+          accepts: buildAccepts(cfg.prices.ecosystem),
           description: "Unified cross-market snapshot (BCV + LatAm FX + BVC + Crypto + Signals + NYSE + DeFi + Polymarket)",
           mimeType: "application/json",
           extensions: {
@@ -358,11 +411,12 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     return c.json({
       name: "latam-x402",
-      version: "1.3.0",
+      version: "1.4.0",
       description:
-        "LatAm FX Evidence & Global Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, NYSE, DeFi & Polymarket) monetized via x402 USDC on Base.",
+        "LatAm FX Evidence & Global Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, NYSE, DeFi & Polymarket) monetized via x402 USDC on Base & Solana.",
       protocol: "x402-v2",
       network: cfg.network,
+      networks: cfg.solanaPayTo ? [cfg.network, cfg.solanaNetwork] : [cfg.network],
       facilitator: cfg.facilitatorUrl,
       docs: `${origin}/api/docs`,
       openapi: `${origin}/openapi.json`,
@@ -483,12 +537,14 @@ export function createApp() {
     return c.json({
       status: "ok",
       service: "latam-x402",
-      version: "1.3.0",
+      version: "1.4.0",
       now_utc: new Date(nowMs).toISOString(),
       x402: {
         network: cfg.network,
+        networks: cfg.solanaPayTo ? [cfg.network, cfg.solanaNetwork] : [cfg.network],
         facilitator: cfg.facilitatorUrl,
         wallet_configured: cfg.payTo !== "0x000000000000000000000000000000000000dEaD",
+        solana_wallet_configured: Boolean(cfg.solanaPayTo),
         sales_hook: isSalesHookConfigured(),
         interactions_hook: isInteractionsHookConfigured(),
       },

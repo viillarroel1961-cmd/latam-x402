@@ -2,7 +2,7 @@
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402/badge)](https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402)
 
-Unified **LatAm & Global Market Data API** monetized natively with the **[x402](https://x402.org) v2** HTTP micropayment protocol (**USDC on Base** via **PayAI** facilitator — zero API keys, zero account sign-up, instant autonomous settlement for AI agents and apps).
+Unified **LatAm & Global Market Data API** monetized natively with the **[x402](https://x402.org) v2** HTTP micropayment protocol (**USDC on Base & Solana** via **PayAI** facilitator — zero API keys, zero account sign-up, instant autonomous settlement for AI agents and apps).
 
 ## Why latam-x402?
 Financial data across Venezuela, LatAm equities, Crypto, and Wall Street normally lives fragmented across incompatible portals. **latam-x402** unifies and cross-values all four in clean JSON:

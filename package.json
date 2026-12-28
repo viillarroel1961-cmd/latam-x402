@@ -17,6 +17,7 @@
     "@x402/evm": "latest",
     "@x402/extensions": "latest",
     "@x402/hono": "latest",
+    "@x402/svm": "^2.35.0",
     "hono": "^4.7.10"
   },
   "devDependencies": {

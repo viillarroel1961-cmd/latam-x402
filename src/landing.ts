@@ -144,10 +144,10 @@ export function renderLandingHtml(opts: {
   <div class="wrap">
     <header>
       <div>
-        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.3.0</span></h1>
-        <p class="sub">Machine-readable <strong>LatAm FX Evidence</strong> (official vs. parallel vs. Binance USDT P2P spreads &amp; anomalies), <strong>Bolsa de Caracas</strong> in USD, and multi-exchange <strong>Crypto Liquidity</strong> — paid natively per call via <strong>x402 v2</strong> (Base USDC) or remote <strong>MCP</strong>. Zero API keys, zero sign-up.</p>
+        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.4.0</span></h1>
+        <p class="sub">Machine-readable <strong>LatAm FX Evidence</strong> (official vs. parallel vs. Binance USDT P2P spreads &amp; anomalies), <strong>Bolsa de Caracas</strong> in USD, and multi-exchange <strong>Crypto Liquidity</strong> — paid natively per call via <strong>x402 v2</strong> (${cfg.solanaPayTo ? "Base &amp; Solana USDC" : "Base USDC"}) or remote <strong>MCP</strong>. Zero API keys, zero sign-up.</p>
         <div class="badges">
-          <span class="badge ok">● Live on Base Mainnet (${escapeHtml(cfg.network)})</span>
+          <span class="badge ok">● Live on ${cfg.solanaPayTo ? "Base + Solana Mainnet" : `Base Mainnet (${escapeHtml(cfg.network)})`}</span>
           <span class="badge">x402 v2 · PayAI</span>
           <span class="badge">Remote MCP · 15 tools (3 free)</span>
           <span class="badge">Last sync: ${escapeHtml(updatedAtUtc || "live")}</span>
@@ -215,7 +215,7 @@ curl -i ${escapeHtml(origin)}/api/v1/latam-fx/anomalies</pre>
     </div>
 
     <section class="card" style="margin-top:20px">
-      <h2>x402 Paid Endpoints &amp; Pricing (Base USDC)</h2>
+      <h2>x402 Paid Endpoints &amp; Pricing (${cfg.solanaPayTo ? "Base &amp; Solana USDC" : "Base USDC"})</h2>
       <div style="overflow-x:auto">
         <table>
           <thead>
@@ -231,7 +231,7 @@ curl -i ${escapeHtml(origin)}/api/v1/latam-fx/anomalies</pre>
     </section>
 
     <footer>
-      <div>PayTo: <span class="mono">${escapeHtml(cfg.payTo)}</span></div>
+      <div>Base: <span class="mono">${escapeHtml(cfg.payTo)}</span>${cfg.solanaPayTo ? ` · Solana: <span class="mono">${escapeHtml(cfg.solanaPayTo)}</span>` : ""}</div>
       <div>
         <a href="https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402" target="_blank" rel="noreferrer">Glama MCP</a> ·
         <a href="https://tryponcho.com/m/latam-x402.vercel.app" target="_blank" rel="noreferrer">Poncho / x402scan</a> ·

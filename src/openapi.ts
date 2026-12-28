@@ -1,6 +1,8 @@
 export interface X402RuntimeConfig {
   payTo: `0x${string}`;
   network: `${string}:${string}`;
+  solanaPayTo: string | null;
+  solanaNetwork: `${string}:${string}`;
   facilitatorUrl: string;
   prices: {
     bcv: string;
@@ -132,16 +134,20 @@ export function buildWellKnownX402(baseUrl: string, cfg: X402RuntimeConfig) {
     },
   ];
 
+  const networks = cfg.solanaPayTo ? [cfg.network, cfg.solanaNetwork] : [cfg.network];
+
   return {
     x402Version: 2,
     name: "latam-x402",
     description:
-      "Unified LatAm & Global Market Data API (BCV & 8-country LatAm FX/P2P spreads, Bolsa de Caracas in VES/USD, Crypto spot & pre-computed technical signals, NYSE & LatAm ADRs, DeFi stablecoin yields & Polymarket predictions).",
+      "LatAm FX Evidence & Global Market Data API (8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Caracas in VES/USD, Multi-exchange Crypto Liquidity & Signals, NYSE, DeFi yields & Polymarket) paid in USDC on Base & Solana via PayAI.",
     network: cfg.network,
     networkName,
+    networks,
     asset: "USDC",
     facilitator: cfg.facilitatorUrl,
     payTo: cfg.payTo,
+    ...(cfg.solanaPayTo ? { solanaPayTo: cfg.solanaPayTo, solanaNetwork: cfg.solanaNetwork } : {}),
     openapi: `${baseUrl}/openapi.json`,
     llms: `${baseUrl}/llms.txt`,
     resources: services.map((s) => s.url),
@@ -150,9 +156,15 @@ export function buildWellKnownX402(baseUrl: string, cfg: X402RuntimeConfig) {
 }
 
 export function buildLlmsTxt(baseUrl: string, cfg: X402RuntimeConfig) {
+  const netLabel = cfg.solanaPayTo
+    ? `${cfg.network} (Base) & ${cfg.solanaNetwork} (Solana)`
+    : cfg.network;
+  const payToLabel = cfg.solanaPayTo
+    ? `Base: ${cfg.payTo} | Solana: ${cfg.solanaPayTo}`
+    : cfg.payTo;
   return `# latam-x402
 
-> Unified LatAm & Global Market Data API monetized via x402 v2 micropayments (USDC on ${cfg.network} via ${cfg.facilitatorUrl}). No API keys or accounts required.
+> LatAm FX Evidence & Global Market Data API monetized via x402 v2 micropayments (USDC on ${netLabel} via ${cfg.facilitatorUrl}). No API keys or accounts required.
 
 ## Discovery & Free Live Samples (No Wallet Required)
 - Interactive Landing / JSON overview: ${baseUrl}/ (add ?format=json for raw JSON)
@@ -164,7 +176,7 @@ export function buildLlmsTxt(baseUrl: string, cfg: X402RuntimeConfig) {
 - Remote MCP (Streamable HTTP, 15 tools, 3 free): ${baseUrl}/api/mcp
 - Glama MCP Directory: https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402
 
-## Paid Endpoints (x402 v2, USDC, payTo: ${cfg.payTo})
+## Paid Endpoints (x402 v2, USDC, ${payToLabel})
 - GET ${baseUrl}/api/v1/latam-fx (${cfg.prices.latamFx} USDC): Official FX vs parallel/MEP/CCL vs Binance USDT P2P/Spot spreads, evidence & 30d history for VE, AR, CO, BR, MX, CL, PE, BO (?country=AR).
 - GET ${baseUrl}/api/v1/latam-fx/anomalies (${cfg.prices.latamFxAnomalies} USDC): Ranked LatAm FX spread anomalies, severity scores & daily spread jumps (?minLevel=elevated&country=VE).
 - GET ${baseUrl}/api/v1/bcv (${cfg.prices.bcv} USDC): Venezuela BCV official USD/EUR rates, Binance P2P USDT/VES mid-price, spread %, and daily history (?days=30).
@@ -186,9 +198,9 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
     openapi: "3.1.0",
     info: {
       title: "latam-x402 — LatAm FX Evidence & Global Market Data API",
-      version: "1.3.0",
+      version: "1.4.0",
       description:
-        "Pay-per-call x402 API (USDC on Base via PayAI facilitator) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, NYSE/LatAm ADRs, DeFi yields & Polymarket predictions.",
+        "Pay-per-call x402 API (USDC on Base & Solana via PayAI facilitator) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, NYSE/LatAm ADRs, DeFi yields & Polymarket predictions.",
       contact: {
         name: "latam-x402",
         email: "viillarroel1961@gmail.com",
@@ -199,9 +211,11 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
     "x-x402": {
       protocol: "x402-v2",
       network: cfg.network,
+      networks: cfg.solanaPayTo ? [cfg.network, cfg.solanaNetwork] : [cfg.network],
       asset: "USDC",
       facilitator: cfg.facilitatorUrl,
       payTo: cfg.payTo,
+      ...(cfg.solanaPayTo ? { solanaPayTo: cfg.solanaPayTo, solanaNetwork: cfg.solanaNetwork } : {}),
       endpoints: [
         { method: "GET", path: "/api/v1/bcv", price: cfg.prices.bcv, description: "BCV USD/EUR official FX, Binance P2P USDT/VES & spread history" },
         { method: "GET", path: "/api/v1/latam-fx", price: cfg.prices.latamFx, description: "LatAm FX & USDT P2P spreads across 8 countries with evidence & 30d history" },
