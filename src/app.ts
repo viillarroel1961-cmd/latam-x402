@@ -11,6 +11,7 @@ import { handleMcpJsonRpc, MCP_TOOLS } from "./mcp.js";
 import {
   buildLlmsTxt,
   buildOpenApiSpec,
+  buildWellKnownArd,
   buildWellKnownX402,
   type X402RuntimeConfig,
 } from "./openapi.js";
@@ -84,10 +85,8 @@ export function getRuntimeConfig(): X402RuntimeConfig {
       crypto: process.env.PRICE_CRYPTO || "$0.005",
       cryptoSignals: process.env.PRICE_CRYPTO_SIGNALS || "$0.005",
       liquidity: process.env.PRICE_LIQUIDITY || "$0.01",
-      nyse: process.env.PRICE_NYSE || "$0.005",
       latamFx: process.env.PRICE_LATAM_FX || "$0.01",
       latamFxAnomalies: process.env.PRICE_LATAM_FX_ANOMALIES || "$0.01",
-      defiYields: process.env.PRICE_DEFI_YIELDS || "$0.005",
       predictions: process.env.PRICE_PREDICTIONS || "$0.005",
       ecosystem: process.env.PRICE_ECOSYSTEM || "$0.015",
     },
@@ -303,45 +302,6 @@ export function createApp() {
             }),
           },
         },
-        "GET /api/v1/nyse": {
-          accepts: buildAccepts(cfg.prices.nyse),
-          description: "NYSE/NASDAQ US benchmarks & LatAm ADRs/ETFs quotes",
-          mimeType: "application/json",
-          extensions: {
-            ...declareDiscoveryExtension({
-              input: { category: "latam_adr" },
-              inputSchema: {
-                properties: {
-                  symbol: { type: "string", description: "Optional ticker symbol (e.g. SPY, NVDA, MELI, NU)" },
-                  category: { type: "string", description: "Optional category (etf, latam_etf, us_equity, latam_adr)" },
-                },
-              },
-              output: {
-                example: { market: "NYSE_US_LATAM", equities: [{ symbol: "MELI", price_usd: 1355, change_pct: -9.15 }] },
-              },
-            }),
-          },
-        },
-        "GET /api/v1/defi/yields": {
-          accepts: buildAccepts(cfg.prices.defiYields),
-          description: "Top DeFi stablecoin yields (TVL >= $1M) on Base, Solana, Arbitrum & Ethereum",
-          mimeType: "application/json",
-          extensions: {
-            ...declareDiscoveryExtension({
-              input: { chain: "Base", symbol: "USDC" },
-              inputSchema: {
-                properties: {
-                  chain: { type: "string", description: "Optional chain filter (Base, Solana, Arbitrum, Ethereum)" },
-                  symbol: { type: "string", description: "Optional stablecoin filter (USDC, USDT)" },
-                  minTvl: { type: "string", description: "Optional minimum TVL in USD" },
-                },
-              },
-              output: {
-                example: { market: "DEFI_STABLECOIN_YIELDS", count: 60 },
-              },
-            }),
-          },
-        },
         "GET /api/v1/predictions": {
           accepts: buildAccepts(cfg.prices.predictions),
           description: "Most liquid Polymarket prediction markets with live probabilities & 24h volume",
@@ -363,18 +323,18 @@ export function createApp() {
         },
         "GET /api/v1/ecosystem": {
           accepts: buildAccepts(cfg.prices.ecosystem),
-          description: "Unified cross-market snapshot (BCV + LatAm FX + BVC + Crypto + Signals + NYSE + DeFi + Polymarket)",
+          description: "Unified cross-market snapshot (BCV + LatAm FX + BVC + Crypto + Signals + Polymarket)",
           mimeType: "application/json",
           extensions: {
             ...declareDiscoveryExtension({
               input: { sections: "all" },
               inputSchema: {
                 properties: {
-                  sections: { type: "string", description: "Section filter (all, fx, latam, bvc, crypto, signals, nyse, defi, predictions, ratios)" },
+                  sections: { type: "string", description: "Section filter (all, fx, latam, bvc, crypto, signals, predictions, ratios)" },
                 },
               },
               output: {
-                example: { ecosystem: "latam-x402", cross_market_metrics: { venezuela_fx_spread_pct: 18.7, btc_per_spy_ratio: 88.3 } },
+                example: { ecosystem: "latam-x402", cross_market_metrics: { venezuela_fx_spread_pct: 15.7, highest_latam_spread_pct: 15.7 } },
               },
             }),
           },
@@ -411,9 +371,9 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     return c.json({
       name: "latam-x402",
-      version: "1.4.0",
+      version: "1.5.0",
       description:
-        "LatAm FX Evidence & Global Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, NYSE, DeFi & Polymarket) monetized via x402 USDC on Base & Solana.",
+        "LatAm FX Evidence & Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, and Polymarket) monetized via x402 USDC on Base & Solana.",
       protocol: "x402-v2",
       network: cfg.network,
       networks: cfg.solanaPayTo ? [cfg.network, cfg.solanaNetwork] : [cfg.network],
@@ -421,6 +381,7 @@ export function createApp() {
       docs: `${origin}/api/docs`,
       openapi: `${origin}/openapi.json`,
       x402Manifest: `${origin}/.well-known/x402.json`,
+      ard: `${origin}/.well-known/ard.json`,
       llms: `${origin}/llms.txt`,
       mcp: `${origin}/api/mcp`,
       health: `${origin}/api/health`,
@@ -509,15 +470,13 @@ export function createApp() {
   });
 
   app.get("/api/health", async (c) => {
-    const [bcv, latamFx, bvc, crypto, signals, liquidity, nyse, defi, predictions, eco] = await Promise.all([
+    const [bcv, latamFx, bvc, crypto, signals, liquidity, predictions, eco] = await Promise.all([
       loadMarketData<{ updated_at_utc?: string }>("bcv.json"),
       loadMarketData<{ updated_at_utc?: string }>("latam-fx.json"),
       loadMarketData<{ updated_at_utc?: string }>("bvc.json"),
       loadMarketData<{ updated_at_utc?: string }>("crypto.json"),
       loadMarketData<{ updated_at_utc?: string }>("crypto-signals.json"),
       loadMarketData<{ updated_at_utc?: string }>("liquidity.json"),
-      loadMarketData<{ updated_at_utc?: string }>("nyse.json"),
-      loadMarketData<{ updated_at_utc?: string }>("defi-yields.json"),
       loadMarketData<{ updated_at_utc?: string }>("predictions.json"),
       loadMarketData<{ updated_at_utc?: string }>("ecosystem.json"),
     ]);
@@ -537,7 +496,7 @@ export function createApp() {
     return c.json({
       status: "ok",
       service: "latam-x402",
-      version: "1.4.0",
+      version: "1.5.0",
       now_utc: new Date(nowMs).toISOString(),
       x402: {
         network: cfg.network,
@@ -556,8 +515,6 @@ export function createApp() {
         crypto: feedMeta(crypto),
         crypto_signals: feedMeta(signals),
         liquidity: feedMeta(liquidity),
-        nyse: feedMeta(nyse),
-        defi_yields: feedMeta(defi),
         predictions: feedMeta(predictions),
         ecosystem: feedMeta(eco),
       },
@@ -594,6 +551,12 @@ export function createApp() {
     return c.json(buildWellKnownX402(origin, cfg));
   });
 
+  app.get("/.well-known/ard.json", (c) => {
+    const origin = new URL(c.req.url).origin;
+    c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+    return c.json(buildWellKnownArd(origin, cfg));
+  });
+
   app.get("/llms.txt", (c) => {
     const origin = new URL(c.req.url).origin;
     c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
@@ -620,7 +583,7 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300");
     return c.json({
       name: "latam-x402-mcp",
-      version: "1.3.0",
+      version: "1.5.0",
       transport: "streamable-http",
       endpoint: `${origin}/api/mcp`,
       toolsCount: MCP_TOOLS.length,
@@ -876,38 +839,26 @@ export function createApp() {
     return c.json({ ...data, count: assets.length, assets });
   });
 
-  app.get("/api/v1/nyse", async (c) => {
-    c.header("Cache-Control", "no-store");
-    const { data } = await loadMarketData<{
-      equities?: Array<{ symbol: string; category: string }>;
-    } & Record<string, unknown>>("nyse.json");
-    if (!data) return c.json({ error: "NYSE dataset not synced yet" }, 503);
-
-    const sym = (c.req.query("symbol") || "").trim().toUpperCase();
-    const category = (c.req.query("category") || "").trim().toLowerCase();
-    let equities = Array.isArray(data.equities) ? data.equities : [];
-    if (sym) equities = equities.filter((e) => e.symbol.toUpperCase() === sym);
-    if (category) equities = equities.filter((e) => e.category.toLowerCase() === category);
-    return c.json({ ...data, equities });
+  app.get("/api/v1/nyse", (c) => {
+    return c.json(
+      {
+        error: "Endpoint retired in v1.5.0",
+        reason: "Removed to focus on specialized LatAm FX Evidence, BVC & Crypto Liquidity with clear data licensing.",
+        alternatives: ["/api/v1/latam-fx", "/api/v1/latam-fx/anomalies", "/api/v1/bvc", "/api/v1/liquidity"],
+      },
+      410
+    );
   });
 
-  app.get("/api/v1/defi/yields", async (c) => {
-    c.header("Cache-Control", "no-store");
-    const { data } = await loadMarketData<{
-      pools?: Array<{ chain: string; symbol: string; tvl_usd: number }>;
-    } & Record<string, unknown>>("defi-yields.json");
-    if (!data) return c.json({ error: "DeFi yields dataset not synced yet" }, 503);
-
-    const chain = (c.req.query("chain") || "").trim().toLowerCase();
-    const symbol = (c.req.query("symbol") || "").trim().toUpperCase();
-    const minTvlRaw = Number(c.req.query("minTvl") || "0");
-    let pools = Array.isArray(data.pools) ? data.pools : [];
-    if (chain) pools = pools.filter((p) => p.chain.toLowerCase() === chain);
-    if (symbol) pools = pools.filter((p) => p.symbol.toUpperCase().includes(symbol));
-    if (Number.isFinite(minTvlRaw) && minTvlRaw > 0) {
-      pools = pools.filter((p) => p.tvl_usd >= minTvlRaw);
-    }
-    return c.json({ ...data, count: pools.length, pools });
+  app.get("/api/v1/defi/yields", (c) => {
+    return c.json(
+      {
+        error: "Endpoint retired in v1.5.0",
+        reason: "Removed to comply with upstream licensing and focus on specialized LatAm FX Evidence & Crypto Liquidity.",
+        alternatives: ["/api/v1/latam-fx", "/api/v1/latam-fx/anomalies", "/api/v1/liquidity", "/api/v1/crypto/signals"],
+      },
+      410
+    );
   });
 
   app.get("/api/v1/predictions", async (c) => {
@@ -938,8 +889,6 @@ export function createApp() {
       bvc: "bvc_caracas",
       crypto: "crypto_benchmarks",
       signals: "crypto_signals_highlights",
-      nyse: "nyse_benchmarks",
-      defi: "top_base_usdc_yields",
       predictions: "top_predictions",
       ratios: "cross_market_metrics",
     };

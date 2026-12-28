@@ -40,6 +40,29 @@ export interface InteractionEvent {
   detail: string;
 }
 
+const PROBE_UA_PATTERNS = [
+  "lumiere-paycheck-prober",
+  "botsrated-probe",
+  "x402-observer",
+  "x402-discovery-probe",
+  "x402-measurement-research",
+  "x402-doctor-trust-scan",
+  "mareliberum",
+  "blockchainiq-etl",
+  "unpaid check",
+  "never pays",
+  "makes no payments",
+  "no payment is ever sent",
+  "latam-x402-verify",
+  "latam-x402-v1",
+];
+
+export function isKnownUnpaidProbe(userAgent: string): boolean {
+  const ua = (userAgent || "").toLowerCase();
+  if (!ua) return false;
+  return PROBE_UA_PATTERNS.some((p) => ua.includes(p));
+}
+
 const runtimeStats = {
   started_at_utc: new Date().toISOString(),
   sales_200: 0,
@@ -48,6 +71,7 @@ const runtimeStats = {
   mcp_calls: 0,
   mcp_lists: 0,
   demo_calls: 0,
+  probes_ignored: 0,
   last_interaction_sheet_status: "none",
   by_endpoint: {} as Record<string, { sales: number; challenges_402: number; payment_failed: number }>,
 };
@@ -105,8 +129,6 @@ function resolveRoutePrice(path: string, cfg: X402RuntimeConfig): string {
   if (path === "/api/v1/crypto") return cfg.prices.crypto;
   if (path === "/api/v1/crypto/signals") return cfg.prices.cryptoSignals;
   if (path === "/api/v1/liquidity") return cfg.prices.liquidity;
-  if (path === "/api/v1/nyse") return cfg.prices.nyse;
-  if (path === "/api/v1/defi/yields") return cfg.prices.defiYields;
   if (path === "/api/v1/predictions") return cfg.prices.predictions;
   if (path === "/api/v1/ecosystem") return cfg.prices.ecosystem;
   return "$0";
@@ -157,6 +179,12 @@ export function isInteractionsHookConfigured(): {
 }
 
 export async function dispatchInteractionEvent(ev: InteractionEvent): Promise<void> {
+  // Never filter real payment attempts/failures; filter known unpaid uptime/index probes
+  if (!ev.had_payment_header && isKnownUnpaidProbe(ev.user_agent)) {
+    runtimeStats.probes_ignored += 1;
+    return;
+  }
+
   // Structured log always available in Vercel runtime logs
   console.log(JSON.stringify({ event: "x402_interaction", ...ev }));
 

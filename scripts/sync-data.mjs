@@ -1768,24 +1768,16 @@ async function syncLiquidity(nowIso, cryptoData, signalsData) {
 // ---------------------------------------------------------------------------
 // 9. Snapshot unificado ecosystem.json
 // ---------------------------------------------------------------------------
-function buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, predictions) {
+function buildEcosystem(nowIso, bcv, bvc, crypto, latamFx, signals, predictions) {
   const usdBcv = bcv?.latest?.usd_bcv ?? null;
   const usdtP2p = bcv?.latest?.usdt_p2p_mid ?? null;
 
   const findCrypto = (base) => (crypto?.assets || []).find((a) => a.base === base) || null;
-  const findNyse = (sym) => (nyse?.equities || []).find((e) => e.symbol === sym) || null;
 
   const btc = findCrypto("BTC");
   const eth = findCrypto("ETH");
   const sol = findCrypto("SOL");
   const paxg = findCrypto("PAXG");
-  const spy = findNyse("SPY");
-  const qqq = findNyse("QQQ");
-  const gld = findNyse("GLD");
-  const ilf = findNyse("ILF");
-  const meli = findNyse("MELI");
-  const nu = findNyse("NU");
-  const pbr = findNyse("PBR");
 
   const pricedBvc = (bvc?.stocks || []).filter((s) => s.price_ves !== null);
   const topBvcMovers = [...pricedBvc]
@@ -1803,7 +1795,7 @@ function buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, 
 
   const out = {
     ecosystem: "latam-x402",
-    version: "1.0.0",
+    version: "1.5.0",
     updated_at_utc: nowIso,
     fx_venezuela: bcv.latest,
     bvc_caracas: {
@@ -1819,20 +1811,13 @@ function buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, 
       paxg,
       avg_funding_rate_pct: avgFundingPct,
     },
-    nyse_benchmarks: {
-      us_indices: [spy, qqq, gld].filter(Boolean),
-      latam_leaders: [ilf, meli, nu, pbr].filter(Boolean),
-    },
     cross_market_metrics: {
       venezuela_fx_spread_pct: bcv?.latest?.spread_vs_bcv_pct ?? null,
+      highest_latam_spread_pct: latamFx?.anomalies_summary?.highest_spread_country?.spread_vs_official_pct ?? null,
+      highest_latam_spread_country: latamFx?.anomalies_summary?.highest_spread_country?.code ?? null,
+      latam_anomaly_alerts_count: latamFx?.anomalies_summary?.alert_count ?? 0,
       btc_price_ves_bcv: btc?.price_usd && usdBcv ? round(btc.price_usd * usdBcv, 2) : null,
       btc_price_ves_p2p: btc?.price_usd && usdtP2p ? round(btc.price_usd * usdtP2p, 2) : null,
-      spy_price_ves_bcv: spy?.price_usd && usdBcv ? round(spy.price_usd * usdBcv, 2) : null,
-      btc_per_spy_ratio: btc?.price_usd && spy?.price_usd ? round(btc.price_usd / spy.price_usd, 2) : null,
-      paxg_vs_gld_10x_spread_pct:
-        paxg?.price_usd && gld?.price_usd
-          ? round(((paxg.price_usd - gld.price_usd * 10) / (gld.price_usd * 10)) * 100, 2)
-          : null,
     },
     latam_fx_spreads: (latamFx?.countries || []).map((c) => ({
       code: c.code,
@@ -1840,6 +1825,7 @@ function buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, 
       official_usd: c.official_usd,
       usdt_p2p_mid: c.usdt_p2p_mid,
       spread_vs_official_pct: c.spread_vs_official_pct,
+      anomaly_level: c.anomaly_level,
     })),
     crypto_signals_highlights: (signals?.signals || []).slice(0, 6).map((s) => ({
       base: s.base,
@@ -1847,9 +1833,6 @@ function buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, 
       trend: s.trend,
       funding_status: s.funding_status,
     })),
-    top_base_usdc_yields: (defi?.pools || [])
-      .filter((p) => p.chain === "Base")
-      .slice(0, 5),
     top_predictions: (predictions?.markets || []).slice(0, 5).map((m) => ({
       question: m.question,
       topic: m.topic,
@@ -1868,17 +1851,15 @@ async function main() {
   console.log(`[SYNC] Starting latam-x402 data sync at ${nowIso}`);
 
   const bcv = await syncBcv(nowIso);
-  const [bvc, crypto, nyse, latamFx, defi, predictions] = await Promise.all([
+  const [bvc, crypto, latamFx, predictions] = await Promise.all([
     syncBvc(nowIso, bcv),
     syncCrypto(nowIso),
-    syncNyse(nowIso),
     syncLatamFx(nowIso, bcv),
-    syncDefiYields(nowIso),
     syncPredictions(nowIso),
   ]);
   const signals = await syncCryptoSignals(nowIso, crypto);
   await syncLiquidity(nowIso, crypto, signals);
-  buildEcosystem(nowIso, bcv, bvc, crypto, nyse, latamFx, signals, defi, predictions);
+  buildEcosystem(nowIso, bcv, bvc, crypto, latamFx, signals, predictions);
   console.log("[SYNC] Done.");
 }
 

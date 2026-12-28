@@ -10,10 +10,8 @@ export interface X402RuntimeConfig {
     crypto: string;
     cryptoSignals: string;
     liquidity: string;
-    nyse: string;
     latamFx: string;
     latamFxAnomalies: string;
-    defiYields: string;
     predictions: string;
     ecosystem: string;
   };
@@ -93,25 +91,8 @@ export function buildWellKnownX402(baseUrl: string, cfg: X402RuntimeConfig) {
       path: "/api/v1/liquidity",
       url: `${baseUrl}/api/v1/liquidity`,
       description:
-        "Multi-exchange crypto derivatives liquidity: liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), OI, funding, top L/S ratios & squeeze risk signals",
+        "Multi-exchange crypto derivatives liquidity: liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), OI, funding, L/S ratios & squeeze risk signals",
       amount: toDecimal(cfg.prices.liquidity),
-      extensions: { bazaar: { discoverable: true } },
-    },
-    {
-      method: "GET",
-      path: "/api/v1/nyse",
-      url: `${baseUrl}/api/v1/nyse`,
-      description: "NYSE/NASDAQ US benchmarks & LatAm ADRs/ETFs delayed quotes",
-      amount: toDecimal(cfg.prices.nyse),
-      extensions: { bazaar: { discoverable: true } },
-    },
-    {
-      method: "GET",
-      path: "/api/v1/defi/yields",
-      url: `${baseUrl}/api/v1/defi/yields`,
-      description:
-        "Top DeFi stablecoin yields (USDC/USDT/DAI, TVL >= $1M) across Base, Solana, Arbitrum & Ethereum",
-      amount: toDecimal(cfg.prices.defiYields),
       extensions: { bazaar: { discoverable: true } },
     },
     {
@@ -128,7 +109,7 @@ export function buildWellKnownX402(baseUrl: string, cfg: X402RuntimeConfig) {
       path: "/api/v1/ecosystem",
       url: `${baseUrl}/api/v1/ecosystem`,
       description:
-        "Unified cross-market snapshot (BCV + LatAm FX + BVC + Crypto + Signals + NYSE + DeFi Yields + Polymarket)",
+        "Unified cross-market snapshot (BCV + LatAm FX + BVC + Crypto + Signals + Polymarket)",
       amount: toDecimal(cfg.prices.ecosystem),
       extensions: { bazaar: { discoverable: true } },
     },
@@ -140,7 +121,7 @@ export function buildWellKnownX402(baseUrl: string, cfg: X402RuntimeConfig) {
     x402Version: 2,
     name: "latam-x402",
     description:
-      "LatAm FX Evidence & Global Market Data API (8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Caracas in VES/USD, Multi-exchange Crypto Liquidity & Signals, NYSE, DeFi yields & Polymarket) paid in USDC on Base & Solana via PayAI.",
+      "LatAm FX Evidence & Market Data API (8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Caracas in VES/USD, Multi-exchange Crypto Liquidity & Signals, and Polymarket) paid in USDC on Base & Solana via PayAI.",
     network: cfg.network,
     networkName,
     networks,
@@ -150,8 +131,53 @@ export function buildWellKnownX402(baseUrl: string, cfg: X402RuntimeConfig) {
     ...(cfg.solanaPayTo ? { solanaPayTo: cfg.solanaPayTo, solanaNetwork: cfg.solanaNetwork } : {}),
     openapi: `${baseUrl}/openapi.json`,
     llms: `${baseUrl}/llms.txt`,
+    ard: `${baseUrl}/.well-known/ard.json`,
     resources: services.map((s) => s.url),
     services,
+  };
+}
+
+export function buildWellKnownArd(baseUrl: string, cfg: X402RuntimeConfig) {
+  const x402 = buildWellKnownX402(baseUrl, cfg);
+  return {
+    schema_version: "1.0",
+    name: "latam-x402",
+    version: "1.5.0",
+    description: x402.description,
+    homepage: baseUrl,
+    documentation: {
+      openapi: `${baseUrl}/openapi.json`,
+      llms_txt: `${baseUrl}/llms.txt`,
+      x402_manifest: `${baseUrl}/.well-known/x402.json`,
+      health: `${baseUrl}/api/health`,
+    },
+    mcp: {
+      transport: "streamable-http",
+      endpoint: `${baseUrl}/api/mcp`,
+      free_tools: ["get_api_health", "get_latam_fx_sample", "get_bcv_sample"],
+      glama: "https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402",
+    },
+    payment: {
+      protocol: "x402-v2",
+      facilitator: cfg.facilitatorUrl,
+      asset: "USDC",
+      networks: x402.networks,
+      payTo: {
+        base: cfg.payTo,
+        ...(cfg.solanaPayTo ? { solana: cfg.solanaPayTo } : {}),
+      },
+    },
+    free_resources: [
+      { method: "GET", url: `${baseUrl}/api/health`, description: "Service status & feed freshness" },
+      { method: "GET", url: `${baseUrl}/api/demo/latam-fx`, description: "Free live LatAm FX sample (VE & AR)" },
+      { method: "GET", url: `${baseUrl}/api/demo/bcv`, description: "Free live Venezuela BCV snapshot" },
+    ],
+    paid_resources: x402.services.map((s) => ({
+      method: s.method,
+      url: s.url,
+      price_usd: s.amount,
+      description: s.description,
+    })),
   };
 }
 
@@ -173,7 +199,8 @@ export function buildLlmsTxt(baseUrl: string, cfg: X402RuntimeConfig) {
 - Free live sample (Venezuela BCV latest): ${baseUrl}/api/demo/bcv
 - OpenAPI 3.1: ${baseUrl}/openapi.json
 - x402 manifest: ${baseUrl}/.well-known/x402.json
-- Remote MCP (Streamable HTTP, 15 tools, 3 free): ${baseUrl}/api/mcp
+- Agent Resource Directory: ${baseUrl}/.well-known/ard.json
+- Remote MCP (Streamable HTTP, 13 tools, 3 free): ${baseUrl}/api/mcp
 - Glama MCP Directory: https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402
 
 ## Paid Endpoints (x402 v2, USDC, ${payToLabel})
@@ -184,11 +211,9 @@ export function buildLlmsTxt(baseUrl: string, cfg: X402RuntimeConfig) {
 - GET ${baseUrl}/api/v1/bvc/{ticker} (${cfg.prices.bvc} USDC): Single BVC ticker quote (e.g. BVCC, BNC, BPV, BVL, MVZ.A, RST, TDV.D).
 - GET ${baseUrl}/api/v1/crypto (${cfg.prices.crypto} USDC): Major crypto spot 24h prices, volume, and perpetual funding rates (?symbol=BTC).
 - GET ${baseUrl}/api/v1/crypto/signals (${cfg.prices.cryptoSignals} USDC): Pre-computed RSI(14) 4h/1d, EMA 20/50/200, ATR%, 20d support/resistance, trend & funding extremes (?symbol=BTC&trend=bullish).
-- GET ${baseUrl}/api/v1/liquidity (${cfg.prices.liquidity} USDC): Multi-exchange crypto liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), OI, funding, top trader L/S ratios & squeeze risk score (?symbol=BTC&squeezeRisk=long_squeeze).
-- GET ${baseUrl}/api/v1/nyse (${cfg.prices.nyse} USDC): US benchmarks (SPY, QQQ, DIA, GLD, USO, AAPL, MSFT, NVDA...) and LatAm ADRs/ETFs (ILF, MELI, NU, PBR, VALE, EC, YPF) (?category=latam_adr&symbol=MELI).
-- GET ${baseUrl}/api/v1/defi/yields (${cfg.prices.defiYields} USDC): Top DeFi stablecoin yields (TVL >= $1M) filtered by chain & symbol (?chain=Base&symbol=USDC&minTvl=5000000).
+- GET ${baseUrl}/api/v1/liquidity (${cfg.prices.liquidity} USDC): Multi-exchange crypto liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), OI, funding, L/S ratios & squeeze risk score (?symbol=BTC&squeezeRisk=long_squeeze).
 - GET ${baseUrl}/api/v1/predictions (${cfg.prices.predictions} USDC): Top liquid Polymarket prediction markets with probabilities & 24h volume (?topic=crypto&limit=15).
-- GET ${baseUrl}/api/v1/ecosystem (${cfg.prices.ecosystem} USDC): Single unified cross-market JSON combining all feeds + ratios (?sections=all|fx|latam|bvc|crypto|signals|nyse|defi|predictions|ratios).
+- GET ${baseUrl}/api/v1/ecosystem (${cfg.prices.ecosystem} USDC): Single unified cross-market JSON combining LatAm FX, BCV, BVC, Crypto, Signals & Polymarket (?sections=all|fx|latam|bvc|crypto|signals|predictions|ratios).
 `;
 }
 
@@ -197,10 +222,10 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "latam-x402 — LatAm FX Evidence & Global Market Data API",
-      version: "1.4.0",
+      title: "latam-x402 — LatAm FX Evidence & Market Data API",
+      version: "1.5.0",
       description:
-        "Pay-per-call x402 API (USDC on Base & Solana via PayAI facilitator) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, NYSE/LatAm ADRs, DeFi yields & Polymarket predictions.",
+        "Pay-per-call x402 API (USDC on Base & Solana via PayAI facilitator) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, and Polymarket predictions.",
       contact: {
         name: "latam-x402",
         email: "viillarroel1961@gmail.com",
@@ -224,11 +249,9 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
         { method: "GET", path: "/api/v1/bvc/{ticker}", price: cfg.prices.bvc, description: "Single BVC ticker quote with VES & USD cross-valuations" },
         { method: "GET", path: "/api/v1/crypto", price: cfg.prices.crypto, description: "Global crypto spot 24h prices, volume & perpetual funding rates" },
         { method: "GET", path: "/api/v1/crypto/signals", price: cfg.prices.cryptoSignals, description: "Pre-computed crypto technicals (RSI 14, EMA 20/50/200, ATR%, S/R, funding)" },
-        { method: "GET", path: "/api/v1/liquidity", price: cfg.prices.liquidity, description: "Multi-exchange crypto liquidation clusters, OI, funding, top L/S & squeeze risk signals" },
-        { method: "GET", path: "/api/v1/nyse", price: cfg.prices.nyse, description: "NYSE/NASDAQ US benchmarks & LatAm ADRs/ETFs delayed quotes" },
-        { method: "GET", path: "/api/v1/defi/yields", price: cfg.prices.defiYields, description: "Top DeFi stablecoin yields (TVL >= $1M) on Base, Solana, Arbitrum & Ethereum" },
+        { method: "GET", path: "/api/v1/liquidity", price: cfg.prices.liquidity, description: "Multi-exchange crypto liquidation clusters, OI, funding, L/S & squeeze risk signals" },
         { method: "GET", path: "/api/v1/predictions", price: cfg.prices.predictions, description: "Most liquid Polymarket prediction markets with probabilities & 24h volume" },
-        { method: "GET", path: "/api/v1/ecosystem", price: cfg.prices.ecosystem, description: "Unified cross-market snapshot combining all feeds + cross-market ratios" },
+        { method: "GET", path: "/api/v1/ecosystem", price: cfg.prices.ecosystem, description: "Unified cross-market snapshot combining LatAm FX, BCV, BVC, Crypto, Signals & Polymarket" },
       ],
     },
     paths: {
@@ -471,72 +494,6 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
           },
         },
       },
-      "/api/v1/nyse": {
-        get: {
-          summary: `NYSE / US & LatAm ADRs and ETFs (${cfg.prices.nyse} USDC)`,
-          parameters: [
-            {
-              name: "symbol",
-              in: "query",
-              required: false,
-              schema: { type: "string", example: "MELI" },
-              description: "Optional ticker filter (e.g. SPY, NVDA, MELI, NU, PBR)",
-            },
-            {
-              name: "category",
-              in: "query",
-              required: false,
-              schema: { type: "string", enum: ["etf", "latam_etf", "us_equity", "latam_adr"] },
-              description: "Optional asset category filter",
-            },
-          ],
-          responses: {
-            "200": {
-              description: "Delayed / end-of-day quotes for US benchmarks and LatAm ADRs",
-              content: { "application/json": { schema: jsonObjectSchema } },
-            },
-            "402": { description: "Payment Required (x402 Base USDC)" },
-          },
-        },
-      },
-      "/api/v1/defi/yields": {
-        get: {
-          summary: `Top DeFi stablecoin yields (${cfg.prices.defiYields} USDC)`,
-          parameters: [
-            {
-              name: "chain",
-              in: "query",
-              required: false,
-              schema: {
-                type: "string",
-                enum: ["Base", "Solana", "Arbitrum", "Ethereum", "Optimism", "Polygon", "BSC"],
-              },
-              description: "Optional blockchain filter (e.g. Base, Solana, Arbitrum)",
-            },
-            {
-              name: "symbol",
-              in: "query",
-              required: false,
-              schema: { type: "string", example: "USDC" },
-              description: "Optional stablecoin symbol substring filter (e.g. USDC, USDT)",
-            },
-            {
-              name: "minTvl",
-              in: "query",
-              required: false,
-              schema: { type: "integer", default: 1000000 },
-              description: "Minimum pool TVL in USD",
-            },
-          ],
-          responses: {
-            "200": {
-              description: "Top stablecoin yield pools sorted by base APY (via DeFiLlama)",
-              content: { "application/json": { schema: jsonObjectSchema } },
-            },
-            "402": { description: "Payment Required (x402 Base USDC)" },
-          },
-        },
-      },
       "/api/v1/predictions": {
         get: {
           summary: `Top Polymarket prediction markets (${cfg.prices.predictions} USDC)`,
@@ -575,7 +532,7 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
               required: false,
               schema: {
                 type: "string",
-                enum: ["all", "fx", "latam", "bvc", "crypto", "signals", "nyse", "defi", "predictions", "ratios"],
+                enum: ["all", "fx", "latam", "bvc", "crypto", "signals", "predictions", "ratios"],
                 default: "all",
               },
               description: "Return full ecosystem ('all') or focus on a specific cross-market section",
@@ -584,7 +541,7 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
           responses: {
             "200": {
               description:
-                "Single JSON combining BCV FX, 8-country LatAm spreads, BVC movers in USD, Crypto & signals, NYSE/LatAm leaders, Base USDC yields, Polymarket & ratios",
+                "Single JSON combining BCV FX, 8-country LatAm spreads, BVC movers in USD, Crypto & signals, Polymarket & ratios",
               content: { "application/json": { schema: jsonObjectSchema } },
             },
             "402": { description: "Payment Required (x402 Base USDC)" },

@@ -233,56 +233,9 @@ export const MCP_TOOLS: McpToolDef[] = [
     },
   },
   {
-    name: "get_nyse_equities",
-    description:
-      "Paid ($0.005 USDC via x402 Base). NYSE/NASDAQ US benchmarks (SPY, QQQ, GLD, AAPL, NVDA...) and LatAm ADRs/ETFs (ILF, MELI, NU, PBR, VALE, EC, YPF).",
-    inputSchema: {
-      type: "object",
-      properties: {
-        symbol: { type: "string", description: "Optional ticker filter (e.g. SPY, MELI, NU)" },
-        category: {
-          type: "string",
-          enum: ["etf", "latam_etf", "us_equity", "latam_adr"],
-          description: "Optional category filter",
-        },
-      },
-    },
-    annotations: {
-      title: "NYSE & LatAm ADRs / ETFs ($0.005)",
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: true,
-    },
-  },
-  {
-    name: "get_defi_yields",
-    description:
-      "Paid ($0.005 USDC via x402 Base). Top 60 DeFi stablecoin yield pools (TVL >= $1M) across Base, Solana, Arbitrum, Ethereum, Optimism, Polygon & BSC via DeFiLlama.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        chain: {
-          type: "string",
-          enum: ["Base", "Solana", "Arbitrum", "Ethereum", "Optimism", "Polygon", "BSC"],
-          description: "Optional blockchain filter",
-        },
-        symbol: { type: "string", description: "Optional stablecoin filter (e.g. USDC, USDT)" },
-        minTvl: { type: "integer", description: "Optional minimum TVL in USD (default 1000000)" },
-      },
-    },
-    annotations: {
-      title: "DeFi Stablecoin Yields ($0.005)",
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: true,
-    },
-  },
-  {
     name: "get_polymarket_predictions",
     description:
-      "Paid ($0.005 USDC via x402 Base). Top 40 most liquid Polymarket prediction markets with live outcome probabilities, 24h USD volume, and topic filter.",
+      "Paid ($0.005 USDC via x402 Base/Solana). Top 40 most liquid Polymarket prediction markets with live outcome probabilities, 24h USD volume, and topic filter.",
     inputSchema: {
       type: "object",
       properties: {
@@ -305,13 +258,13 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_unified_ecosystem",
     description:
-      "Paid ($0.015 USDC via x402 Base). All-in-one cross-market JSON combining Venezuela BCV, 8-country LatAm spreads, BVC movers in USD, Crypto & signals, NYSE/LatAm leaders, Base USDC yields, Polymarket & cross-market ratios.",
+      "Paid ($0.015 USDC via x402 Base/Solana). All-in-one cross-market JSON combining Venezuela BCV, 8-country LatAm spreads & anomaly alerts, BVC movers in USD, Crypto & signals, Polymarket & LatAm cross-market ratios.",
     inputSchema: {
       type: "object",
       properties: {
         sections: {
           type: "string",
-          enum: ["all", "fx", "latam", "bvc", "crypto", "signals", "nyse", "defi", "predictions", "ratios"],
+          enum: ["all", "fx", "latam", "bvc", "crypto", "signals", "predictions", "ratios"],
           description: "Return full ecosystem ('all') or a specific section",
         },
       },
@@ -374,15 +327,6 @@ function buildEndpointUrl(baseUrl: string, toolName: string, args: Record<string
       addParam("symbol", args.symbol);
       addParam("squeezeRisk", args.squeezeRisk);
       return `${base}/api/v1/liquidity${suffix()}`;
-    case "get_nyse_equities":
-      addParam("symbol", args.symbol);
-      addParam("category", args.category);
-      return `${base}/api/v1/nyse${suffix()}`;
-    case "get_defi_yields":
-      addParam("chain", args.chain);
-      addParam("symbol", args.symbol);
-      addParam("minTvl", args.minTvl);
-      return `${base}/api/v1/defi/yields${suffix()}`;
     case "get_polymarket_predictions":
       addParam("topic", args.topic);
       addParam("limit", args.limit);
@@ -537,7 +481,7 @@ export async function handleMcpJsonRpc(
         },
         serverInfo: {
           name: "latam-x402-mcp",
-          version: "1.3.0",
+          version: "1.5.0",
         },
       },
     };

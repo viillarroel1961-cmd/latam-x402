@@ -85,10 +85,8 @@ export function renderLandingHtml(opts: {
     ["GET /api/v1/liquidity", cfg.prices.liquidity, "Multi-exchange crypto OI, funding, L/S ratios & liquidation magnet clusters"],
     ["GET /api/v1/crypto/signals", cfg.prices.cryptoSignals, "Pre-computed RSI(14) 4h/1d, EMA 20/50/200, ATR%, S/R & funding extremes"],
     ["GET /api/v1/crypto", cfg.prices.crypto, "Global crypto spot 24h prices, volume & perpetual funding rates"],
-    ["GET /api/v1/nyse", cfg.prices.nyse, "US benchmarks (SPY, QQQ, GLD, NVDA...) & LatAm ADRs (MELI, NU, PBR, VALE)"],
-    ["GET /api/v1/defi/yields", cfg.prices.defiYields, "Top 60 DeFi stablecoin yields (TVL >= $1M) across Base, Solana, Arbitrum & ETH"],
     ["GET /api/v1/predictions", cfg.prices.predictions, "Top 40 liquid Polymarket prediction markets with live probabilities"],
-    ["GET /api/v1/ecosystem", cfg.prices.ecosystem, "Unified all-in-one cross-market snapshot + ratios"],
+    ["GET /api/v1/ecosystem", cfg.prices.ecosystem, "Unified all-in-one cross-market snapshot + LatAm ratios"],
   ]
     .map(
       ([ep, price, desc]) => `<tr>
@@ -144,12 +142,12 @@ export function renderLandingHtml(opts: {
   <div class="wrap">
     <header>
       <div>
-        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.4.0</span></h1>
+        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.5.0</span></h1>
         <p class="sub">Machine-readable <strong>LatAm FX Evidence</strong> (official vs. parallel vs. Binance USDT P2P spreads &amp; anomalies), <strong>Bolsa de Caracas</strong> in USD, and multi-exchange <strong>Crypto Liquidity</strong> — paid natively per call via <strong>x402 v2</strong> (${cfg.solanaPayTo ? "Base &amp; Solana USDC" : "Base USDC"}) or remote <strong>MCP</strong>. Zero API keys, zero sign-up.</p>
         <div class="badges">
           <span class="badge ok">● Live on ${cfg.solanaPayTo ? "Base + Solana Mainnet" : `Base Mainnet (${escapeHtml(cfg.network)})`}</span>
           <span class="badge">x402 v2 · PayAI</span>
-          <span class="badge">Remote MCP · 15 tools (3 free)</span>
+          <span class="badge">Remote MCP · 13 tools (3 free)</span>
           <span class="badge">Last sync: ${escapeHtml(updatedAtUtc || "live")}</span>
         </div>
       </div>
@@ -197,7 +195,7 @@ export function renderLandingHtml(opts: {
     <div class="grid">
       <section class="card" style="margin-bottom:0">
         <h2>Connect via Remote MCP (Claude, Cursor, Glama)</h2>
-        <p class="muted" style="margin-top:0;font-size:13px">Includes <strong>3 free tools</strong> (<code>get_api_health</code>, <code>get_latam_fx_sample</code>, <code>get_bcv_sample</code>) plus 12 x402-paid tools.</p>
+        <p class="muted" style="margin-top:0;font-size:13px">Includes <strong>3 free tools</strong> (<code>get_api_health</code>, <code>get_latam_fx_sample</code>, <code>get_bcv_sample</code>) plus 10 x402-paid tools.</p>
         <button class="btn" onclick="copyText('mcp-code','mcp-msg')">Copy MCP Config</button><span id="mcp-msg" class="copy-msg"></span>
         <pre id="mcp-code">${escapeHtml(mcpSnippet)}</pre>
       </section>
@@ -227,6 +225,15 @@ curl -i ${escapeHtml(origin)}/api/v1/latam-fx/anomalies</pre>
           </thead>
           <tbody>${paidRows}</tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2>Need an API Key or Prepaid Plan (No x402 Wallet)?</h2>
+      <p class="muted" style="margin-top:0;font-size:13.5px">Building a treasury bot, remittance app, or LatAm research pipeline without an x402 wallet yet? Request a <strong>prepaid monthly key or custom LatAm FX feed</strong> (payable in USDC/USDT on Base, Solana, or TRC20).</p>
+      <div class="demo-bar">
+        <a class="btn primary" href="mailto:viillarroel1961@gmail.com?subject=latam-x402%20Prepaid%20API%20Key%20Request">Request API Key / Bulk Access</a>
+        <a class="btn" href="/.well-known/ard.json">Agent Directory (ard.json)</a>
       </div>
     </section>
 
