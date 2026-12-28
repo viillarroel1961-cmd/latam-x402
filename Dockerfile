@@ -6,4 +6,4 @@ COPY tsconfig.json ./
 COPY src ./src
 COPY mcp ./mcp
 COPY data ./data
-ENTRYPOINT ["npx", "tsx", "mcp/server.ts"]
+ENTRYPOINT ["./node_modules/.bin/tsx", "mcp/server.ts"]
