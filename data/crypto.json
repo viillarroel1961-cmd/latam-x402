@@ -1,132 +1,132 @@
 {
   "market": "CRYPTO_GLOBAL",
-  "updated_at_utc": "2026-12-28T02:09:27.365Z",
+  "updated_at_utc": "2026-12-28T06:22:56.538Z",
   "sources": [
     "https://data-api.binance.vision/api/v3/ticker/24hr",
-    "fapi.binance.com/premiumIndex"
+    "okx.com/public/funding-rate"
   ],
   "count": 12,
   "assets": [
     {
       "symbol": "BTCUSDT",
       "base": "BTC",
-      "price_usd": 48691.99,
-      "change_24h_pct": -1.18,
+      "price_usd": 48428.04,
+      "change_24h_pct": -1.66,
       "high_24h": 50419.29,
-      "low_24h": 48679.17,
-      "quote_volume_24h_usd": 842968181.84,
-      "funding_rate": 0.000001,
-      "funding_rate_pct": 0.0001
+      "low_24h": 48234,
+      "quote_volume_24h_usd": 911993235.51,
+      "funding_rate": 0.000076,
+      "funding_rate_pct": 0.0076
     },
     {
       "symbol": "ETHUSDT",
       "base": "ETH",
-      "price_usd": 1563.16,
-      "change_24h_pct": -1.1,
+      "price_usd": 1556.5,
+      "change_24h_pct": -1.34,
       "high_24h": 1617.99,
-      "low_24h": 1561.83,
-      "quote_volume_24h_usd": 334087219.13,
-      "funding_rate": 0.000019,
-      "funding_rate_pct": 0.0019
+      "low_24h": 1551.93,
+      "quote_volume_24h_usd": 375241105.94,
+      "funding_rate": 0.000084,
+      "funding_rate_pct": 0.0084
     },
     {
       "symbol": "BNBUSDT",
       "base": "BNB",
-      "price_usd": 461.6,
-      "change_24h_pct": -1.16,
+      "price_usd": 459.3,
+      "change_24h_pct": -1.86,
       "high_24h": 473,
-      "low_24h": 461,
-      "quote_volume_24h_usd": 28646046.25,
-      "funding_rate": 0,
-      "funding_rate_pct": 0
+      "low_24h": 457.8,
+      "quote_volume_24h_usd": 30477910.78,
+      "funding_rate": -0.000055,
+      "funding_rate_pct": -0.0055
     },
     {
       "symbol": "ADAUSDT",
       "base": "ADA",
-      "price_usd": 0.1238,
-      "change_24h_pct": -2.06,
+      "price_usd": 0.1239,
+      "change_24h_pct": -2.13,
       "high_24h": 0.1283,
-      "low_24h": 0.1225,
-      "quote_volume_24h_usd": 10305019.35,
-      "funding_rate": -0.000322,
-      "funding_rate_pct": -0.0322
+      "low_24h": 0.1224,
+      "quote_volume_24h_usd": 11358872.42,
+      "funding_rate": null,
+      "funding_rate_pct": null
     },
     {
       "symbol": "XRPUSDT",
       "base": "XRP",
-      "price_usd": 0.7834,
-      "change_24h_pct": -2.32,
+      "price_usd": 0.7802,
+      "change_24h_pct": -2.68,
       "high_24h": 0.8106,
-      "low_24h": 0.7819,
-      "quote_volume_24h_usd": 43997169.24,
-      "funding_rate": 0.000006,
-      "funding_rate_pct": 0.0006
+      "low_24h": 0.7775,
+      "quote_volume_24h_usd": 46762943.79,
+      "funding_rate": 0.00005,
+      "funding_rate_pct": 0.005
     },
     {
       "symbol": "TRXUSDT",
       "base": "TRX",
-      "price_usd": 0.286,
-      "change_24h_pct": -0.17,
+      "price_usd": 0.2856,
+      "change_24h_pct": -0.35,
       "high_24h": 0.2877,
-      "low_24h": 0.2859,
-      "quote_volume_24h_usd": 7235098.83,
-      "funding_rate": -0.000016,
-      "funding_rate_pct": -0.0016
+      "low_24h": 0.2851,
+      "quote_volume_24h_usd": 8372390.65,
+      "funding_rate": null,
+      "funding_rate_pct": null
     },
     {
       "symbol": "LINKUSDT",
       "base": "LINK",
-      "price_usd": 7.65,
-      "change_24h_pct": -1.8,
+      "price_usd": 7.594,
+      "change_24h_pct": -2.5,
       "high_24h": 7.96,
-      "low_24h": 7.631,
-      "quote_volume_24h_usd": 6783912.97,
-      "funding_rate": 0.000051,
-      "funding_rate_pct": 0.0051
+      "low_24h": 7.573,
+      "quote_volume_24h_usd": 7297221.64,
+      "funding_rate": null,
+      "funding_rate_pct": null
     },
     {
       "symbol": "DOGEUSDT",
       "base": "DOGE",
-      "price_usd": 0.04784,
-      "change_24h_pct": -1.5,
+      "price_usd": 0.04775,
+      "change_24h_pct": -1.57,
       "high_24h": 0.0493,
-      "low_24h": 0.04767,
-      "quote_volume_24h_usd": 18166104,
-      "funding_rate": 0.000011,
-      "funding_rate_pct": 0.0011
+      "low_24h": 0.0473,
+      "quote_volume_24h_usd": 19176325.07,
+      "funding_rate": 0.0001,
+      "funding_rate_pct": 0.01
     },
     {
       "symbol": "SOLUSDT",
       "base": "SOL",
-      "price_usd": 59.43,
-      "change_24h_pct": -0.65,
+      "price_usd": 59.17,
+      "change_24h_pct": -1.27,
       "high_24h": 61.34,
-      "low_24h": 59.22,
-      "quote_volume_24h_usd": 98496481.74,
-      "funding_rate": -0.000046,
-      "funding_rate_pct": -0.0046
+      "low_24h": 58.88,
+      "quote_volume_24h_usd": 105004958.97,
+      "funding_rate": -0.000019,
+      "funding_rate_pct": -0.0019
     },
     {
       "symbol": "PAXGUSDT",
       "base": "PAXG",
-      "price_usd": 3590.97,
-      "change_24h_pct": -0.71,
+      "price_usd": 3585.62,
+      "change_24h_pct": -0.84,
       "high_24h": 3633.33,
-      "low_24h": 3586.01,
-      "quote_volume_24h_usd": 4254167.53,
-      "funding_rate": -0.000001,
-      "funding_rate_pct": -0.0001
+      "low_24h": 3567,
+      "quote_volume_24h_usd": 4978848.64,
+      "funding_rate": null,
+      "funding_rate_pct": null
     },
     {
       "symbol": "AVAXUSDT",
       "base": "AVAX",
-      "price_usd": 5.664,
-      "change_24h_pct": -1.31,
+      "price_usd": 5.619,
+      "change_24h_pct": -2.16,
       "high_24h": 5.843,
-      "low_24h": 5.654,
-      "quote_volume_24h_usd": 3328279.08,
-      "funding_rate": 0.000027,
-      "funding_rate_pct": 0.0027
+      "low_24h": 5.596,
+      "quote_volume_24h_usd": 3727266.84,
+      "funding_rate": null,
+      "funding_rate_pct": null
     },
     {
       "symbol": "TONUSDT",
@@ -136,8 +136,8 @@
       "high_24h": 1.614,
       "low_24h": 1.585,
       "quote_volume_24h_usd": 434305.61,
-      "funding_rate": 0,
-      "funding_rate_pct": 0
+      "funding_rate": null,
+      "funding_rate_pct": null
     }
   ]
 }
