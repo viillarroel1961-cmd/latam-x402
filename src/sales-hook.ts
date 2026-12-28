@@ -46,6 +46,7 @@ const runtimeStats = {
   payment_failed: 0,
   mcp_calls: 0,
   mcp_lists: 0,
+  last_interaction_sheet_status: "none",
   by_endpoint: {} as Record<string, { sales: number; challenges_402: number; payment_failed: number }>,
 };
 
@@ -166,7 +167,7 @@ export async function dispatchInteractionEvent(ev: InteractionEvent): Promise<vo
         method: "POST",
         headers: { "Content-Type": "application/json" },
         redirect: "follow",
-        signal: AbortSignal.timeout(4500),
+        signal: AbortSignal.timeout(8000),
         body: JSON.stringify({
           action: "sheet-append",
           key: sheetKey,
@@ -194,16 +195,21 @@ export async function dispatchInteractionEvent(ev: InteractionEvent): Promise<vo
         .then(async (res) => {
           const bodyText = await res.text().catch(() => "");
           if (!res.ok) {
+            runtimeStats.last_interaction_sheet_status = `http_${res.status}`;
             console.error(`interaction-hook sheet HTTP ${res.status}: ${bodyText.slice(0, 160)}`);
           } else if (bodyText.includes('"error"')) {
+            runtimeStats.last_interaction_sheet_status = `bridge_error:${bodyText.slice(0, 80)}`;
             console.error(`interaction-hook sheet bridge error: ${bodyText.slice(0, 160)}`);
+          } else if (bodyText.includes('"ok":true') || bodyText.includes('"appendedRows"')) {
+            runtimeStats.last_interaction_sheet_status = "ok";
+          } else {
+            runtimeStats.last_interaction_sheet_status = `unexpected_200:${bodyText.replace(/\s+/g, " ").slice(0, 80)}`;
           }
         })
         .catch((err) => {
-          console.error(
-            "interaction-hook sheet error:",
-            err instanceof Error ? err.message : String(err)
-          );
+          const msg = err instanceof Error ? err.message : String(err);
+          runtimeStats.last_interaction_sheet_status = `fetch_error:${msg.slice(0, 80)}`;
+          console.error("interaction-hook sheet error:", msg);
         })
     );
   }
