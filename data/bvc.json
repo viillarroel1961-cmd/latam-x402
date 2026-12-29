@@ -1,12 +1,12 @@
 {
   "market": "BVC_CARACAS",
-  "updated_at_utc": "2026-12-28T18:59:07.641Z",
+  "updated_at_utc": "2026-12-29T02:56:59.227Z",
   "sources": [
-    "https://www.bolsadecaracas.com/resumen-mercado/"
+    "yahoo-finance:BVCC.CR"
   ],
   "fx_reference": {
     "usd_bcv": 949.2226,
-    "usdt_p2p_mid": 1106
+    "usdt_p2p_mid": 1101.7775
   },
   "market_summary": {
     "trades_count": 5397,
@@ -14,12 +14,12 @@
     "turnover_ves": 1014647660.04,
     "as_of_time": "14:59:09",
     "turnover_usd_bcv": 1068924.89,
-    "turnover_usd_p2p": 917402.95
+    "turnover_usd_p2p": 920918.84
   },
   "index": null,
   "coverage": {
     "catalog_total": 38,
-    "live_quotes": 32,
+    "live_quotes": 1,
     "priced_total": 35
   },
   "stocks": [
@@ -33,9 +33,9 @@
       "turnover_ves": 1159111,
       "turnover_usd_bcv": 1221.12,
       "price_usd_bcv": 3.055132,
-      "price_usd_p2p": 2.622061,
+      "price_usd_p2p": 2.63211,
       "last_trade_time": "12:49:07",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "ALZ.B",
@@ -47,7 +47,7 @@
       "turnover_ves": 1.7,
       "turnover_usd_bcv": 0,
       "price_usd_bcv": 0.000306,
-      "price_usd_p2p": 0.000262,
+      "price_usd_p2p": 0.000263,
       "last_trade_time": "11:43:12",
       "status": "cached"
     },
@@ -61,7 +61,7 @@
       "turnover_ves": 2000010,
       "turnover_usd_bcv": 2107,
       "price_usd_bcv": 2.106998,
-      "price_usd_p2p": 1.808327,
+      "price_usd_p2p": 1.815258,
       "last_trade_time": "09:22:49",
       "status": "cached"
     },
@@ -75,9 +75,9 @@
       "turnover_ves": 3201,
       "turnover_usd_bcv": 3.37,
       "price_usd_bcv": 1.580241,
-      "price_usd_p2p": 1.356239,
+      "price_usd_p2p": 1.361436,
       "last_trade_time": "12:20:40",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "BNC",
@@ -89,9 +89,9 @@
       "turnover_ves": 604128124.42,
       "turnover_usd_bcv": 636445.15,
       "price_usd_bcv": 0.268641,
-      "price_usd_p2p": 0.230561,
+      "price_usd_p2p": 0.231444,
       "last_trade_time": "12:52:25",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "BPV",
@@ -103,21 +103,21 @@
       "turnover_ves": 35247808.73,
       "turnover_usd_bcv": 37133.34,
       "price_usd_bcv": 1.722462,
-      "price_usd_p2p": 1.4783,
+      "price_usd_p2p": 1.483966,
       "last_trade_time": "12:54:00",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "BVCC",
       "name": "Bolsa de Valores de Caracas",
       "price_ves": 930,
-      "change_abs_ves": -10,
-      "change_pct": -1.06,
+      "change_abs_ves": 25,
+      "change_pct": 2.76,
       "volume_shares": 11734,
       "turnover_ves": 10884397.5,
       "turnover_usd_bcv": 11466.64,
       "price_usd_bcv": 0.979749,
-      "price_usd_p2p": 0.840868,
+      "price_usd_p2p": 0.844091,
       "last_trade_time": "12:54:11",
       "status": "live"
     },
@@ -131,9 +131,9 @@
       "turnover_ves": 2700680.09,
       "turnover_usd_bcv": 2845.15,
       "price_usd_bcv": 2.448319,
-      "price_usd_p2p": 2.101266,
+      "price_usd_p2p": 2.109319,
       "last_trade_time": "12:50:46",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "CCP.B",
@@ -145,9 +145,9 @@
       "turnover_ves": 990830.13,
       "turnover_usd_bcv": 1043.83,
       "price_usd_bcv": 0.632096,
-      "price_usd_p2p": 0.542495,
+      "price_usd_p2p": 0.544575,
       "last_trade_time": "12:50:08",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "CCR",
@@ -159,9 +159,9 @@
       "turnover_ves": 19457.66,
       "turnover_usd_bcv": 20.5,
       "price_usd_bcv": 9.436838,
-      "price_usd_p2p": 8.09915,
+      "price_usd_p2p": 8.13019,
       "last_trade_time": "09:07:59",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "CGQ",
@@ -173,9 +173,9 @@
       "turnover_ves": 362123,
       "turnover_usd_bcv": 381.49,
       "price_usd_bcv": 2.484138,
-      "price_usd_p2p": 2.132007,
+      "price_usd_p2p": 2.140178,
       "last_trade_time": "12:26:06",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "CRM.A",
@@ -187,9 +187,9 @@
       "turnover_ves": 555533.32,
       "turnover_usd_bcv": 585.25,
       "price_usd_bcv": 1.053483,
-      "price_usd_p2p": 0.90415,
+      "price_usd_p2p": 0.907615,
       "last_trade_time": "12:51:28",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "DOM",
@@ -201,9 +201,9 @@
       "turnover_ves": 516462.16,
       "turnover_usd_bcv": 544.09,
       "price_usd_bcv": 1.250497,
-      "price_usd_p2p": 1.073237,
+      "price_usd_p2p": 1.07735,
       "last_trade_time": "12:27:29",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "EFE",
@@ -215,9 +215,9 @@
       "turnover_ves": 995226.74,
       "turnover_usd_bcv": 1048.47,
       "price_usd_bcv": 0.250731,
-      "price_usd_p2p": 0.21519,
+      "price_usd_p2p": 0.216015,
       "last_trade_time": "12:50:09",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "ENV",
@@ -229,9 +229,9 @@
       "turnover_ves": 705931,
       "turnover_usd_bcv": 743.69,
       "price_usd_bcv": 1.220999,
-      "price_usd_p2p": 1.04792,
+      "price_usd_p2p": 1.051937,
       "last_trade_time": "12:33:54",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "FFV.A",
@@ -271,9 +271,9 @@
       "turnover_ves": 1170989,
       "turnover_usd_bcv": 1233.63,
       "price_usd_bcv": 3.465994,
-      "price_usd_p2p": 2.974684,
+      "price_usd_p2p": 2.986084,
       "last_trade_time": "12:50:10",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "FNV",
@@ -285,9 +285,9 @@
       "turnover_ves": 2327128.12,
       "turnover_usd_bcv": 2451.61,
       "price_usd_bcv": 0.079012,
-      "price_usd_p2p": 0.067812,
+      "price_usd_p2p": 0.068072,
       "last_trade_time": "12:52:26",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "GMC.B",
@@ -299,9 +299,9 @@
       "turnover_ves": 27500,
       "turnover_usd_bcv": 28.97,
       "price_usd_bcv": 8.954696,
-      "price_usd_p2p": 7.685353,
+      "price_usd_p2p": 7.714806,
       "last_trade_time": "11:23:25",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "GZL",
@@ -313,9 +313,9 @@
       "turnover_ves": 384370,
       "turnover_usd_bcv": 404.93,
       "price_usd_bcv": 1.66452,
-      "price_usd_p2p": 1.428571,
+      "price_usd_p2p": 1.434046,
       "last_trade_time": "12:33:54",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "ICP.B",
@@ -327,9 +327,9 @@
       "turnover_ves": 112452.5,
       "turnover_usd_bcv": 118.47,
       "price_usd_bcv": 0.121468,
-      "price_usd_p2p": 0.10425,
+      "price_usd_p2p": 0.104649,
       "last_trade_time": "12:20:49",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "IMP.B",
@@ -355,9 +355,9 @@
       "turnover_ves": 4250,
       "turnover_usd_bcv": 4.48,
       "price_usd_bcv": 1.474891,
-      "price_usd_p2p": 1.265823,
+      "price_usd_p2p": 1.270674,
       "last_trade_time": "12:27:03",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "IVC.B",
@@ -369,9 +369,9 @@
       "turnover_ves": 169372.95,
       "turnover_usd_bcv": 178.43,
       "price_usd_bcv": 0.863865,
-      "price_usd_p2p": 0.74141,
+      "price_usd_p2p": 0.744252,
       "last_trade_time": "12:30:54",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "MPA",
@@ -383,9 +383,9 @@
       "turnover_ves": 3315930.19,
       "turnover_usd_bcv": 3493.31,
       "price_usd_bcv": 0.265659,
-      "price_usd_p2p": 0.228002,
+      "price_usd_p2p": 0.228876,
       "last_trade_time": "12:52:26",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "MTC.B",
@@ -397,9 +397,9 @@
       "turnover_ves": 147847.91,
       "turnover_usd_bcv": 155.76,
       "price_usd_bcv": 0.141168,
-      "price_usd_p2p": 0.121157,
+      "price_usd_p2p": 0.121622,
       "last_trade_time": "12:50:11",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "MVZ.A",
@@ -411,9 +411,9 @@
       "turnover_ves": 46697260,
       "turnover_usd_bcv": 49195.27,
       "price_usd_bcv": 13.984075,
-      "price_usd_p2p": 12.001808,
+      "price_usd_p2p": 12.047805,
       "last_trade_time": "12:52:26",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "MVZ.B",
@@ -425,9 +425,9 @@
       "turnover_ves": 1406240,
       "turnover_usd_bcv": 1481.46,
       "price_usd_bcv": 10.640286,
-      "price_usd_p2p": 9.132007,
+      "price_usd_p2p": 9.167005,
       "last_trade_time": "12:54:00",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "PCP.B",
@@ -439,9 +439,9 @@
       "turnover_ves": 1080742.94,
       "turnover_usd_bcv": 1138.56,
       "price_usd_bcv": 0.226491,
-      "price_usd_p2p": 0.194385,
+      "price_usd_p2p": 0.19513,
       "last_trade_time": "12:52:27",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "PGR",
@@ -453,9 +453,9 @@
       "turnover_ves": 3106881.7,
       "turnover_usd_bcv": 3273.08,
       "price_usd_bcv": 0.336275,
-      "price_usd_p2p": 0.288608,
+      "price_usd_p2p": 0.289714,
       "last_trade_time": "13:00:20",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "PTN",
@@ -467,9 +467,9 @@
       "turnover_ves": 268259961.9,
       "turnover_usd_bcv": 282610.17,
       "price_usd_bcv": 1.790939,
-      "price_usd_p2p": 1.537071,
+      "price_usd_p2p": 1.542961,
       "last_trade_time": "13:00:20",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "RFM",
@@ -481,7 +481,7 @@
       "turnover_ves": 83.5,
       "turnover_usd_bcv": 0.09,
       "price_usd_bcv": 0.014749,
-      "price_usd_p2p": 0.012658,
+      "price_usd_p2p": 0.012707,
       "last_trade_time": "11:01:11",
       "status": "cached"
     },
@@ -495,9 +495,9 @@
       "turnover_ves": 11191873.92,
       "turnover_usd_bcv": 11790.57,
       "price_usd_bcv": 1.000819,
-      "price_usd_p2p": 0.858951,
+      "price_usd_p2p": 0.862243,
       "last_trade_time": "13:00:21",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "RST.B",
@@ -509,9 +509,9 @@
       "turnover_ves": 1957804.47,
       "turnover_usd_bcv": 2062.53,
       "price_usd_bcv": 0.653166,
-      "price_usd_p2p": 0.560579,
+      "price_usd_p2p": 0.562727,
       "last_trade_time": "12:51:08",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "SVS",
@@ -523,9 +523,9 @@
       "turnover_ves": 3279729.89,
       "turnover_usd_bcv": 3455.17,
       "price_usd_bcv": 2.159662,
-      "price_usd_p2p": 1.853526,
+      "price_usd_p2p": 1.86063,
       "last_trade_time": "13:00:21",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "TDV.D",
@@ -537,9 +537,9 @@
       "turnover_ves": 9193683.99,
       "turnover_usd_bcv": 9685.49,
       "price_usd_bcv": 1.868898,
-      "price_usd_p2p": 1.603978,
+      "price_usd_p2p": 1.610125,
       "last_trade_time": "13:00:22",
-      "status": "live"
+      "status": "cached"
     },
     {
       "ticker": "TPG",
@@ -551,9 +551,9 @@
       "turnover_ves": 950431.5,
       "turnover_usd_bcv": 1001.27,
       "price_usd_bcv": 0.010851,
-      "price_usd_p2p": 0.009313,
+      "price_usd_p2p": 0.009349,
       "last_trade_time": "13:00:22",
-      "status": "live"
+      "status": "cached"
     }
   ]
 }
