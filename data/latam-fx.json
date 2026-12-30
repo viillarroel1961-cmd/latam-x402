@@ -1,6 +1,6 @@
 {
   "market": "LATAM_FX_P2P",
-  "updated_at_utc": "2026-12-30T11:51:02.537Z",
+  "updated_at_utc": "2026-12-30T23:30:35.840Z",
   "sources": [
     "open.er-api.com",
     "dolarapi.com/ar",
@@ -13,11 +13,11 @@
     "highest_spread_country": {
       "code": "VE",
       "country": "Venezuela",
-      "spread_vs_official_pct": 16.23,
+      "spread_vs_official_pct": 18.22,
       "anomaly_level": "extreme",
-      "anomaly_score": 68
+      "anomaly_score": 92
     },
-    "alert_count": 2,
+    "alert_count": 5,
     "thresholds": {
       "elevated": "abs(spread) >= 3% or 24h jump >= 1pp",
       "high": "abs(spread) >= 8% or 24h jump >= 2pp",
@@ -30,22 +30,23 @@
       "country": "Venezuela",
       "currency": "VES",
       "official_usd": 950.6469,
-      "parallel_usd": 1097.3315,
-      "usdt_p2p_buy": 1104.8,
-      "usdt_p2p_sell": 1105,
-      "usdt_p2p_mid": 1104.9,
+      "parallel_usd": 1115.6365,
+      "usdt_p2p_buy": 1122.8,
+      "usdt_p2p_sell": 1125,
+      "usdt_p2p_mid": 1123.9,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 16.23,
-      "spread_change_24h_pp": -0.16,
+      "spread_vs_official_pct": 18.22,
+      "spread_change_24h_pp": 1.83,
       "anomaly_level": "extreme",
-      "anomaly_score": 68,
+      "anomaly_score": 92,
       "anomaly_reasons": [
         "spread_above_15pct",
+        "daily_spread_jump_gte_1pp",
         "parallel_market_divergence"
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "bcv.org.ve / ve.dolarapi.com",
@@ -59,21 +60,21 @@
       "country": "Argentina",
       "currency": "ARS",
       "official_usd": 1655,
-      "parallel_usd": 1720,
-      "usdt_p2p_buy": 1750,
-      "usdt_p2p_sell": 1745.29,
-      "usdt_p2p_mid": 1747.645,
+      "parallel_usd": 1715,
+      "usdt_p2p_buy": 1756.18,
+      "usdt_p2p_sell": 1753.42,
+      "usdt_p2p_mid": 1754.8,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 5.6,
-      "spread_change_24h_pp": 0.3,
+      "spread_vs_official_pct": 6.03,
+      "spread_change_24h_pp": 0.73,
       "anomaly_level": "elevated",
-      "anomaly_score": 23,
+      "anomaly_score": 28,
       "anomaly_reasons": [
         "spread_above_3pct"
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "dolarapi.com/v1/dolares",
@@ -81,9 +82,9 @@
         "history_days": 3,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       },
-      "mep_usd": 1652.7,
-      "ccl_usd": 1741.1,
-      "cripto_usd": 1743.03
+      "mep_usd": 1667.5,
+      "ccl_usd": 1750.6,
+      "cripto_usd": 1752.73
     },
     {
       "code": "CO",
@@ -91,18 +92,20 @@
       "currency": "COP",
       "official_usd": 3417.8239,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3412.54,
-      "usdt_p2p_sell": 3395,
-      "usdt_p2p_mid": 3403.77,
+      "usdt_p2p_buy": 3449,
+      "usdt_p2p_sell": 3450,
+      "usdt_p2p_mid": 3449.5,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": -0.41,
-      "spread_change_24h_pp": -0.26,
-      "anomaly_level": "normal",
-      "anomaly_score": 4,
-      "anomaly_reasons": [],
+      "spread_vs_official_pct": 0.93,
+      "spread_change_24h_pp": 1.08,
+      "anomaly_level": "elevated",
+      "anomaly_score": 14,
+      "anomaly_reasons": [
+        "daily_spread_jump_gte_1pp"
+      ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -117,18 +120,18 @@
       "currency": "BRL",
       "official_usd": 5.6797,
       "parallel_usd": null,
-      "usdt_p2p_buy": 5.6849,
-      "usdt_p2p_sell": 5.6848,
-      "usdt_p2p_mid": 5.6849,
+      "usdt_p2p_buy": 5.744,
+      "usdt_p2p_sell": 5.7439,
+      "usdt_p2p_mid": 5.744,
       "usdt_rate_source": "binance-spot-usdtbrl",
-      "spread_vs_official_pct": 0.09,
-      "spread_change_24h_pp": -0.25,
+      "spread_vs_official_pct": 1.13,
+      "spread_change_24h_pp": 0.79,
       "anomaly_level": "normal",
-      "anomaly_score": 3,
+      "anomaly_score": 12,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -143,18 +146,18 @@
       "currency": "MXN",
       "official_usd": 19.8993,
       "parallel_usd": null,
-      "usdt_p2p_buy": 20.09,
-      "usdt_p2p_sell": 19.94,
-      "usdt_p2p_mid": 20.015,
+      "usdt_p2p_buy": 20.07,
+      "usdt_p2p_sell": 20.06,
+      "usdt_p2p_mid": 20.065,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 0.58,
-      "spread_change_24h_pp": 0.39,
+      "spread_vs_official_pct": 0.83,
+      "spread_change_24h_pp": 0.64,
       "anomaly_level": "normal",
-      "anomaly_score": 6,
+      "anomaly_score": 9,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -169,18 +172,21 @@
       "currency": "CLP",
       "official_usd": 1017.3209,
       "parallel_usd": null,
-      "usdt_p2p_buy": 1035.99,
-      "usdt_p2p_sell": 1028.44,
-      "usdt_p2p_mid": 1032.215,
+      "usdt_p2p_buy": 1053,
+      "usdt_p2p_sell": 1047,
+      "usdt_p2p_mid": 1050,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 1.46,
-      "spread_change_24h_pp": -0.21,
-      "anomaly_level": "normal",
-      "anomaly_score": 7,
-      "anomaly_reasons": [],
+      "spread_vs_official_pct": 3.21,
+      "spread_change_24h_pp": 1.54,
+      "anomaly_level": "elevated",
+      "anomaly_score": 27,
+      "anomaly_reasons": [
+        "spread_above_3pct",
+        "daily_spread_jump_gte_1pp"
+      ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -195,18 +201,18 @@
       "currency": "PEN",
       "official_usd": 3.5019,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3.51,
-      "usdt_p2p_sell": 3.49,
-      "usdt_p2p_mid": 3.5,
+      "usdt_p2p_buy": 3.5,
+      "usdt_p2p_sell": 3.494,
+      "usdt_p2p_mid": 3.497,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": -0.05,
-      "spread_change_24h_pp": -0.22,
+      "spread_vs_official_pct": -0.14,
+      "spread_change_24h_pp": -0.31,
       "anomaly_level": "normal",
-      "anomaly_score": 2,
+      "anomaly_score": 4,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -219,20 +225,22 @@
       "code": "BO",
       "country": "Bolivia",
       "currency": "BOB",
-      "official_usd": 11.69,
-      "parallel_usd": 12.04,
-      "usdt_p2p_buy": 12.04,
-      "usdt_p2p_sell": 12.01,
-      "usdt_p2p_mid": 12.025,
+      "official_usd": 11.8,
+      "parallel_usd": 12,
+      "usdt_p2p_buy": 11.99,
+      "usdt_p2p_sell": 11.95,
+      "usdt_p2p_mid": 11.97,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 2.87,
-      "spread_change_24h_pp": -0.04,
-      "anomaly_level": "normal",
-      "anomaly_score": 10,
-      "anomaly_reasons": [],
+      "spread_vs_official_pct": 1.44,
+      "spread_change_24h_pp": -1.47,
+      "anomaly_level": "elevated",
+      "anomaly_score": 20,
+      "anomaly_reasons": [
+        "daily_spread_jump_gte_1pp"
+      ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2026-12-30T11:51:02.537Z",
+        "observed_at_utc": "2026-12-30T23:30:35.840Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "bo.dolarapi.com/v1/dolares",
@@ -259,8 +267,8 @@
       {
         "date": "2026-12-30",
         "official_usd": 950.6469,
-        "usdt_p2p_mid": 1104.9,
-        "spread_vs_official_pct": 16.23
+        "usdt_p2p_mid": 1123.9,
+        "spread_vs_official_pct": 18.22
       }
     ],
     "AR": [
@@ -279,8 +287,8 @@
       {
         "date": "2026-12-30",
         "official_usd": 1655,
-        "usdt_p2p_mid": 1747.645,
-        "spread_vs_official_pct": 5.6
+        "usdt_p2p_mid": 1754.8,
+        "spread_vs_official_pct": 6.03
       }
     ],
     "CO": [
@@ -299,8 +307,8 @@
       {
         "date": "2026-12-30",
         "official_usd": 3417.8239,
-        "usdt_p2p_mid": 3403.77,
-        "spread_vs_official_pct": -0.41
+        "usdt_p2p_mid": 3449.5,
+        "spread_vs_official_pct": 0.93
       }
     ],
     "BR": [
@@ -319,8 +327,8 @@
       {
         "date": "2026-12-30",
         "official_usd": 5.6797,
-        "usdt_p2p_mid": 5.6849,
-        "spread_vs_official_pct": 0.09
+        "usdt_p2p_mid": 5.744,
+        "spread_vs_official_pct": 1.13
       }
     ],
     "MX": [
@@ -339,8 +347,8 @@
       {
         "date": "2026-12-30",
         "official_usd": 19.8993,
-        "usdt_p2p_mid": 20.015,
-        "spread_vs_official_pct": 0.58
+        "usdt_p2p_mid": 20.065,
+        "spread_vs_official_pct": 0.83
       }
     ],
     "CL": [
@@ -359,8 +367,8 @@
       {
         "date": "2026-12-30",
         "official_usd": 1017.3209,
-        "usdt_p2p_mid": 1032.215,
-        "spread_vs_official_pct": 1.46
+        "usdt_p2p_mid": 1050,
+        "spread_vs_official_pct": 3.21
       }
     ],
     "PE": [
@@ -379,8 +387,8 @@
       {
         "date": "2026-12-30",
         "official_usd": 3.5019,
-        "usdt_p2p_mid": 3.5,
-        "spread_vs_official_pct": -0.05
+        "usdt_p2p_mid": 3.497,
+        "spread_vs_official_pct": -0.14
       }
     ],
     "BO": [
@@ -398,9 +406,9 @@
       },
       {
         "date": "2026-12-30",
-        "official_usd": 11.69,
-        "usdt_p2p_mid": 12.025,
-        "spread_vs_official_pct": 2.87
+        "official_usd": 11.8,
+        "usdt_p2p_mid": 11.97,
+        "spread_vs_official_pct": 1.44
       }
     ]
   }
