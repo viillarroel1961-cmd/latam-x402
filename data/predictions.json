@@ -1,6 +1,6 @@
 {
   "market": "PREDICTION_MARKETS_POLYMARKET",
-  "updated_at_utc": "2026-12-30T23:30:35.840Z",
+  "updated_at_utc": "2026-12-31T01:01:25.875Z",
   "sources": [
     "gamma-api.polymarket.com/markets"
   ],
@@ -13,18 +13,38 @@
       "probabilities": [
         {
           "outcome": "Penn State",
-          "probability_pct": 78.5
+          "probability_pct": 99.95
         },
         {
           "outcome": "Kentucky",
-          "probability_pct": 21.5
+          "probability_pct": 0.05
         }
       ],
-      "volume_24h_usd": 2126511.92,
-      "volume_total_usd": 2172375.1,
-      "liquidity_usd": 319901.97,
+      "volume_24h_usd": 2564748.73,
+      "volume_total_usd": 2610630.78,
+      "liquidity_usd": 359792.47,
       "end_date": "2026-12-30T20:00:00Z",
       "url": "https://polymarket.com/event/cfb-pennst-uk-2026-12-30"
+    },
+    {
+      "id": "7972765",
+      "question": "Miami (FL) vs. Utah",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Miami (FL)",
+          "probability_pct": 58.5
+        },
+        {
+          "outcome": "Utah",
+          "probability_pct": 41.5
+        }
+      ],
+      "volume_24h_usd": 1798147.21,
+      "volume_total_usd": 1803559.41,
+      "liquidity_usd": 357954.11,
+      "end_date": "2026-12-31T00:30:00Z",
+      "url": "https://polymarket.com/event/cfb-mia-utah-2026-12-30"
     },
     {
       "id": "1107878",
@@ -33,16 +53,16 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 1.45
+          "probability_pct": 1.4
         },
         {
           "outcome": "No",
-          "probability_pct": 98.55
+          "probability_pct": 98.6
         }
       ],
-      "volume_24h_usd": 824910.58,
-      "volume_total_usd": 10564104.76,
-      "liquidity_usd": 179598.82,
+      "volume_24h_usd": 799133.81,
+      "volume_total_usd": 10619092.87,
+      "liquidity_usd": 180000.09,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-us-invade-cuba-in-2026"
     },
@@ -60,9 +80,9 @@
           "probability_pct": 99.85
         }
       ],
-      "volume_24h_usd": 712439.36,
-      "volume_total_usd": 36200637.7,
-      "liquidity_usd": 562082.43,
+      "volume_24h_usd": 714118.54,
+      "volume_total_usd": 36202316.88,
+      "liquidity_usd": 667304.09,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026"
     },
@@ -80,11 +100,31 @@
           "probability_pct": 99.85
         }
       ],
-      "volume_24h_usd": 625635.93,
-      "volume_total_usd": 20323145.46,
-      "liquidity_usd": 387721.19,
+      "volume_24h_usd": 624653.23,
+      "volume_total_usd": 20323190.5,
+      "liquidity_usd": 386312.49,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/xi-jinping-out-before-2027"
+    },
+    {
+      "id": "7855038",
+      "question": "Pelicans vs. Pistons",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Pelicans",
+          "probability_pct": 17.5
+        },
+        {
+          "outcome": "Pistons",
+          "probability_pct": 82.5
+        }
+      ],
+      "volume_24h_usd": 544956.51,
+      "volume_total_usd": 546101.68,
+      "liquidity_usd": 265766.69,
+      "end_date": "2026-12-31T00:00:00Z",
+      "url": "https://polymarket.com/event/nba-nop-det-2026-12-30"
     },
     {
       "id": "3215011",
@@ -100,9 +140,9 @@
           "probability_pct": 99.75
         }
       ],
-      "volume_24h_usd": 524644.41,
-      "volume_total_usd": 5976633.13,
-      "liquidity_usd": 699542.13,
+      "volume_24h_usd": 519820.63,
+      "volume_total_usd": 5976889.64,
+      "liquidity_usd": 702247.86,
       "end_date": "2027-01-28T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
     },
@@ -113,18 +153,38 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 0.4
+          "probability_pct": 0.25
         },
         {
           "outcome": "No",
-          "probability_pct": 99.6
+          "probability_pct": 99.75
         }
       ],
-      "volume_24h_usd": 485047.69,
-      "volume_total_usd": 86864378.63,
-      "liquidity_usd": 147376.84,
+      "volume_24h_usd": 460578.19,
+      "volume_total_usd": 86871829.81,
+      "liquidity_usd": 192260.21,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027"
+    },
+    {
+      "id": "7855039",
+      "question": "Wizards vs. Raptors",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Wizards",
+          "probability_pct": 25.5
+        },
+        {
+          "outcome": "Raptors",
+          "probability_pct": 74.5
+        }
+      ],
+      "volume_24h_usd": 429695.47,
+      "volume_total_usd": 476543.2,
+      "liquidity_usd": 182142.29,
+      "end_date": "2026-12-31T00:30:00Z",
+      "url": "https://polymarket.com/event/nba-was-tor-2026-12-30"
     },
     {
       "id": "3215014",
@@ -140,9 +200,9 @@
           "probability_pct": 99.4
         }
       ],
-      "volume_24h_usd": 416593.01,
-      "volume_total_usd": 4901929.77,
-      "liquidity_usd": 510687.93,
+      "volume_24h_usd": 422243.15,
+      "volume_total_usd": 4917802.33,
+      "liquidity_usd": 497976.61,
       "end_date": "2027-01-28T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
     },
@@ -160,9 +220,9 @@
           "probability_pct": 99.65
         }
       ],
-      "volume_24h_usd": 411592.43,
-      "volume_total_usd": 5115321.7,
-      "liquidity_usd": 485833.05,
+      "volume_24h_usd": 406709.64,
+      "volume_total_usd": 5115521.7,
+      "liquidity_usd": 492328.07,
       "end_date": "2027-01-28T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
     },
@@ -180,11 +240,31 @@
           "probability_pct": 0.1
         }
       ],
-      "volume_24h_usd": 402674.75,
-      "volume_total_usd": 10828689.63,
-      "liquidity_usd": 106748.96,
+      "volume_24h_usd": 403962.45,
+      "volume_total_usd": 10830189.63,
+      "liquidity_usd": 113585.23,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-no-fed-rate-cuts-happen-in-2026"
+    },
+    {
+      "id": "7488575",
+      "question": "US x Iran effective ceasefire continues through December 31, 2026?",
+      "topic": "politics",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 6.5
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 93.5
+        }
+      ],
+      "volume_24h_usd": 374351.31,
+      "volume_total_usd": 1368450.44,
+      "liquidity_usd": 98691.81,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-continues-through-december-31-20261130"
     },
     {
       "id": "3215013",
@@ -200,9 +280,9 @@
           "probability_pct": 11.5
         }
       ],
-      "volume_24h_usd": 364400.44,
-      "volume_total_usd": 8913088.44,
-      "liquidity_usd": 1009229.6,
+      "volume_24h_usd": 356749.45,
+      "volume_total_usd": 8917111.47,
+      "liquidity_usd": 1341986.44,
       "end_date": "2027-01-28T04:59:00Z",
       "url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
     },
@@ -213,18 +293,38 @@
       "probabilities": [
         {
           "outcome": "76ers",
-          "probability_pct": 38.5
+          "probability_pct": 40.5
         },
         {
           "outcome": "Suns",
-          "probability_pct": 61.5
+          "probability_pct": 59.5
         }
       ],
-      "volume_24h_usd": 293397.66,
-      "volume_total_usd": 305939.48,
-      "liquidity_usd": 367140.21,
+      "volume_24h_usd": 318986.27,
+      "volume_total_usd": 331540.59,
+      "liquidity_usd": 493943.27,
       "end_date": "2026-12-31T02:00:00Z",
       "url": "https://polymarket.com/event/nba-phi-phx-2026-12-30"
+    },
+    {
+      "id": "7855055",
+      "question": "Rockets vs. Warriors",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Rockets",
+          "probability_pct": 63.5
+        },
+        {
+          "outcome": "Warriors",
+          "probability_pct": 36.5
+        }
+      ],
+      "volume_24h_usd": 303736.04,
+      "volume_total_usd": 323447.12,
+      "liquidity_usd": 158898.75,
+      "end_date": "2026-12-31T03:00:00Z",
+      "url": "https://polymarket.com/event/nba-hou-gsw-2026-12-30"
     },
     {
       "id": "3215012",
@@ -240,11 +340,51 @@
           "probability_pct": 88.5
         }
       ],
-      "volume_24h_usd": 289925.02,
-      "volume_total_usd": 7053419.97,
-      "liquidity_usd": 815121.8,
+      "volume_24h_usd": 277776.71,
+      "volume_total_usd": 7053526.31,
+      "liquidity_usd": 1149499.28,
       "end_date": "2027-01-28T04:59:00Z",
       "url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
+    },
+    {
+      "id": "7972835",
+      "question": "Miami (FL) vs. Utah: O/U 59.5",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Over",
+          "probability_pct": 58.5
+        },
+        {
+          "outcome": "Under",
+          "probability_pct": 41.5
+        }
+      ],
+      "volume_24h_usd": 268419.44,
+      "volume_total_usd": 272809.8,
+      "liquidity_usd": 84885.68,
+      "end_date": "2026-12-31T00:30:00Z",
+      "url": "https://polymarket.com/event/cfb-mia-utah-2026-12-30-total-59pt5"
+    },
+    {
+      "id": "3399468",
+      "question": "Israel x Iran ceasefire continues through December 31?",
+      "topic": "politics",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 94.4
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 5.6
+        }
+      ],
+      "volume_24h_usd": 262733.08,
+      "volume_total_usd": 6589562.62,
+      "liquidity_usd": 41777,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415"
     },
     {
       "id": "7872513",
@@ -253,58 +393,18 @@
       "probabilities": [
         {
           "outcome": "Kentucky",
-          "probability_pct": 3.55
+          "probability_pct": 0.05
         },
         {
           "outcome": "Penn State",
-          "probability_pct": 96.45
+          "probability_pct": 99.95
         }
       ],
-      "volume_24h_usd": 262147.46,
-      "volume_total_usd": 270107.14,
-      "liquidity_usd": 140781.27,
+      "volume_24h_usd": 262254.92,
+      "volume_total_usd": 270260.91,
+      "liquidity_usd": 128284.58,
       "end_date": "2026-12-30T20:00:00Z",
       "url": "https://polymarket.com/event/cfb-pennst-uk-2026-12-30-spread-home-3pt5"
-    },
-    {
-      "id": "7855055",
-      "question": "Rockets vs. Warriors",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Rockets",
-          "probability_pct": 62.5
-        },
-        {
-          "outcome": "Warriors",
-          "probability_pct": 37.5
-        }
-      ],
-      "volume_24h_usd": 259042.53,
-      "volume_total_usd": 266255.11,
-      "liquidity_usd": 135574.8,
-      "end_date": "2026-12-31T03:00:00Z",
-      "url": "https://polymarket.com/event/nba-hou-gsw-2026-12-30"
-    },
-    {
-      "id": "2243317",
-      "question": "Will Memphis Grizzlies win the 2027 NBA Finals?",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.65
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.35
-        }
-      ],
-      "volume_24h_usd": 255503.85,
-      "volume_total_usd": 1989141.41,
-      "liquidity_usd": 491714.45,
-      "end_date": "2027-07-01T03:59:00Z",
-      "url": "https://polymarket.com/event/will-memphis-grizzlies-win-the-2027-nba-finals"
     },
     {
       "id": "1633611",
@@ -320,11 +420,31 @@
           "probability_pct": 88.5
         }
       ],
-      "volume_24h_usd": 251208.42,
-      "volume_total_usd": 5253288.31,
-      "liquidity_usd": 248093.13,
+      "volume_24h_usd": 259838.51,
+      "volume_total_usd": 5261918.41,
+      "liquidity_usd": 340961.71,
       "end_date": "2028-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-china-invade-taiwan-by-december-31-2027"
+    },
+    {
+      "id": "2243317",
+      "question": "Will Memphis Grizzlies win the 2027 NBA Finals?",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 0.65
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 99.35
+        }
+      ],
+      "volume_24h_usd": 257493.5,
+      "volume_total_usd": 1991131.06,
+      "liquidity_usd": 489891.62,
+      "end_date": "2027-07-01T03:59:00Z",
+      "url": "https://polymarket.com/event/will-memphis-grizzlies-win-the-2027-nba-finals"
     },
     {
       "id": "1553591",
@@ -333,38 +453,38 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 0.45
+          "probability_pct": 0.3
         },
         {
           "outcome": "No",
-          "probability_pct": 99.55
+          "probability_pct": 99.7
         }
       ],
-      "volume_24h_usd": 237942.42,
-      "volume_total_usd": 4046331.59,
-      "liquidity_usd": 98058.1,
+      "volume_24h_usd": 255728.21,
+      "volume_total_usd": 4065701.46,
+      "liquidity_usd": 103932.19,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/cuban-regime-falls-in-2026"
     },
     {
-      "id": "7972765",
-      "question": "Miami (FL) vs. Utah",
+      "id": "7854474",
+      "question": "St. John's Red Storm vs. Providence Friars",
       "topic": "sports",
       "probabilities": [
         {
-          "outcome": "Miami (FL)",
-          "probability_pct": 50.5
+          "outcome": "St. John's Red Storm",
+          "probability_pct": 0.05
         },
         {
-          "outcome": "Utah",
-          "probability_pct": 49.5
+          "outcome": "Providence Friars",
+          "probability_pct": 99.95
         }
       ],
-      "volume_24h_usd": 231058.07,
-      "volume_total_usd": 236394.37,
-      "liquidity_usd": 1931300.84,
-      "end_date": "2026-12-31T00:30:00Z",
-      "url": "https://polymarket.com/event/cfb-mia-utah-2026-12-30"
+      "volume_24h_usd": 240897.94,
+      "volume_total_usd": 241626.49,
+      "liquidity_usd": 248555.98,
+      "end_date": "2026-12-30T23:00:00Z",
+      "url": "https://polymarket.com/event/cbb-stjohn-prov-2026-12-30"
     },
     {
       "id": "559691",
@@ -382,29 +502,29 @@
       ],
       "volume_24h_usd": 227689.55,
       "volume_total_usd": 18168923.15,
-      "liquidity_usd": 1287264.98,
+      "liquidity_usd": 1289754.57,
       "end_date": "2028-11-08T04:59:00Z",
       "url": "https://polymarket.com/event/will-chris-murphy-win-the-2028-democratic-presidential-nomination"
     },
     {
-      "id": "8083500",
-      "question": "Washington Capitals vs. New York Islanders",
+      "id": "7855041",
+      "question": "Celtics vs. Bulls",
       "topic": "sports",
       "probabilities": [
         {
-          "outcome": "Washington Capitals",
-          "probability_pct": 90.5
+          "outcome": "Celtics",
+          "probability_pct": 84.5
         },
         {
-          "outcome": "New York Islanders",
-          "probability_pct": 9.5
+          "outcome": "Bulls",
+          "probability_pct": 15.5
         }
       ],
-      "volume_24h_usd": 211273.79,
-      "volume_total_usd": 215068.95,
-      "liquidity_usd": 140960.82,
-      "end_date": "2026-12-30T21:00:00Z",
-      "url": "https://polymarket.com/event/nhl-wsh-nyi-2026-12-30"
+      "volume_24h_usd": 218250.96,
+      "volume_total_usd": 224610.95,
+      "liquidity_usd": 449007.65,
+      "end_date": "2026-12-31T01:00:00Z",
+      "url": "https://polymarket.com/event/nba-bos-chi-2026-12-30"
     },
     {
       "id": "567621",
@@ -420,51 +540,31 @@
           "probability_pct": 99.85
         }
       ],
-      "volume_24h_usd": 203812.36,
-      "volume_total_usd": 51141882.75,
-      "liquidity_usd": 234873.12,
+      "volume_24h_usd": 205566.26,
+      "volume_total_usd": 51144136.65,
+      "liquidity_usd": 331335.42,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-china-invade-taiwan-before-2027"
     },
     {
-      "id": "3399468",
-      "question": "Israel x Iran ceasefire continues through December 31?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 93.7
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 6.3
-        }
-      ],
-      "volume_24h_usd": 203603.73,
-      "volume_total_usd": 6530433.26,
-      "liquidity_usd": 44148.28,
-      "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415"
-    },
-    {
-      "id": "7855041",
-      "question": "Celtics vs. Bulls",
+      "id": "8132992",
+      "question": "Celtics vs. Bulls: O/U 230.5",
       "topic": "sports",
       "probabilities": [
         {
-          "outcome": "Celtics",
-          "probability_pct": 83.5
+          "outcome": "Over",
+          "probability_pct": 43.5
         },
         {
-          "outcome": "Bulls",
-          "probability_pct": 16.5
+          "outcome": "Under",
+          "probability_pct": 56.5
         }
       ],
-      "volume_24h_usd": 194755.84,
-      "volume_total_usd": 201034.88,
-      "liquidity_usd": 404655.82,
+      "volume_24h_usd": 202661.13,
+      "volume_total_usd": 202661.13,
+      "liquidity_usd": 105892.66,
       "end_date": "2026-12-31T01:00:00Z",
-      "url": "https://polymarket.com/event/nba-bos-chi-2026-12-30"
+      "url": "https://polymarket.com/event/nba-bos-chi-2026-12-30-total-230pt5"
     },
     {
       "id": "616912",
@@ -480,71 +580,11 @@
           "probability_pct": 99.85
         }
       ],
-      "volume_24h_usd": 187087.97,
-      "volume_total_usd": 5648652.86,
-      "liquidity_usd": 50550.48,
+      "volume_24h_usd": 187031.84,
+      "volume_total_usd": 5648661.67,
+      "liquidity_usd": 50516.94,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-10-fed-rate-cuts-happen-in-2026"
-    },
-    {
-      "id": "7855038",
-      "question": "Pelicans vs. Pistons",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Pelicans",
-          "probability_pct": 20.5
-        },
-        {
-          "outcome": "Pistons",
-          "probability_pct": 79.5
-        }
-      ],
-      "volume_24h_usd": 178550.26,
-      "volume_total_usd": 179419.77,
-      "liquidity_usd": 301113.43,
-      "end_date": "2026-12-31T00:00:00Z",
-      "url": "https://polymarket.com/event/nba-nop-det-2026-12-30"
-    },
-    {
-      "id": "1117222",
-      "question": "Miguel Díaz-Canel out as leader of Cuba by December 31?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 1.1
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 98.9
-        }
-      ],
-      "volume_24h_usd": 172931.35,
-      "volume_total_usd": 2192597.8,
-      "liquidity_usd": 103276.46,
-      "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-december-31-113-682"
-    },
-    {
-      "id": "7855039",
-      "question": "Wizards vs. Raptors",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Wizards",
-          "probability_pct": 28.5
-        },
-        {
-          "outcome": "Raptors",
-          "probability_pct": 71.5
-        }
-      ],
-      "volume_24h_usd": 163020.77,
-      "volume_total_usd": 209274.38,
-      "liquidity_usd": 322652.12,
-      "end_date": "2026-12-31T00:30:00Z",
-      "url": "https://polymarket.com/event/nba-was-tor-2026-12-30"
     },
     {
       "id": "1144471",
@@ -560,31 +600,71 @@
           "probability_pct": 99.45
         }
       ],
-      "volume_24h_usd": 162941.84,
-      "volume_total_usd": 25194233.82,
-      "liquidity_usd": 142278.27,
+      "volume_24h_usd": 168338.09,
+      "volume_total_usd": 25199709.58,
+      "liquidity_usd": 138456.61,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
     },
     {
-      "id": "8087888",
-      "question": "Cuban regime falls by January 31, 2027?",
+      "id": "7972836",
+      "question": "Miami (FL) vs. Utah: O/U 61.5",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Over",
+          "probability_pct": 52.5
+        },
+        {
+          "outcome": "Under",
+          "probability_pct": 47.5
+        }
+      ],
+      "volume_24h_usd": 165843.36,
+      "volume_total_usd": 178129.2,
+      "liquidity_usd": 96551.39,
+      "end_date": "2026-12-31T00:30:00Z",
+      "url": "https://polymarket.com/event/cfb-mia-utah-2026-12-30-total-61pt5"
+    },
+    {
+      "id": "1117222",
+      "question": "Miguel Díaz-Canel out as leader of Cuba by December 31?",
       "topic": "other",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 4.65
+          "probability_pct": 1.1
         },
         {
           "outcome": "No",
-          "probability_pct": 95.35
+          "probability_pct": 98.9
         }
       ],
-      "volume_24h_usd": 157331.57,
-      "volume_total_usd": 335769.91,
-      "liquidity_usd": 178084.3,
-      "end_date": "2027-02-01T04:59:00Z",
-      "url": "https://polymarket.com/event/cuban-regime-falls-by-january-31-2027"
+      "volume_24h_usd": 163505.51,
+      "volume_total_usd": 2195072.29,
+      "liquidity_usd": 83508.79,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-december-31-113-682"
+    },
+    {
+      "id": "7872512",
+      "question": "Spread: Kentucky (-2.5)",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Kentucky",
+          "probability_pct": 0.05
+        },
+        {
+          "outcome": "Penn State",
+          "probability_pct": 99.95
+        }
+      ],
+      "volume_24h_usd": 150507.79,
+      "volume_total_usd": 150713.53,
+      "liquidity_usd": 67452.24,
+      "end_date": "2026-12-30T20:00:00Z",
+      "url": "https://polymarket.com/event/cfb-pennst-uk-2026-12-30-spread-home-2pt5"
     },
     {
       "id": "560317",
@@ -600,31 +680,11 @@
           "probability_pct": 99.85
         }
       ],
-      "volume_24h_usd": 150165.62,
+      "volume_24h_usd": 149945.62,
       "volume_total_usd": 31403790.27,
-      "liquidity_usd": 268644.41,
+      "liquidity_usd": 265688.26,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/putin-out-before-2027-346"
-    },
-    {
-      "id": "7872512",
-      "question": "Spread: Kentucky (-2.5)",
-      "topic": "sports",
-      "probabilities": [
-        {
-          "outcome": "Kentucky",
-          "probability_pct": 16
-        },
-        {
-          "outcome": "Penn State",
-          "probability_pct": 84
-        }
-      ],
-      "volume_24h_usd": 149180.87,
-      "volume_total_usd": 149386.61,
-      "liquidity_usd": 72856.33,
-      "end_date": "2026-12-30T20:00:00Z",
-      "url": "https://polymarket.com/event/cfb-pennst-uk-2026-12-30-spread-home-2pt5"
     },
     {
       "id": "690683",
@@ -642,69 +702,9 @@
       ],
       "volume_24h_usd": 147099.56,
       "volume_total_usd": 3488274.02,
-      "liquidity_usd": 52906.97,
+      "liquidity_usd": 52223.55,
       "end_date": "2027-01-01T04:59:00Z",
       "url": "https://polymarket.com/event/will-variational-launch-a-token-by-december-31-2026-577-621"
-    },
-    {
-      "id": "1339768",
-      "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "topic": "crypto",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 0.15
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 99.85
-        }
-      ],
-      "volume_24h_usd": 140037.87,
-      "volume_total_usd": 9619965.52,
-      "liquidity_usd": 128899.34,
-      "end_date": "2027-01-01T05:00:00Z",
-      "url": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
-    },
-    {
-      "id": "8094315",
-      "question": "Will Bitcoin reach $50,000 in December?",
-      "topic": "crypto",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 89
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 11
-        }
-      ],
-      "volume_24h_usd": 133033.63,
-      "volume_total_usd": 180552.58,
-      "liquidity_usd": 34406.34,
-      "end_date": "2027-01-01T05:00:00Z",
-      "url": "https://polymarket.com/event/will-bitcoin-reach-50k-in-december-2026-from-december-28"
-    },
-    {
-      "id": "8102655",
-      "question": "US x Cuba effective ceasefire continues through January 15, 2027?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 66.5
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 33.5
-        }
-      ],
-      "volume_24h_usd": 128777.14,
-      "volume_total_usd": 293800.08,
-      "liquidity_usd": 31352.33,
-      "end_date": "2027-01-16T04:59:00Z",
-      "url": "https://polymarket.com/event/us-x-cuba-effective-ceasefire-continues-through-january-15-2027"
     },
     {
       "id": "8024604",
@@ -713,78 +713,58 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 14.5
+          "probability_pct": 5
         },
         {
           "outcome": "No",
-          "probability_pct": 85.5
+          "probability_pct": 95
         }
       ],
-      "volume_24h_usd": 127885.48,
-      "volume_total_usd": 445423.77,
-      "liquidity_usd": 57734.58,
+      "volume_24h_usd": 146484.99,
+      "volume_total_usd": 464633.89,
+      "liquidity_usd": 59210.32,
       "end_date": "2027-01-01T05:00:00Z",
       "url": "https://polymarket.com/event/will-bitcoin-dip-to-47pt5k-in-december-2026-from-december-24"
     },
     {
-      "id": "8102654",
-      "question": "US x Cuba effective ceasefire continues through December 31, 2026?",
+      "id": "7972787",
+      "question": "Spread: Miami (FL) (-1.5)",
+      "topic": "sports",
+      "probabilities": [
+        {
+          "outcome": "Miami (FL)",
+          "probability_pct": 57.5
+        },
+        {
+          "outcome": "Utah",
+          "probability_pct": 42.5
+        }
+      ],
+      "volume_24h_usd": 142499.68,
+      "volume_total_usd": 161309.47,
+      "liquidity_usd": 177405.23,
+      "end_date": "2026-12-31T00:30:00Z",
+      "url": "https://polymarket.com/event/cfb-mia-utah-2026-12-30-spread-away-1pt5"
+    },
+    {
+      "id": "8087888",
+      "question": "Cuban regime falls by January 31, 2027?",
       "topic": "other",
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 91.5
+          "probability_pct": 4.65
         },
         {
           "outcome": "No",
-          "probability_pct": 8.5
+          "probability_pct": 95.35
         }
       ],
-      "volume_24h_usd": 126901.4,
-      "volume_total_usd": 238779.6,
-      "liquidity_usd": 15629.73,
-      "end_date": "2027-01-01T04:59:00Z",
-      "url": "https://polymarket.com/event/us-x-cuba-effective-ceasefire-continues-through-december-31-2026"
-    },
-    {
-      "id": "8102653",
-      "question": "US x Cuba effective ceasefire continues through December 30, 2026?",
-      "topic": "other",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 97.85
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 2.15
-        }
-      ],
-      "volume_24h_usd": 126221.28,
-      "volume_total_usd": 260068,
-      "liquidity_usd": 4804.16,
-      "end_date": "2026-12-31T04:59:00Z",
-      "url": "https://polymarket.com/event/us-x-cuba-effective-ceasefire-continues-through-december-30-2026"
-    },
-    {
-      "id": "7987396",
-      "question": "Will Trump veto the chip export bill?",
-      "topic": "politics",
-      "probabilities": [
-        {
-          "outcome": "Yes",
-          "probability_pct": 6.3
-        },
-        {
-          "outcome": "No",
-          "probability_pct": 93.7
-        }
-      ],
-      "volume_24h_usd": 125737.37,
-      "volume_total_usd": 688864.69,
-      "liquidity_usd": 38704.5,
-      "end_date": "2027-04-01T03:59:00Z",
-      "url": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill"
+      "volume_24h_usd": 139069.12,
+      "volume_total_usd": 335894.91,
+      "liquidity_usd": 194444.17,
+      "end_date": "2027-02-01T04:59:00Z",
+      "url": "https://polymarket.com/event/cuban-regime-falls-by-january-31-2027"
     },
     {
       "id": "7580708",
@@ -793,18 +773,38 @@
       "probabilities": [
         {
           "outcome": "Yes",
-          "probability_pct": 14.3
+          "probability_pct": 40.45
         },
         {
           "outcome": "No",
-          "probability_pct": 85.7
+          "probability_pct": 59.55
         }
       ],
-      "volume_24h_usd": 125532.93,
-      "volume_total_usd": 1201564.58,
-      "liquidity_usd": 54871.26,
+      "volume_24h_usd": 135217.98,
+      "volume_total_usd": 1213567.83,
+      "liquidity_usd": 37818.95,
       "end_date": "2027-01-01T05:00:00Z",
       "url": "https://polymarket.com/event/will-bitcoin-reach-52pt5k-in-december-2026"
+    },
+    {
+      "id": "8102654",
+      "question": "US x Cuba effective ceasefire continues through December 31, 2026?",
+      "topic": "other",
+      "probabilities": [
+        {
+          "outcome": "Yes",
+          "probability_pct": 90.5
+        },
+        {
+          "outcome": "No",
+          "probability_pct": 9.5
+        }
+      ],
+      "volume_24h_usd": 133363.23,
+      "volume_total_usd": 249264.32,
+      "liquidity_usd": 8703.91,
+      "end_date": "2027-01-01T04:59:00Z",
+      "url": "https://polymarket.com/event/us-x-cuba-effective-ceasefire-continues-through-december-31-2026"
     }
   ]
 }
