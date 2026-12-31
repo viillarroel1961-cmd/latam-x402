@@ -1,6 +1,6 @@
 {
   "market": "CRYPTO_DERIVATIVES_LIQUIDITY",
-  "updated_at_utc": "2026-12-31T17:52:57.182Z",
+  "updated_at_utc": "2026-12-31T23:34:08.619Z",
   "sources": [
     "okx.com",
     "api.hyperliquid.xyz",
@@ -9,50 +9,50 @@
   ],
   "methodology": "Live multi-exchange Open Interest, funding & L/S ratio aggregation with OI-weighted leverage liquidation clusters (100x/50x/25x/10x).",
   "market_context": {
-    "tracked_open_interest_usd": 7152747621.06,
-    "tracked_volume_24h_usd": 25979883887.52,
-    "okx_liquidations_24h_usd": 2657615.06,
-    "okx_liquidations_24h_long_usd": 1426945.66,
-    "okx_liquidations_24h_short_usd": 1230669.4,
-    "global_long_ratio": 0.7214,
-    "global_short_ratio": 0.2786,
+    "tracked_open_interest_usd": 7086234082.55,
+    "tracked_volume_24h_usd": 23974035689.59,
+    "okx_liquidations_24h_usd": 2038190.33,
+    "okx_liquidations_24h_long_usd": 1268863.81,
+    "okx_liquidations_24h_short_usd": 769326.52,
+    "global_long_ratio": 0.7395,
+    "global_short_ratio": 0.2605,
     "fear_greed_index": 19,
-    "btc_dominance_pct": 54.49
+    "btc_dominance_pct": 54.44
   },
   "count": 4,
   "assets": [
     {
       "symbol": "BTC",
       "pair": "BTCUSDT",
-      "price_usd": 49101.37,
-      "mark_price_usd": 49100.6,
-      "basis_rate_pct": -0.0016,
+      "price_usd": 49240.93,
+      "mark_price_usd": 49231,
+      "basis_rate_pct": -0.0202,
       "price_change_pct": {
-        "24h": 1.39
+        "24h": -1.2
       },
       "derivatives": {
-        "open_interest_usd": 4586060977.96,
-        "oi_to_volume_ratio": 0.292,
-        "funding_rate_pct": 0.00708,
-        "long_short_ratio": 1.82,
-        "okx_ls_ratio": 1.82,
+        "open_interest_usd": 4528462663.37,
+        "oi_to_volume_ratio": 0.3168,
+        "funding_rate_pct": 0.0038,
+        "long_short_ratio": 2.07,
+        "okx_ls_ratio": 2.07,
         "bybit_ls_ratio": null,
         "binance_top_ls_ratio": null,
         "open_interest_by_exchange_usd": {
           "binance": null,
           "bybit": null,
-          "okx": 1700058149.63,
-          "hyperliquid": 2886002828.33
+          "okx": 1666547141.62,
+          "hyperliquid": 2861915521.75
         },
         "liquidations_okx_24h_usd": {
-          "longs": 72104.01,
-          "shorts": 534963.07
+          "longs": 68834.85,
+          "shorts": 0
         }
       },
       "technicals": {
-        "rsi_4h": 49.56,
-        "rsi_1d": 47.67,
-        "atr14_pct": 4.52,
+        "rsi_4h": 50.36,
+        "rsi_1d": 48.08,
+        "atr14_pct": 4.51,
         "trend": "neutral"
       },
       "liquidity_magnets": {
@@ -61,39 +61,39 @@
           "OKX",
           "Hyperliquid"
         ],
-        "total_above_usd": 1626262758.14,
-        "total_below_usd": 2959798219.82,
-        "above_below_ratio": 0.549,
+        "total_above_usd": 1475069271.46,
+        "total_below_usd": 3053393391.92,
+        "above_below_ratio": 0.483,
         "above": [
           {
             "leverage_tier": "100x",
-            "price": 49656.22,
+            "price": 49797.35,
             "distance_pct": 1.13,
-            "estimated_liq_usd": 390303061.95,
+            "estimated_liq_usd": 354016625.15,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 50211.06,
+            "price": 50353.78,
             "distance_pct": 2.26,
-            "estimated_liq_usd": 552929337.77,
+            "estimated_liq_usd": 501523552.3,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 51320.75,
-            "distance_pct": 4.52,
-            "estimated_liq_usd": 422828317.12,
+            "price": 51461.7,
+            "distance_pct": 4.51,
+            "estimated_liq_usd": 383518010.58,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 54094.98,
-            "distance_pct": 10.17,
-            "estimated_liq_usd": 260202041.3,
+            "price": 54238.88,
+            "distance_pct": 10.15,
+            "estimated_liq_usd": 236011083.43,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -101,33 +101,33 @@
         "below": [
           {
             "leverage_tier": "100x",
-            "price": 48546.52,
+            "price": 48684.51,
             "distance_pct": -1.13,
-            "estimated_liq_usd": 710351572.76,
+            "estimated_liq_usd": 732814414.06,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 47991.68,
-            "distance_pct": -2.26,
-            "estimated_liq_usd": 1006331394.74,
+            "price": 48133.01,
+            "distance_pct": -2.25,
+            "estimated_liq_usd": 1038153753.25,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 46881.99,
-            "distance_pct": -4.52,
-            "estimated_liq_usd": 769547537.15,
+            "price": 47020.16,
+            "distance_pct": -4.51,
+            "estimated_liq_usd": 793882281.9,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 44107.76,
-            "distance_pct": -10.17,
-            "estimated_liq_usd": 473567715.17,
+            "price": 44242.98,
+            "distance_pct": -10.15,
+            "estimated_liq_usd": 488542942.71,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -135,8 +135,8 @@
       },
       "signal": {
         "squeeze_risk": "long_squeeze",
-        "risk_score": 69,
-        "long_squeeze_score": 69,
+        "risk_score": 75,
+        "long_squeeze_score": 75,
         "short_squeeze_score": 30,
         "crowded_side": "longs",
         "nearest_magnet_side": "below",
@@ -148,35 +148,35 @@
     {
       "symbol": "ETH",
       "pair": "ETHUSDT",
-      "price_usd": 1580.5,
-      "mark_price_usd": 1579.7,
-      "basis_rate_pct": -0.0506,
+      "price_usd": 1597.36,
+      "mark_price_usd": 1596.58,
+      "basis_rate_pct": -0.0488,
       "price_change_pct": {
-        "24h": 1.37
+        "24h": 0.8
       },
       "derivatives": {
-        "open_interest_usd": 2050729253.87,
-        "oi_to_volume_ratio": 0.2373,
-        "funding_rate_pct": 0.00086,
-        "long_short_ratio": 2.2,
-        "okx_ls_ratio": 2.2,
+        "open_interest_usd": 2038581089.87,
+        "oi_to_volume_ratio": 0.2499,
+        "funding_rate_pct": 0.00304,
+        "long_short_ratio": 2.61,
+        "okx_ls_ratio": 2.61,
         "bybit_ls_ratio": null,
         "binance_top_ls_ratio": null,
         "open_interest_by_exchange_usd": {
           "binance": null,
           "bybit": null,
-          "okx": 1056577192.18,
-          "hyperliquid": 994152061.69
+          "okx": 1037246902.66,
+          "hyperliquid": 1001334187.21
         },
         "liquidations_okx_24h_usd": {
-          "longs": 249519.25,
-          "shorts": 700.59
+          "longs": 169720.51,
+          "shorts": 0
         }
       },
       "technicals": {
-        "rsi_4h": 50.02,
-        "rsi_1d": 52.13,
-        "atr14_pct": 4.88,
+        "rsi_4h": 53.66,
+        "rsi_1d": 54,
+        "atr14_pct": 4.84,
         "trend": "neutral"
       },
       "liquidity_magnets": {
@@ -185,39 +185,39 @@
           "OKX",
           "Hyperliquid"
         ],
-        "total_above_usd": 640852891.83,
-        "total_below_usd": 1409876362.04,
-        "above_below_ratio": 0.455,
+        "total_above_usd": 564703903.01,
+        "total_below_usd": 1473877186.86,
+        "above_below_ratio": 0.383,
         "above": [
           {
             "leverage_tier": "100x",
-            "price": 1599.78,
-            "distance_pct": 1.22,
-            "estimated_liq_usd": 153804694.04,
+            "price": 1616.69,
+            "distance_pct": 1.21,
+            "estimated_liq_usd": 135528936.72,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 1619.06,
-            "distance_pct": 2.44,
-            "estimated_liq_usd": 217889983.22,
+            "price": 1636.02,
+            "distance_pct": 2.42,
+            "estimated_liq_usd": 191999327.02,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 1657.63,
-            "distance_pct": 4.88,
-            "estimated_liq_usd": 166621751.88,
+            "price": 1674.67,
+            "distance_pct": 4.84,
+            "estimated_liq_usd": 146823014.78,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 1754.04,
-            "distance_pct": 10.98,
-            "estimated_liq_usd": 102536462.69,
+            "price": 1771.31,
+            "distance_pct": 10.89,
+            "estimated_liq_usd": 90352624.48,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -225,33 +225,33 @@
         "below": [
           {
             "leverage_tier": "100x",
-            "price": 1561.22,
-            "distance_pct": -1.22,
-            "estimated_liq_usd": 338370326.89,
+            "price": 1578.03,
+            "distance_pct": -1.21,
+            "estimated_liq_usd": 353730524.85,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 1541.94,
-            "distance_pct": -2.44,
-            "estimated_liq_usd": 479357963.09,
+            "price": 1558.7,
+            "distance_pct": -2.42,
+            "estimated_liq_usd": 501118243.53,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 1503.37,
-            "distance_pct": -4.88,
-            "estimated_liq_usd": 366567854.13,
+            "price": 1520.05,
+            "distance_pct": -4.84,
+            "estimated_liq_usd": 383208068.58,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 1406.96,
-            "distance_pct": -10.98,
-            "estimated_liq_usd": 225580217.93,
+            "price": 1423.41,
+            "distance_pct": -10.89,
+            "estimated_liq_usd": 235820349.9,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -264,7 +264,7 @@
         "short_squeeze_score": 30,
         "crowded_side": "longs",
         "nearest_magnet_side": "below",
-        "nearest_magnet_pct": -1.22,
+        "nearest_magnet_pct": -1.21,
         "agent_hint": "crowded_longs_watch_sweep_below",
         "summary": "Long positioning and/or positive funding dominate across exchanges; elevated risk of downward liquidity sweep."
       }
@@ -272,35 +272,35 @@
     {
       "symbol": "SOL",
       "pair": "SOLUSDT",
-      "price_usd": 59.3,
-      "mark_price_usd": 59.27,
-      "basis_rate_pct": -0.0506,
+      "price_usd": 59.68,
+      "mark_price_usd": 59.662,
+      "basis_rate_pct": -0.0302,
       "price_change_pct": {
-        "24h": 0.47
+        "24h": -0.65
       },
       "derivatives": {
-        "open_interest_usd": 466902483.62,
-        "oi_to_volume_ratio": 0.307,
-        "funding_rate_pct": 0.00423,
-        "long_short_ratio": 3.63,
-        "okx_ls_ratio": 3.63,
+        "open_interest_usd": 470321466.84,
+        "oi_to_volume_ratio": 0.333,
+        "funding_rate_pct": -0.00301,
+        "long_short_ratio": 3.71,
+        "okx_ls_ratio": 3.71,
         "bybit_ls_ratio": null,
         "binance_top_ls_ratio": null,
         "open_interest_by_exchange_usd": {
           "binance": null,
           "bybit": null,
-          "okx": 177740262.02,
-          "hyperliquid": 289162221.6
+          "okx": 175811158.24,
+          "hyperliquid": 294510308.59
         },
         "liquidations_okx_24h_usd": {
-          "longs": 89080.11,
-          "shorts": 11448.14
+          "longs": 23920.47,
+          "shorts": 105070
         }
       },
       "technicals": {
-        "rsi_4h": 46.01,
-        "rsi_1d": 44.31,
-        "atr14_pct": 5.05,
+        "rsi_4h": 48.24,
+        "rsi_1d": 45.22,
+        "atr14_pct": 5.02,
         "trend": "bearish"
       },
       "liquidity_magnets": {
@@ -309,39 +309,39 @@
           "OKX",
           "Hyperliquid"
         ],
-        "total_above_usd": 100842869.03,
-        "total_below_usd": 366059614.59,
-        "above_below_ratio": 0.275,
+        "total_above_usd": 99855937.76,
+        "total_below_usd": 370465529.08,
+        "above_below_ratio": 0.27,
         "above": [
           {
             "leverage_tier": "100x",
-            "price": 60.05,
-            "distance_pct": 1.26,
-            "estimated_liq_usd": 24202288.57,
+            "price": 60.43,
+            "distance_pct": 1.25,
+            "estimated_liq_usd": 23965425.06,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 60.8,
-            "distance_pct": 2.53,
-            "estimated_liq_usd": 34286575.47,
+            "price": 61.18,
+            "distance_pct": 2.51,
+            "estimated_liq_usd": 33951018.84,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 62.29,
-            "distance_pct": 5.05,
-            "estimated_liq_usd": 26219145.95,
+            "price": 62.68,
+            "distance_pct": 5.02,
+            "estimated_liq_usd": 25962543.82,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 66.04,
-            "distance_pct": 11.36,
-            "estimated_liq_usd": 16134859.04,
+            "price": 66.42,
+            "distance_pct": 11.29,
+            "estimated_liq_usd": 15976950.04,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -349,33 +349,33 @@
         "below": [
           {
             "leverage_tier": "100x",
-            "price": 58.55,
-            "distance_pct": -1.26,
-            "estimated_liq_usd": 87854307.5,
+            "price": 58.93,
+            "distance_pct": -1.25,
+            "estimated_liq_usd": 88911726.98,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 57.81,
-            "distance_pct": -2.52,
-            "estimated_liq_usd": 124460268.96,
+            "price": 58.18,
+            "distance_pct": -2.51,
+            "estimated_liq_usd": 125958279.89,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 56.31,
-            "distance_pct": -5.05,
-            "estimated_liq_usd": 95175499.79,
+            "price": 56.68,
+            "distance_pct": -5.02,
+            "estimated_liq_usd": 96321037.56,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 52.56,
-            "distance_pct": -11.36,
-            "estimated_liq_usd": 58569538.33,
+            "price": 52.94,
+            "distance_pct": -11.29,
+            "estimated_liq_usd": 59274484.65,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -388,7 +388,7 @@
         "short_squeeze_score": 30,
         "crowded_side": "longs",
         "nearest_magnet_side": "below",
-        "nearest_magnet_pct": -1.26,
+        "nearest_magnet_pct": -1.25,
         "agent_hint": "crowded_longs_watch_sweep_below",
         "summary": "Long positioning and/or positive funding dominate across exchanges; elevated risk of downward liquidity sweep."
       }
@@ -396,35 +396,35 @@
     {
       "symbol": "BNB",
       "pair": "BNBUSDT",
-      "price_usd": 461,
-      "mark_price_usd": 460.95,
-      "basis_rate_pct": -0.0108,
+      "price_usd": 462.6,
+      "mark_price_usd": 462.45,
+      "basis_rate_pct": -0.0324,
       "price_change_pct": {
-        "24h": 1.12
+        "24h": 0
       },
       "derivatives": {
-        "open_interest_usd": 49054905.61,
-        "oi_to_volume_ratio": 0.4389,
-        "funding_rate_pct": 0.00708,
-        "long_short_ratio": 3.32,
-        "okx_ls_ratio": 3.32,
+        "open_interest_usd": 48868862.47,
+        "oi_to_volume_ratio": 0.4479,
+        "funding_rate_pct": 0.00042,
+        "long_short_ratio": 3.41,
+        "okx_ls_ratio": 3.41,
         "bybit_ls_ratio": null,
         "binance_top_ls_ratio": null,
         "open_interest_by_exchange_usd": {
           "binance": null,
           "bybit": null,
-          "okx": 29753151.69,
-          "hyperliquid": 19301753.92
+          "okx": 29515383.61,
+          "hyperliquid": 19353478.86
         },
         "liquidations_okx_24h_usd": {
-          "longs": 1016242.29,
-          "shorts": 683557.6
+          "longs": 1006387.98,
+          "shorts": 664256.52
         }
       },
       "technicals": {
-        "rsi_4h": 47.93,
-        "rsi_1d": 44.72,
-        "atr14_pct": 3.55,
+        "rsi_4h": 49.32,
+        "rsi_1d": 45.39,
+        "atr14_pct": 3.54,
         "trend": "bearish"
       },
       "liquidity_magnets": {
@@ -433,39 +433,39 @@
           "OKX",
           "Hyperliquid"
         ],
-        "total_above_usd": 11355302.23,
-        "total_below_usd": 37699603.39,
-        "above_below_ratio": 0.301,
+        "total_above_usd": 11081374.71,
+        "total_below_usd": 37787487.76,
+        "above_below_ratio": 0.293,
         "above": [
           {
             "leverage_tier": "100x",
-            "price": 465.1,
+            "price": 466.72,
             "distance_pct": 0.89,
-            "estimated_liq_usd": 2725272.54,
+            "estimated_liq_usd": 2659529.93,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 469.21,
-            "distance_pct": 1.78,
-            "estimated_liq_usd": 3860802.76,
+            "price": 470.79,
+            "distance_pct": 1.77,
+            "estimated_liq_usd": 3767667.4,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 477.37,
-            "distance_pct": 3.55,
-            "estimated_liq_usd": 2952378.58,
+            "price": 478.98,
+            "distance_pct": 3.54,
+            "estimated_liq_usd": 2881157.42,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 497.83,
-            "distance_pct": 7.99,
-            "estimated_liq_usd": 1816848.36,
+            "price": 499.47,
+            "distance_pct": 7.97,
+            "estimated_liq_usd": 1773019.95,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -473,33 +473,33 @@
         "below": [
           {
             "leverage_tier": "100x",
-            "price": 456.9,
-            "distance_pct": -0.89,
-            "estimated_liq_usd": 9047904.81,
+            "price": 458.53,
+            "distance_pct": -0.88,
+            "estimated_liq_usd": 9068997.06,
             "share_of_side_pct": 24,
             "strength": "high"
           },
           {
             "leverage_tier": "50x",
-            "price": 452.84,
+            "price": 454.41,
             "distance_pct": -1.77,
-            "estimated_liq_usd": 12817865.15,
+            "estimated_liq_usd": 12847745.84,
             "share_of_side_pct": 34,
             "strength": "very_high"
           },
           {
             "leverage_tier": "25x",
-            "price": 444.63,
-            "distance_pct": -3.55,
-            "estimated_liq_usd": 9801896.88,
+            "price": 446.22,
+            "distance_pct": -3.54,
+            "estimated_liq_usd": 9824746.82,
             "share_of_side_pct": 26,
             "strength": "high"
           },
           {
             "leverage_tier": "10x",
-            "price": 424.17,
-            "distance_pct": -7.99,
-            "estimated_liq_usd": 6031936.54,
+            "price": 425.78,
+            "distance_pct": -7.96,
+            "estimated_liq_usd": 6045998.04,
             "share_of_side_pct": 16,
             "strength": "medium"
           }
@@ -512,7 +512,7 @@
         "short_squeeze_score": 30,
         "crowded_side": "longs",
         "nearest_magnet_side": "below",
-        "nearest_magnet_pct": -0.89,
+        "nearest_magnet_pct": -0.88,
         "agent_hint": "crowded_longs_watch_sweep_below",
         "summary": "Long positioning and/or positive funding dominate across exchanges; elevated risk of downward liquidity sweep."
       }
