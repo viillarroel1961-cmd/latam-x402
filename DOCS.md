@@ -2,22 +2,20 @@
 
 **Base URL:** `https://latam-x402.vercel.app`  
 **Página de comercio (x402scan / Poncho):** `https://tryponcho.com/m/latam-x402.vercel.app`  
-**Directorio MCP (Glama):** `https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402`  
-**Endpoint MCP remoto (Streamable HTTP):** `https://latam-x402.vercel.app/api/mcp`  
-**Protocolo de cobro:** `x402 v2` (HTTP `402 Payment Required`)  
-**Red y moneda:** Base Mainnet (`eip155:8453`) · **USDC** (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)  
-**Facilitador:** PayAI (`https://facilitator.payai.network`)  
+**Endpoint MCP remoto (Streamable HTTP propio):** `https://latam-x402.vercel.app/api/mcp`  
+**Modos de acceso:** `x402 v2` (Base + Solana USDC vía PayAI) **o** **Prepaid API Key** (`X-API-Key` / `Authorization: Bearer`)  
 **Actualización de datos:** Automática cada **2 horas** (GitHub Actions → `remote-live` sin intervención manual).
 
 ---
 
-## 1. Cómo funciona una consulta pagada (`x402 v2`)
+## 1. Cómo funciona una consulta pagada (`x402 v2` o `X-API-Key` prepagada)
 
-No usa API keys, registro ni suscripciones mensuales. El flujo entre un agente de IA (o cliente) y la API es automático en 3 pasos:
-
-1. El cliente hace `GET https://latam-x402.vercel.app/api/v1/bcv`.
-2. La API responde **`HTTP 402 Payment Required`** con la cabecera `PAYMENT-REQUIRED` (en base64) indicando el monto exacto en USDC, la red (`eip155:8453`) y la wallet receptora (`0x2A4d6c205c9a8fe7E9596d5162ad33C69D6b6f58`).
-3. El cliente firma una autorización EIP-3009 sin gas y repite la petición enviando la cabecera `PAYMENT-SIGNATURE`. PayAI verifica y liquida el USDC on-chain en segundos, y la API devuelve **`HTTP 200 OK`** con el JSON y el comprobante en la cabecera `PAYMENT-RESPONSE`.
+Puedes consumir todos los endpoints `/api/v1/*` y el servidor MCP remoto (`/api/mcp`) de dos formas:
+- **Opción A — `x402 v2` (sin cuenta ni API key):** flujo automático en 3 pasos:
+  1. El cliente hace `GET https://latam-x402.vercel.app/api/v1/bcv`.
+  2. La API responde **`HTTP 402 Payment Required`** con la cabecera `PAYMENT-REQUIRED` (en base64) indicando el monto exacto en USDC, la red (`eip155:8453` Base o `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` Solana) y la wallet receptora.
+  3. El cliente firma la autorización y repite la petición enviando la cabecera `PAYMENT-SIGNATURE`. PayAI verifica y liquida el USDC on-chain en segundos, y la API devuelve **`HTTP 200 OK`** con el JSON y el comprobante en `PAYMENT-RESPONSE`.
+- **Opción B — Prepaid API Key (sin wallet):** envía `X-API-Key: <tu_clave>` (o `Authorization: Bearer <tu_clave>`) en HTTP o en tu cliente MCP para omitir el HTTP 402. Valida cualquier clave gratis en `GET /api/key/status`.
 
 ---
 

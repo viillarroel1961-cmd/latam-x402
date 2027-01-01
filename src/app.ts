@@ -5,6 +5,11 @@ import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { ExactSvmScheme } from "@x402/svm/exact/server";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { declareDiscoveryExtension } from "@x402/extensions/bazaar";
+import {
+  extractApiKey,
+  isPrepaidApiKeyConfigured,
+  validatePrepaidApiKey,
+} from "./api-keys.js";
 import { loadMarketData } from "./data.js";
 import { renderLandingHtml, type LandingCountryPreview } from "./landing.js";
 import { handleMcpJsonRpc, MCP_TOOLS } from "./mcp.js";
@@ -159,10 +164,8 @@ export function createApp() {
   // ruta exacta + query + tx_hash + buyer una vez liquidado el pago con HTTP 2xx)
   app.use("/api/v1/*", createSalesTrackingMiddleware(cfg));
 
-  // Middleware x402 v2 solo para rutas pagas /api/v1/*
-  app.use(
-    "/api/v1/*",
-    paymentMiddleware(
+  // Middleware x402 v2 solo para rutas pagas /api/v1/* (con bypass si hay X-API-Key prepagada válida)
+  const x402PayMiddleware = paymentMiddleware(
       {
         "GET /api/v1/bcv": {
           accepts: buildAccepts(cfg.prices.bcv),
@@ -364,8 +367,31 @@ export function createApp() {
         },
       },
       resourceServer
-    )
-  );
+    );
+
+  app.use("/api/v1/*", async (c, next) => {
+    const rawKey = extractApiKey((name) => c.req.header(name));
+    if (!rawKey) {
+      return x402PayMiddleware(c, next);
+    }
+
+    const check = validatePrepaidApiKey(rawKey);
+    if (!check.valid) {
+      return c.json(
+        {
+          error: check.reason === "expired" ? "Prepaid API key expired" : "Invalid prepaid API key",
+          reason: check.reason,
+          hint: "Send a valid X-API-Key (or Authorization: Bearer <key>), check /api/key/status, or omit the header to pay per call via x402 USDC (Base/Solana).",
+        },
+        401
+      );
+    }
+
+    await next();
+    c.header("X-Auth-Mode", "prepaid-api-key");
+    c.header("X-Api-Key-Label", check.label || "prepaid_client");
+    c.header("X-Api-Key-Tier", check.tier || "prepaid");
+  });
 
   // -------------------------------------------------------------------------
   // Rutas gratuitas (descubrimiento, landing HTML y muestras reales para humanos y agentes)
@@ -394,10 +420,11 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     return c.json({
       name: "latam-x402",
-      version: "1.5.1",
+      version: "1.6.0",
       description:
-        "LatAm FX Evidence & Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, and Polymarket) monetized via x402 USDC on Base & Solana.",
+        "LatAm FX Evidence & Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, and Polymarket) monetized via x402 USDC on Base & Solana or Prepaid API Keys.",
       protocol: "x402-v2",
+      auth_modes: ["x402-v2", "prepaid-api-key"],
       network: cfg.network,
       networks: cfg.solanaPayTo ? [cfg.network, cfg.solanaNetwork] : [cfg.network],
       facilitator: cfg.facilitatorUrl,
@@ -408,6 +435,7 @@ export function createApp() {
       llms: `${origin}/llms.txt`,
       mcp: `${origin}/api/mcp`,
       health: `${origin}/api/health`,
+      key_status: `${origin}/api/key/status`,
       free_demos: {
         latam_fx_sample: `${origin}/api/demo/latam-fx`,
         bcv_sample: `${origin}/api/demo/bcv`,
@@ -519,7 +547,7 @@ export function createApp() {
     return c.json({
       status: "ok",
       service: "latam-x402",
-      version: "1.5.1",
+      version: "1.6.0",
       now_utc: new Date(nowMs).toISOString(),
       x402: {
         network: cfg.network,
@@ -527,6 +555,7 @@ export function createApp() {
         facilitator: cfg.facilitatorUrl,
         wallet_configured: cfg.payTo !== "0x000000000000000000000000000000000000dEaD",
         solana_wallet_configured: Boolean(cfg.solanaPayTo),
+        prepaid_api_keys_configured: isPrepaidApiKeyConfigured(),
         sales_hook: isSalesHookConfigured(),
         interactions_hook: isInteractionsHookConfigured(),
       },
@@ -600,15 +629,63 @@ export function createApp() {
     return c.body(faviconSvg);
   });
 
+  // Endpoint gratuito para verificar estado de una Prepaid API Key (sin consumir cuota)
+  app.get("/api/key/status", (c) => {
+    c.header("Cache-Control", "no-store");
+    const rawKey = extractApiKey((name) => c.req.header(name));
+    if (!rawKey) {
+      return c.json(
+        {
+          valid: false,
+          reason: "missing",
+          hint: "Pass your key in the X-API-Key header (or Authorization: Bearer <key>). Request a prepaid/trial key at viillarroel1961@gmail.com.",
+        },
+        400
+      );
+    }
+    const check = validatePrepaidApiKey(rawKey);
+    if (!check.valid) {
+      return c.json(
+        {
+          valid: false,
+          reason: check.reason,
+          ...(check.expires_at ? { expires_at: check.expires_at } : {}),
+        },
+        401
+      );
+    }
+    return c.json({
+      valid: true,
+      auth_mode: "prepaid-api-key",
+      label: check.label,
+      tier: check.tier,
+      expires_at: check.expires_at,
+      mcp_ready: true,
+      endpoints: [
+        "/api/v1/latam-fx",
+        "/api/v1/latam-fx/anomalies",
+        "/api/v1/bcv",
+        "/api/v1/bvc",
+        "/api/v1/bvc/{ticker}",
+        "/api/v1/crypto",
+        "/api/v1/crypto/signals",
+        "/api/v1/liquidity",
+        "/api/v1/predictions",
+        "/api/v1/ecosystem",
+      ],
+    });
+  });
+
   // Remote Streamable HTTP MCP endpoint (JSON-RPC 2.0)
   app.get("/api/mcp", (c) => {
     const origin = new URL(c.req.url).origin;
     c.header("Cache-Control", "public, s-maxage=300");
     return c.json({
       name: "latam-x402-mcp",
-      version: "1.5.1",
+      version: "1.6.0",
       transport: "streamable-http",
       endpoint: `${origin}/api/mcp`,
+      auth_modes: ["free-tools", "prepaid-api-key (X-API-Key)", "x402-v2 (PAYMENT-SIGNATURE)"],
       toolsCount: MCP_TOOLS.length,
       docs: `${origin}/api/docs`,
     });
@@ -622,6 +699,7 @@ export function createApp() {
       const body = await c.req.json();
       const paymentSig =
         c.req.header("payment-signature") || c.req.header("x-payment") || undefined;
+      const apiKey = extractApiKey((name) => c.req.header(name)) || undefined;
       const country = c.req.header("x-vercel-ip-country") || "";
       const userAgent = c.req.header("user-agent") || "";
 
@@ -632,13 +710,14 @@ export function createApp() {
               const res = await handleMcpJsonRpc(item, {
                 apiBaseUrl: origin,
                 paymentSignatureHeader: paymentSig,
-                userAgent: "latam-x402-internal-mcp/1.5.1",
+                apiKey,
+                userAgent: "latam-x402-internal-mcp/1.6.0",
               });
               await trackMcpRpcInteraction({
                 method: String(item?.method || ""),
                 toolName: String(item?.params?.name || ""),
                 result: res,
-                hadPaymentHeader: Boolean(paymentSig),
+                hadPaymentHeader: Boolean(paymentSig || apiKey),
                 latencyMs: Date.now() - startedAt,
                 country,
                 userAgent,
@@ -653,13 +732,14 @@ export function createApp() {
       const res = await handleMcpJsonRpc(body, {
         apiBaseUrl: origin,
         paymentSignatureHeader: paymentSig,
-        userAgent: "latam-x402-internal-mcp/1.5.1",
+        apiKey,
+        userAgent: "latam-x402-internal-mcp/1.6.0",
       });
       await trackMcpRpcInteraction({
         method: String(body?.method || ""),
         toolName: String(body?.params?.name || ""),
         result: res,
-        hadPaymentHeader: Boolean(paymentSig),
+        hadPaymentHeader: Boolean(paymentSig || apiKey),
         latencyMs: Date.now() - startedAt,
         country,
         userAgent,

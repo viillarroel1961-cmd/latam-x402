@@ -142,7 +142,7 @@ export function buildWellKnownArd(baseUrl: string, cfg: X402RuntimeConfig) {
   return {
     schema_version: "1.0",
     name: "latam-x402",
-    version: "1.5.1",
+    version: "1.6.0",
     description: x402.description,
     homepage: baseUrl,
     documentation: {
@@ -150,15 +150,23 @@ export function buildWellKnownArd(baseUrl: string, cfg: X402RuntimeConfig) {
       llms_txt: `${baseUrl}/llms.txt`,
       x402_manifest: `${baseUrl}/.well-known/x402.json`,
       health: `${baseUrl}/api/health`,
+      key_status: `${baseUrl}/api/key/status`,
+      examples: "https://github.com/viillarroel1961-cmd/latam-x402/tree/main/examples",
     },
     mcp: {
       transport: "streamable-http",
       endpoint: `${baseUrl}/api/mcp`,
       free_tools: ["get_api_health", "get_latam_fx_sample", "get_bcv_sample"],
-      glama: "https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402",
+      auth_headers: ["X-API-Key", "PAYMENT-SIGNATURE"],
     },
     payment: {
       protocol: "x402-v2",
+      alternative_auth: {
+        type: "prepaid_api_key",
+        headers: ["X-API-Key", "Authorization: Bearer <key>"],
+        status_endpoint: `${baseUrl}/api/key/status`,
+        request_email: "viillarroel1961@gmail.com",
+      },
       facilitator: cfg.facilitatorUrl,
       asset: "USDC",
       networks: x402.networks,
@@ -190,18 +198,19 @@ export function buildLlmsTxt(baseUrl: string, cfg: X402RuntimeConfig) {
     : cfg.payTo;
   return `# latam-x402
 
-> LatAm FX Evidence & Global Market Data API monetized via x402 v2 micropayments (USDC on ${netLabel} via ${cfg.facilitatorUrl}). No API keys or accounts required.
+> LatAm FX Evidence & Global Market Data API monetized via x402 v2 micropayments (USDC on ${netLabel} via ${cfg.facilitatorUrl}) OR Prepaid API Key (\`X-API-Key\` / \`Authorization: Bearer\`) for clients without an x402 wallet.
 
 ## Discovery & Free Live Samples (No Wallet Required)
 - Interactive Landing / JSON overview: ${baseUrl}/ (add ?format=json for raw JSON)
 - Health & freshness: ${baseUrl}/api/health
 - Free live sample (LatAm FX VE & AR): ${baseUrl}/api/demo/latam-fx
 - Free live sample (Venezuela BCV latest): ${baseUrl}/api/demo/bcv
+- Verify a Prepaid API Key (free): ${baseUrl}/api/key/status
 - OpenAPI 3.1: ${baseUrl}/openapi.json
 - x402 manifest: ${baseUrl}/.well-known/x402.json
 - Agent Resource Directory: ${baseUrl}/.well-known/ard.json
-- Remote MCP (Streamable HTTP, 13 tools, 3 free): ${baseUrl}/api/mcp
-- Glama MCP Directory: https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402
+- Remote MCP (Streamable HTTP, 13 tools, 3 free, supports X-API-Key & x402): ${baseUrl}/api/mcp
+- Runnable Node.js examples (treasury, remittance, research): https://github.com/viillarroel1961-cmd/latam-x402/tree/main/examples
 
 ## Paid Endpoints (x402 v2, USDC, ${payToLabel})
 - GET ${baseUrl}/api/v1/latam-fx (${cfg.prices.latamFx} USDC): Official FX vs parallel/MEP/CCL vs Binance USDT P2P/Spot spreads, evidence & 30d history for VE, AR, CO, BR, MX, CL, PE, BO (?country=AR).
@@ -223,9 +232,9 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
     openapi: "3.1.0",
     info: {
       title: "latam-x402 — LatAm FX Evidence & Market Data API",
-      version: "1.5.1",
+      version: "1.6.0",
       description:
-        "Pay-per-call x402 API (USDC on Base & Solana via PayAI facilitator) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, and Polymarket predictions.",
+        "Pay-per-call x402 API (USDC on Base & Solana via PayAI facilitator) + Prepaid API Key support (X-API-Key) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, and Polymarket predictions.",
       contact: {
         name: "latam-x402",
         email: "viillarroel1961@gmail.com",
@@ -544,8 +553,36 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
                 "Single JSON combining BCV FX, 8-country LatAm spreads, BVC movers in USD, Crypto & signals, Polymarket & ratios",
               content: { "application/json": { schema: jsonObjectSchema } },
             },
-            "402": { description: "Payment Required (x402 Base USDC)" },
+            "402": { description: "Payment Required (x402 Base/Solana USDC) unless authenticated with X-API-Key" },
           },
+        },
+      },
+      "/api/key/status": {
+        get: {
+          summary: "Verify a Prepaid API Key without consuming quota (free)",
+          responses: {
+            "200": {
+              description: "Valid prepaid API key metadata (label, tier, expires_at, available endpoints)",
+              content: { "application/json": { schema: jsonObjectSchema } },
+            },
+            "400": { description: "Missing X-API-Key / Authorization Bearer header" },
+            "401": { description: "Invalid or expired prepaid API key" },
+          },
+        },
+      },
+    },
+    components: {
+      securitySchemes: {
+        ApiKeyAuth: {
+          type: "apiKey",
+          in: "header",
+          name: "X-API-Key",
+          description: "Optional prepaid API key to bypass HTTP 402 x402 micropayments on /api/v1/* and /api/mcp",
+        },
+        BearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          description: "Optional prepaid API key passed as Authorization: Bearer <key>",
         },
       },
     },

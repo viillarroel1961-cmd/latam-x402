@@ -69,6 +69,9 @@ export function renderLandingHtml(opts: {
       mcpServers: {
         "latam-x402": {
           url: `${origin}/api/mcp`,
+          headers: {
+            "X-API-Key": "OPTIONAL_PREPAID_API_KEY",
+          },
         },
       },
     },
@@ -142,8 +145,8 @@ export function renderLandingHtml(opts: {
   <div class="wrap">
     <header>
       <div>
-        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.5.1</span></h1>
-        <p class="sub">Machine-readable <strong>LatAm FX Evidence</strong> (official vs. parallel vs. Binance USDT P2P spreads &amp; anomalies), <strong>Bolsa de Caracas</strong> in USD, and multi-exchange <strong>Crypto Liquidity</strong> — paid natively per call via <strong>x402 v2</strong> (${cfg.solanaPayTo ? "Base &amp; Solana USDC" : "Base USDC"}) or remote <strong>MCP</strong>. Zero API keys, zero sign-up.</p>
+        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.6.0</span></h1>
+        <p class="sub">Machine-readable <strong>LatAm FX Evidence</strong> (official vs. parallel vs. Binance USDT P2P spreads &amp; anomalies), <strong>Bolsa de Caracas</strong> in USD, and multi-exchange <strong>Crypto Liquidity</strong> — accessible via <strong>x402 v2</strong> (${cfg.solanaPayTo ? "Base &amp; Solana USDC" : "Base USDC"}), <strong>Prepaid API Key</strong> (<code>X-API-Key</code>), or self-hosted <strong>Remote MCP</strong>.</p>
         <div class="badges">
           <span class="badge ok">● Live on ${cfg.solanaPayTo ? "Base + Solana Mainnet" : `Base Mainnet (${escapeHtml(cfg.network)})`}</span>
           <span class="badge">x402 v2 · PayAI</span>
@@ -194,20 +197,23 @@ export function renderLandingHtml(opts: {
 
     <div class="grid">
       <section class="card" style="margin-bottom:0">
-        <h2>Connect via Remote MCP (Claude, Cursor, Glama)</h2>
-        <p class="muted" style="margin-top:0;font-size:13px">Includes <strong>3 free tools</strong> (<code>get_api_health</code>, <code>get_latam_fx_sample</code>, <code>get_bcv_sample</code>) plus 10 x402-paid tools.</p>
+        <h2>Connect via Remote MCP (Claude, Cursor, Windsurf)</h2>
+        <p class="muted" style="margin-top:0;font-size:13px">Hosted directly at <code>/api/mcp</code> — includes <strong>3 free tools</strong> (<code>get_api_health</code>, <code>get_latam_fx_sample</code>, <code>get_bcv_sample</code>) plus 10 paid tools (unlockable with <code>X-API-Key</code> or x402).</p>
         <button class="btn" onclick="copyText('mcp-code','mcp-msg')">Copy MCP Config</button><span id="mcp-msg" class="copy-msg"></span>
         <pre id="mcp-code">${escapeHtml(mcpSnippet)}</pre>
       </section>
 
       <section class="card" style="margin-bottom:0">
-        <h2>Pay-Per-Call with x402 v2 (Base USDC)</h2>
-        <p class="muted" style="margin-top:0;font-size:13px">Call any <code>/api/v1/*</code> route with an x402 client (<code>@x402/fetch</code>, <code>@x402/core</code>, Poncho, PayAI). Facilitator: <code>${escapeHtml(cfg.facilitatorUrl)}</code>.</p>
+        <h2>Pay-Per-Call (x402) or Prepaid API Key</h2>
+        <p class="muted" style="margin-top:0;font-size:13px">Pay per call with x402 (<code>@x402/fetch</code>, Poncho, PayAI) or bypass HTTP 402 with a prepaid <code>X-API-Key</code> header.</p>
         <button class="btn" onclick="copyText('curl-code','curl-msg')">Copy cURL</button><span id="curl-msg" class="copy-msg"></span>
         <pre id="curl-code"># 1. Free real sample (VE &amp; AR)
 curl -s ${escapeHtml(origin)}/api/demo/latam-fx
 
-# 2. Paid endpoint (returns HTTP 402 + PAYMENT-REQUIRED)
+# 2. Paid endpoint via Prepaid API Key (no wallet needed)
+curl -s -H "X-API-Key: YOUR_KEY" ${escapeHtml(origin)}/api/v1/latam-fx/anomalies
+
+# 3. Paid endpoint via x402 (returns HTTP 402 + PAYMENT-REQUIRED)
 curl -i ${escapeHtml(origin)}/api/v1/latam-fx/anomalies</pre>
       </section>
     </div>
@@ -229,10 +235,11 @@ curl -i ${escapeHtml(origin)}/api/v1/latam-fx/anomalies</pre>
     </section>
 
     <section class="card" style="margin-top:20px">
-      <h2>Need an API Key or Prepaid Plan (No x402 Wallet)?</h2>
-      <p class="muted" style="margin-top:0;font-size:13.5px">Building a treasury bot, remittance app, or LatAm research pipeline without an x402 wallet yet? Request a <strong>prepaid monthly key or custom LatAm FX feed</strong> (payable in USDC/USDT on Base, Solana, or TRC20).</p>
+      <h2>Prepaid API Key &amp; Runnable Examples (No x402 Wallet Needed)</h2>
+      <p class="muted" style="margin-top:0;font-size:13.5px">Building a treasury bot, remittance app, or LatAm research pipeline without an x402 wallet yet? Use a <strong>Prepaid API Key</strong> via <code>X-API-Key</code> (works on all HTTP routes and Remote MCP, payable in USDC/USDT on Base, Solana, or TRC20; trial keys available for evaluation). Check any key free at <code>GET /api/key/status</code>.</p>
       <div class="demo-bar">
-        <a class="btn primary" href="mailto:viillarroel1961@gmail.com?subject=latam-x402%20Prepaid%20API%20Key%20Request">Request API Key / Bulk Access</a>
+        <a class="btn primary" href="mailto:viillarroel1961@gmail.com?subject=latam-x402%20Prepaid%20API%20Key%20Request">Request Trial / Prepaid API Key</a>
+        <a class="btn" href="https://github.com/viillarroel1961-cmd/latam-x402/tree/main/examples" target="_blank" rel="noreferrer">Runnable Examples (Treasury / Remittance / Research)</a>
         <a class="btn" href="/.well-known/ard.json">Agent Directory (ard.json)</a>
       </div>
     </section>
@@ -240,7 +247,7 @@ curl -i ${escapeHtml(origin)}/api/v1/latam-fx/anomalies</pre>
     <footer>
       <div>Base: <span class="mono">${escapeHtml(cfg.payTo)}</span>${cfg.solanaPayTo ? ` · Solana: <span class="mono">${escapeHtml(cfg.solanaPayTo)}</span>` : ""}</div>
       <div>
-        <a href="https://glama.ai/mcp/servers/viillarroel1961-cmd/latam-x402" target="_blank" rel="noreferrer">Glama MCP</a> ·
+        <a href="/api/mcp">Remote MCP</a> ·
         <a href="https://tryponcho.com/m/latam-x402.vercel.app" target="_blank" rel="noreferrer">Poncho / x402scan</a> ·
         <a href="https://github.com/viillarroel1961-cmd/latam-x402" target="_blank" rel="noreferrer">GitHub</a>
       </div>

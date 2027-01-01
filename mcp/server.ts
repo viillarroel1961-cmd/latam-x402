@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
  * STDIO Model Context Protocol (MCP) server for latam-x402.
- * Compatible with Claude Desktop, Cursor, Cline, Glama, and Smithery.
+ * Compatible with Claude Desktop, Cursor, Cline, Windsurf, and Smithery.
  *
  * Environment variables:
- *   LATAM_X402_URL   (optional, default https://latam-x402.vercel.app)
- *   EVM_PRIVATE_KEY  (optional 0x... key funded with Base USDC to auto-pay x402 calls)
+ *   LATAM_X402_URL      (optional, default https://latam-x402.vercel.app)
+ *   LATAM_X402_API_KEY  (optional prepaid API key to unlock all paid tools without a wallet)
+ *   EVM_PRIVATE_KEY     (optional 0x... key funded with Base USDC to auto-pay x402 calls)
  */
 import readline from "node:readline";
 import { handleMcpJsonRpc } from "../src/mcp.js";

@@ -1,6 +1,6 @@
 {
   "name": "latam-x402",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "LatAm FX Evidence & Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Crypto Liquidity & Signals, Polymarket) monetized via x402 USDC on Base & Solana via PayAI",
   "license": "MIT",
   "type": "module",

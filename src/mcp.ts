@@ -343,6 +343,7 @@ export interface McpExecutionOptions {
   apiBaseUrl?: string;
   buyerPrivateKey?: string;
   paymentSignatureHeader?: string;
+  apiKey?: string;
   userAgent?: string;
 }
 
@@ -361,11 +362,15 @@ export async function callLatamX402Tool(
   }
 
   try {
-    const ua = opts.userAgent || "latam-x402-mcp-stdio/1.5.1";
+    const ua = opts.userAgent || "latam-x402-mcp-stdio/1.6.0";
     const initialHeaders: Record<string, string> = {
       Accept: "application/json",
       "User-Agent": ua,
     };
+    const resolvedApiKey = (opts.apiKey || process.env.LATAM_X402_API_KEY || "").trim();
+    if (resolvedApiKey) {
+      initialHeaders["X-API-Key"] = resolvedApiKey;
+    }
     if (opts.paymentSignatureHeader) {
       initialHeaders["PAYMENT-SIGNATURE"] = opts.paymentSignatureHeader;
     }
@@ -397,7 +402,7 @@ export async function callLatamX402Tool(
                 {
                   status: 402,
                   message:
-                    "This endpoint requires an x402 v2 Base/Solana USDC micropayment. Configure EVM_PRIVATE_KEY in your MCP client environment (or call the HTTP endpoint directly with an x402-enabled wallet).",
+                    "This endpoint requires either a prepaid API key (set X-API-Key header or LATAM_X402_API_KEY env var) OR an x402 v2 Base/Solana USDC micropayment (set EVM_PRIVATE_KEY in your MCP client or call the HTTP endpoint with an x402 wallet).",
                   endpoint: url,
                   paymentRequired: decodedPr,
                 },
@@ -488,7 +493,7 @@ export async function handleMcpJsonRpc(
         },
         serverInfo: {
           name: "latam-x402-mcp",
-          version: "1.5.1",
+          version: "1.6.0",
         },
       },
     };

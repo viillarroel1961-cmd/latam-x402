@@ -157,6 +157,7 @@ export function isKnownUnpaidProbe(
 const runtimeStats = {
   started_at_utc: new Date().toISOString(),
   sales_200: 0,
+  api_key_calls: 0,
   challenges_402: 0,
   payment_failed: 0,
   mcp_calls: 0,
@@ -633,6 +634,42 @@ export function createSalesTrackingMiddleware(cfg: X402RuntimeConfig): Middlewar
     }
 
     if (status < 200 || status >= 300) {
+      return;
+    }
+
+    // 2) Consumo autorizado vía API key prepagada (bypass x402)
+    const authMode = c.res.headers.get("x-auth-mode");
+    if (authMode === "prepaid-api-key") {
+      const keyLabel = c.res.headers.get("x-api-key-label") || "prepaid_client";
+      const keyTier = c.res.headers.get("x-api-key-tier") || "prepaid";
+      runtimeStats.api_key_calls += 1;
+      runtimeStats.sales_200 += 1;
+      bumpEndpointStat(endpoint, "sales");
+
+      const sale: SaleEvent = {
+        timestamp_utc: now.toISOString(),
+        timestamp_vet: formatVetTimestamp(now),
+        endpoint,
+        query: url.search || "",
+        price_usd: priceUsd,
+        amount_usdc: parseUsdPrice(priceUsd),
+        network: "prepaid_api_key",
+        tx_hash: `key:${keyTier}`,
+        buyer: keyLabel,
+        status,
+        latency_ms: latencyMs,
+        country,
+        user_agent: userAgent,
+      };
+
+      try {
+        await dispatchSaleEvent(sale);
+      } catch (err) {
+        console.error(
+          "sales-hook api-key dispatch error:",
+          err instanceof Error ? err.message : String(err)
+        );
+      }
       return;
     }
 

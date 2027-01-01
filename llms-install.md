@@ -1,16 +1,28 @@
 # Installing latam-x402 MCP Server
 
-Connect AI agents (Claude Desktop, Cursor, Cline, Windsurf, LangChain) to **latam-x402** for unified LatAm FX & P2P spreads, Caracas Stock Exchange (BVC) in VES/USD, Crypto spot & pre-computed technical signals (RSI/EMA/ATR), NYSE/LatAm ADRs, DeFi stablecoin yields, and Polymarket prediction markets.
+Connect AI agents (Claude Desktop, Cursor, Cline, Windsurf, LangChain) to **latam-x402** for 8-country LatAm FX & Binance USDT P2P spreads + anomaly radar, Venezuela BCV FX, Caracas Stock Exchange (BVC) in VES/USD, Multi-exchange Crypto Liquidity & technical signals (RSI/EMA/ATR), and Polymarket prediction markets.
 
-## Option 1: Remote Streamable HTTP MCP (Zero Install)
+## Option 1: Remote Streamable HTTP MCP (Zero Install — Recommended)
 
-Point any Streamable HTTP MCP client to:
+Point any Streamable HTTP MCP client directly to our self-hosted endpoint:
 
-```text
-https://latam-x402.vercel.app/api/mcp
+```json
+{
+  "mcpServers": {
+    "latam-x402": {
+      "url": "https://latam-x402.vercel.app/api/mcp",
+      "headers": {
+        "X-API-Key": "OPTIONAL_PREPAID_API_KEY"
+      }
+    }
+  }
+}
 ```
 
-## Option 2: Local STDIO MCP (Auto-pays x402 Base USDC micropayments)
+- **3 free tools work out of the box** (no key or wallet): `get_api_health`, `get_latam_fx_sample`, `get_bcv_sample`.
+- **10 paid tools** unlock immediately when you pass a prepaid `X-API-Key` header (no wallet needed) or `PAYMENT-SIGNATURE` via x402 v2.
+
+## Option 2: Local STDIO MCP (Prepaid API Key or Auto-pay x402 Base USDC)
 
 1. Clone and install:
 ```bash
@@ -29,12 +41,13 @@ npm install
       "args": ["tsx", "/ABSOLUTE/PATH/TO/latam-x402/mcp/server.ts"],
       "env": {
         "LATAM_X402_URL": "https://latam-x402.vercel.app",
-        "EVM_PRIVATE_KEY": "0xYOUR_OPTIONAL_BASE_USDC_AGENT_WALLET_PRIVATE_KEY"
+        "LATAM_X402_API_KEY": "OPTIONAL_PREPAID_API_KEY",
+        "EVM_PRIVATE_KEY": "0xOPTIONAL_BASE_USDC_AGENT_WALLET_PRIVATE_KEY"
       }
     }
   }
 }
 ```
 
-- `get_api_health` works for free without a wallet.
-- Paid tools (`$0.002`–`$0.01` USDC on Base Mainnet via PayAI) automatically sign gasless EIP-3009 x402 payments when `EVM_PRIVATE_KEY` is provided.
+- If `LATAM_X402_API_KEY` is set, paid tools authenticate via `X-API-Key` without on-chain signing.
+- Otherwise, when `EVM_PRIVATE_KEY` is set, paid tools (`$0.005`–`$0.015` USDC via PayAI) automatically sign gasless EIP-3009 x402 payments.
