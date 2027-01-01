@@ -362,7 +362,7 @@ export async function callLatamX402Tool(
   }
 
   try {
-    const ua = opts.userAgent || "latam-x402-mcp-stdio/1.6.0";
+    const ua = opts.userAgent || "latam-x402-mcp-stdio/1.7.0";
     const initialHeaders: Record<string, string> = {
       Accept: "application/json",
       "User-Agent": ua,
@@ -493,7 +493,7 @@ export async function handleMcpJsonRpc(
         },
         serverInfo: {
           name: "latam-x402-mcp",
-          version: "1.6.0",
+          version: "1.7.0",
         },
       },
     };

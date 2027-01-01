@@ -142,7 +142,7 @@ export function buildWellKnownArd(baseUrl: string, cfg: X402RuntimeConfig) {
   return {
     schema_version: "1.0",
     name: "latam-x402",
-    version: "1.6.0",
+    version: "1.7.0",
     description: x402.description,
     homepage: baseUrl,
     documentation: {
@@ -232,7 +232,7 @@ export function buildOpenApiSpec(baseUrl: string, cfg: X402RuntimeConfig) {
     openapi: "3.1.0",
     info: {
       title: "latam-x402 — LatAm FX Evidence & Market Data API",
-      version: "1.6.0",
+      version: "1.7.0",
       description:
         "Pay-per-call x402 API (USDC on Base & Solana via PayAI facilitator) + Prepaid API Key support (X-API-Key) with free live samples (/api/demo/*) unifying 8-country LatAm FX/P2P spreads & anomaly radar, Venezuela BCV & Bolsa de Valores de Caracas (BVC) in USD, Multi-exchange Crypto Liquidity & Signals, and Polymarket predictions.",
       contact: {

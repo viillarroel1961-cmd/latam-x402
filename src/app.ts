@@ -11,8 +11,20 @@ import {
   validatePrepaidApiKey,
 } from "./api-keys.js";
 import { loadMarketData } from "./data.js";
-import { renderLandingHtml, type LandingCountryPreview } from "./landing.js";
+import {
+  renderLandingHtml,
+  type LandingBvcPreview,
+  type LandingCountryPreview,
+  type LandingLiquidityPreview,
+} from "./landing.js";
 import { handleMcpJsonRpc, MCP_TOOLS } from "./mcp.js";
+import {
+  applySecurityHeaders,
+  checkFailedAuthRateLimit,
+  generateCspNonce,
+  getClientIp,
+  recordFailedAuthAttempt,
+} from "./security.js";
 import {
   buildLlmsTxt,
   buildOpenApiSpec,
@@ -102,7 +114,38 @@ export function createApp() {
   const app = new Hono();
   const cfg = getRuntimeConfig();
 
-  app.use("*", cors());
+  app.use(
+    "*",
+    cors({
+      origin: "*",
+      allowMethods: ["GET", "POST", "OPTIONS"],
+      allowHeaders: [
+        "Content-Type",
+        "Accept",
+        "Authorization",
+        "X-API-Key",
+        "PAYMENT-SIGNATURE",
+        "X-PAYMENT",
+      ],
+      exposeHeaders: [
+        "PAYMENT-REQUIRED",
+        "PAYMENT-RESPONSE",
+        "X-PAYMENT-RESPONSE",
+        "X-Auth-Mode",
+        "X-Api-Key-Label",
+        "X-Api-Key-Tier",
+      ],
+    })
+  );
+
+  // Global security headers for every response (HTML landing overrides CSP with per-request nonce)
+  app.use("*", async (c, next) => {
+    await next();
+    const ct = c.res.headers.get("content-type") || "";
+    if (!ct.includes("text/html")) {
+      applySecurityHeaders(c, { isHtml: false });
+    }
+  });
 
   const facilitatorClient = new HTTPFacilitatorClient({
     url: cfg.facilitatorUrl,
@@ -375,8 +418,25 @@ export function createApp() {
       return x402PayMiddleware(c, next);
     }
 
+    const clientIp = getClientIp((name) => c.req.header(name));
+    const rlBefore = checkFailedAuthRateLimit(clientIp);
+    if (rlBefore.blocked) {
+      c.header("Retry-After", String(rlBefore.retryAfterSec));
+      return c.json(
+        {
+          error: "Too many invalid API key attempts",
+          retry_after_seconds: rlBefore.retryAfterSec,
+        },
+        429
+      );
+    }
+
     const check = validatePrepaidApiKey(rawKey);
     if (!check.valid) {
+      const rlAfter = recordFailedAuthAttempt(clientIp);
+      if (rlAfter.blocked) {
+        c.header("Retry-After", String(rlAfter.retryAfterSec));
+      }
       return c.json(
         {
           error: check.reason === "expired" ? "Prepaid API key expired" : "Invalid prepaid API key",
@@ -400,19 +460,81 @@ export function createApp() {
     const origin = new URL(c.req.url).origin;
     const accept = c.req.header("accept") || "";
     const forceJson = c.req.query("format") === "json";
+    c.header("Vary", "Accept");
 
     if (!forceJson && accept.includes("text/html")) {
-      const { data: fx } = await loadMarketData<{
-        updated_at_utc?: string;
-        countries?: LandingCountryPreview[];
-      }>("latam-fx.json");
-      c.header("Cache-Control", "public, s-maxage=120, stale-while-revalidate=300");
+      const [{ data: fx }, { data: bvc }, { data: liq }] = await Promise.all([
+        loadMarketData<{
+          updated_at_utc?: string;
+          countries?: LandingCountryPreview[];
+        }>("latam-fx.json"),
+        loadMarketData<{
+          coverage?: { catalog_total?: number; live_quotes?: number };
+          fx_reference?: { usd_bcv?: number | null; usdt_p2p_mid?: number | null };
+          market_summary?: { turnover_usd_bcv?: number | null };
+          stocks?: Array<{
+            ticker: string;
+            name: string;
+            price_ves: number | null;
+            price_usd_bcv: number | null;
+            price_usd_p2p: number | null;
+            change_pct: number | null;
+            turnover_usd_bcv?: number | null;
+          }>;
+        }>("bvc.json"),
+        loadMarketData<{
+          market_context?: {
+            tracked_open_interest_usd?: number | null;
+            tracked_volume_24h_usd?: number | null;
+            fear_greed_index?: number | null;
+            global_long_ratio?: number | null;
+            global_short_ratio?: number | null;
+            btc_dominance_pct?: number | null;
+          };
+          count?: number;
+        }>("liquidity.json"),
+      ]);
+
+      const bvcPreview: LandingBvcPreview | null = bvc
+        ? {
+            catalog_total: bvc.coverage?.catalog_total ?? 38,
+            live_quotes: bvc.coverage?.live_quotes ?? 0,
+            usd_bcv: bvc.fx_reference?.usd_bcv ?? null,
+            usdt_p2p_mid: bvc.fx_reference?.usdt_p2p_mid ?? null,
+            turnover_usd_bcv: bvc.market_summary?.turnover_usd_bcv ?? null,
+            sample_stocks: (bvc.stocks || [])
+              .filter((s) => s.price_ves !== null)
+              .slice()
+              .sort((a, b) => (b.turnover_usd_bcv || 0) - (a.turnover_usd_bcv || 0))
+              .slice(0, 2),
+          }
+        : null;
+
+      const liquidityPreview: LandingLiquidityPreview | null = liq?.market_context
+        ? {
+            tracked_open_interest_usd: liq.market_context.tracked_open_interest_usd ?? null,
+            tracked_volume_24h_usd: liq.market_context.tracked_volume_24h_usd ?? null,
+            fear_greed_index: liq.market_context.fear_greed_index ?? null,
+            global_long_ratio: liq.market_context.global_long_ratio ?? null,
+            global_short_ratio: liq.market_context.global_short_ratio ?? null,
+            btc_dominance_pct: liq.market_context.btc_dominance_pct ?? null,
+            assets_count: liq.count ?? 4,
+          }
+        : null;
+
+      const nonce = generateCspNonce();
+      // Fresh per-request CSP nonce requires non-shared caching for HTML
+      c.header("Cache-Control", "private, no-store");
+      applySecurityHeaders(c, { isHtml: true, nonce });
       return c.html(
         renderLandingHtml({
           origin,
           cfg,
+          nonce,
           updatedAtUtc: fx?.updated_at_utc ?? null,
           countries: Array.isArray(fx?.countries) ? fx.countries : [],
+          bvcPreview,
+          liquidityPreview,
         })
       );
     }
@@ -420,7 +542,7 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     return c.json({
       name: "latam-x402",
-      version: "1.6.0",
+      version: "1.7.0",
       description:
         "LatAm FX Evidence & Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, and Polymarket) monetized via x402 USDC on Base & Solana or Prepaid API Keys.",
       protocol: "x402-v2",
@@ -547,7 +669,7 @@ export function createApp() {
     return c.json({
       status: "ok",
       service: "latam-x402",
-      version: "1.6.0",
+      version: "1.7.0",
       now_utc: new Date(nowMs).toISOString(),
       x402: {
         network: cfg.network,
@@ -632,6 +754,19 @@ export function createApp() {
   // Endpoint gratuito para verificar estado de una Prepaid API Key (sin consumir cuota)
   app.get("/api/key/status", (c) => {
     c.header("Cache-Control", "no-store");
+    const clientIp = getClientIp((name) => c.req.header(name));
+    const rlBefore = checkFailedAuthRateLimit(clientIp);
+    if (rlBefore.blocked) {
+      c.header("Retry-After", String(rlBefore.retryAfterSec));
+      return c.json(
+        {
+          valid: false,
+          reason: "rate_limited",
+          retry_after_seconds: rlBefore.retryAfterSec,
+        },
+        429
+      );
+    }
     const rawKey = extractApiKey((name) => c.req.header(name));
     if (!rawKey) {
       return c.json(
@@ -645,6 +780,10 @@ export function createApp() {
     }
     const check = validatePrepaidApiKey(rawKey);
     if (!check.valid) {
+      const rlAfter = recordFailedAuthAttempt(clientIp);
+      if (rlAfter.blocked) {
+        c.header("Retry-After", String(rlAfter.retryAfterSec));
+      }
       return c.json(
         {
           valid: false,
@@ -682,7 +821,7 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300");
     return c.json({
       name: "latam-x402-mcp",
-      version: "1.6.0",
+      version: "1.7.0",
       transport: "streamable-http",
       endpoint: `${origin}/api/mcp`,
       auth_modes: ["free-tools", "prepaid-api-key (X-API-Key)", "x402-v2 (PAYMENT-SIGNATURE)"],
@@ -711,7 +850,7 @@ export function createApp() {
                 apiBaseUrl: origin,
                 paymentSignatureHeader: paymentSig,
                 apiKey,
-                userAgent: "latam-x402-internal-mcp/1.6.0",
+                userAgent: "latam-x402-internal-mcp/1.7.0",
               });
               await trackMcpRpcInteraction({
                 method: String(item?.method || ""),
@@ -733,7 +872,7 @@ export function createApp() {
         apiBaseUrl: origin,
         paymentSignatureHeader: paymentSig,
         apiKey,
-        userAgent: "latam-x402-internal-mcp/1.6.0",
+        userAgent: "latam-x402-internal-mcp/1.7.0",
       });
       await trackMcpRpcInteraction({
         method: String(body?.method || ""),
