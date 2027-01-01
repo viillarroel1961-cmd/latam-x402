@@ -40,7 +40,10 @@ export interface InteractionEvent {
   detail: string;
 }
 
+const INTERNAL_MCP_UA_MARKER = "latam-x402-internal-mcp";
+
 const PROBE_UA_PATTERNS = [
+  // v1.5.0 base
   "lumiere-paycheck-prober",
   "botsrated-probe",
   "x402-observer",
@@ -55,12 +58,100 @@ const PROBE_UA_PATTERNS = [
   "no payment is ever sent",
   "latam-x402-verify",
   "latam-x402-v1",
+  INTERNAL_MCP_UA_MARKER,
+  // v1.5.1: indexers, directories, observatories & health bots seen in Interacciones
+  "p0-catalog",
+  "x402-bazaar-rank",
+  "unpaid 402",
+  "unpaid quote",
+  "agent-tools.cloud",
+  "brickbluebot",
+  "agentprobe",
+  "agents-trust-probe",
+  "x402-router-crawler",
+  "logicnodes-observatory",
+  "payapi-healthcheck",
+  "sealkeeperbot",
+  "boternitybot",
+  "x402-healthbot",
+  "x402-watch",
+  "x402-conformance-check",
+  "verantis-verifier",
+  "agentvalcon-collector",
+  "no payment is made",
+  "whatagentsbuy-probe",
+  "agenstrybot",
+  "x402 census",
+  "serankingbacklinksbot",
+  "x402-directory-check",
+  "daisy-global-value-scout",
+  "x402-mpp-liveness",
+  "liveness probe",
+  "no payment sent",
+  "lumitrustprobe",
+  "agenteconomyreport",
+  "x402-collector",
+  "analoghubris-trustindex",
+  "no payment attached",
+  "agensus-probe",
+  "x402-seller-probe",
+  "payai-bazaar",
+  "agent402-index",
+  "keptvowbot",
+  "402explorer",
+  "tanod-referee",
+  "allow402-quote",
+  "fourohtwo-directory",
+  "agentalog-sonda",
+  "meta-externalagent",
+  "subpay.ai-payability-check",
+  "payability-check",
+  "x402lens-indexer",
+  "commonsquare-catalog",
+  "wagebazaarprobe",
+  "x402watch",
+  "aipaygenbot",
+  "preflight/",
+  "passive checks",
+  "one unpaid request",
+  // Generic unpaid scanner/healthcheck signatures
+  "crawler",
+  "healthcheck",
+  "health-check",
+  "health check",
+  "healthbot",
+  "liveness",
+  "trust-probe",
+  "trust-scan",
+  "trustindex",
+  "read-only",
+  "backlinks",
+  "directory-check",
+  "conformance-check",
 ];
 
-export function isKnownUnpaidProbe(userAgent: string): boolean {
-  const ua = (userAgent || "").toLowerCase();
+const CRON_NODE_MINUTES = new Set([6, 7, 35, 36, 37]);
+
+export function isInternalMcpRequest(userAgent: string): boolean {
+  return (userAgent || "").toLowerCase().includes(INTERNAL_MCP_UA_MARKER);
+}
+
+export function isKnownUnpaidProbe(
+  userAgent: string,
+  opts?: { country?: string; timestampUtc?: string }
+): boolean {
+  const ua = (userAgent || "").trim().toLowerCase();
   if (!ua) return false;
-  return PROBE_UA_PATTERNS.some((p) => ua.includes(p));
+  if (ua === "mozilla/5.0") return true;
+  if (PROBE_UA_PATTERNS.some((p) => ua.includes(p))) return true;
+  // Periodic external Node monitor hitting every 30m at :06/:07 and :35/:36/:37 from US
+  if (ua === "node" && (opts?.country || "").toUpperCase() === "US") {
+    const ts = opts?.timestampUtc ? new Date(opts.timestampUtc) : new Date();
+    if (!Number.isNaN(ts.getTime()) && CRON_NODE_MINUTES.has(ts.getUTCMinutes())) {
+      return true;
+    }
+  }
+  return false;
 }
 
 const runtimeStats = {
@@ -180,7 +271,13 @@ export function isInteractionsHookConfigured(): {
 
 export async function dispatchInteractionEvent(ev: InteractionEvent): Promise<void> {
   // Never filter real payment attempts/failures; filter known unpaid uptime/index probes
-  if (!ev.had_payment_header && isKnownUnpaidProbe(ev.user_agent)) {
+  if (
+    !ev.had_payment_header &&
+    isKnownUnpaidProbe(ev.user_agent, {
+      country: ev.country,
+      timestampUtc: ev.timestamp_utc,
+    })
+  ) {
     runtimeStats.probes_ignored += 1;
     return;
   }
@@ -347,6 +444,9 @@ export async function trackDemoInteraction(opts: {
   country: string;
   userAgent: string;
 }): Promise<void> {
+  if (isInternalMcpRequest(opts.userAgent)) {
+    return;
+  }
   runtimeStats.demo_calls += 1;
   const now = new Date();
   try {
@@ -491,6 +591,9 @@ export function createSalesTrackingMiddleware(cfg: X402RuntimeConfig): Middlewar
 
     // 1) Interacciones HTTP 402 o intentos de pago fallidos
     if (status === 402 || (status >= 400 && hadPaymentHeader)) {
+      if (!hadPaymentHeader && isInternalMcpRequest(userAgent)) {
+        return;
+      }
       const eventType: InteractionEventType = hadPaymentHeader
         ? "x402_payment_failed"
         : "x402_challenge";

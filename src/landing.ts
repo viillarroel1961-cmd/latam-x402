@@ -142,7 +142,7 @@ export function renderLandingHtml(opts: {
   <div class="wrap">
     <header>
       <div>
-        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.5.0</span></h1>
+        <h1>latam-x402 <span class="muted" style="font-size:1rem;font-weight:400">v1.5.1</span></h1>
         <p class="sub">Machine-readable <strong>LatAm FX Evidence</strong> (official vs. parallel vs. Binance USDT P2P spreads &amp; anomalies), <strong>Bolsa de Caracas</strong> in USD, and multi-exchange <strong>Crypto Liquidity</strong> — paid natively per call via <strong>x402 v2</strong> (${cfg.solanaPayTo ? "Base &amp; Solana USDC" : "Base USDC"}) or remote <strong>MCP</strong>. Zero API keys, zero sign-up.</p>
         <div class="badges">
           <span class="badge ok">● Live on ${cfg.solanaPayTo ? "Base + Solana Mainnet" : `Base Mainnet (${escapeHtml(cfg.network)})`}</span>

@@ -25,7 +25,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_api_health",
     description:
-      "Free health check for latam-x402 API. Returns live status, Base Mainnet x402 config, and UTC freshness timestamps of all 10 financial data feeds.",
+      "Free health check for latam-x402 API. Returns live status, Base & Solana Mainnet x402 config, and UTC freshness timestamps of all 8 financial data feeds.",
     inputSchema: { type: "object", properties: {} },
     annotations: {
       title: "API Health & Feed Freshness (Free)",
@@ -64,7 +64,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_bcv_fx",
     description:
-      "Paid ($0.005 USDC via x402 Base). Venezuela BCV official USD/EUR rates, Binance P2P USDT/VES mid-price, real-time spread %, and rolling daily history.",
+      "Paid ($0.005 USDC via x402 Base/Solana). Venezuela BCV official USD/EUR rates, Binance P2P USDT/VES mid-price, real-time spread %, and rolling daily history.",
     inputSchema: {
       type: "object",
       properties: {
@@ -82,7 +82,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_latam_fx",
     description:
-      "Paid ($0.01 USDC via x402 Base). Official FX vs parallel/MEP/CCL vs Binance USDT P2P/Spot spreads, auditable evidence & 30d rolling history across 8 LatAm countries (VE, AR, CO, BR, MX, CL, PE, BO).",
+      "Paid ($0.01 USDC via x402 Base/Solana). Official FX vs parallel/MEP/CCL vs Binance USDT P2P/Spot spreads, auditable evidence & 30d rolling history across 8 LatAm countries (VE, AR, CO, BR, MX, CL, PE, BO).",
     inputSchema: {
       type: "object",
       properties: {
@@ -104,7 +104,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_latam_fx_anomalies",
     description:
-      "Paid ($0.01 USDC via x402 Base). Ranked LatAm FX spread anomaly radar across 8 countries with severity scores (normal/elevated/high/extreme), daily spread jumps, reasons & auditable source evidence.",
+      "Paid ($0.01 USDC via x402 Base/Solana). Ranked LatAm FX spread anomaly radar across 8 countries with severity scores (normal/elevated/high/extreme), daily spread jumps, reasons & auditable source evidence.",
     inputSchema: {
       type: "object",
       properties: {
@@ -131,7 +131,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_bvc_equities",
     description:
-      "Paid ($0.01 USDC via x402 Base). Bolsa de Valores de Caracas (BVC) 38 Venezuelan equities cross-valued in VES, USD (BCV), and USD (USDT P2P), plus daily turnover.",
+      "Paid ($0.01 USDC via x402 Base/Solana). Bolsa de Valores de Caracas (BVC) 38 Venezuelan equities cross-valued in VES, USD (BCV), and USD (USDT P2P), plus daily turnover.",
     inputSchema: {
       type: "object",
       properties: {
@@ -152,7 +152,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_bvc_ticker",
     description:
-      "Paid ($0.01 USDC via x402 Base). Single Bolsa de Valores de Caracas equity quote (e.g. BVCC, BNC, BPV, BVL, MVZ.A, RST, TDV.D) in VES, USD BCV, and USD P2P.",
+      "Paid ($0.01 USDC via x402 Base/Solana). Single Bolsa de Valores de Caracas equity quote (e.g. BVCC, BNC, BPV, BVL, MVZ.A, RST, TDV.D) in VES, USD BCV, and USD P2P.",
     inputSchema: {
       type: "object",
       properties: {
@@ -171,7 +171,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_crypto_market",
     description:
-      "Paid ($0.005 USDC via x402 Base). Global crypto spot 24h prices, range, USD volume, and perpetual funding rates for 12 major assets (BTC, ETH, SOL, BNB, PAXG...).",
+      "Paid ($0.005 USDC via x402 Base/Solana). Global crypto spot 24h prices, range, USD volume, and perpetual funding rates for 12 major assets (BTC, ETH, SOL, BNB, PAXG...).",
     inputSchema: {
       type: "object",
       properties: {
@@ -189,7 +189,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_crypto_signals",
     description:
-      "Paid ($0.005 USDC via x402 Base). Pre-computed crypto technical indicators: RSI(14) 4h & 1d, EMA 20/50/200, ATR%, 20d support/resistance, trend, and funding extremes.",
+      "Paid ($0.005 USDC via x402 Base/Solana). Pre-computed crypto technical indicators: RSI(14) 4h & 1d, EMA 20/50/200, ATR%, 20d support/resistance, trend, and funding extremes.",
     inputSchema: {
       type: "object",
       properties: {
@@ -212,7 +212,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   {
     name: "get_crypto_liquidity",
     description:
-      "Paid ($0.01 USDC via x402 Base). Multi-exchange crypto derivatives liquidity: aggregated liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), Open Interest, funding, L/S ratios & squeeze risk signals.",
+      "Paid ($0.01 USDC via x402 Base/Solana). Multi-exchange crypto derivatives liquidity: aggregated liquidation magnet clusters (Binance, Bybit, OKX, Hyperliquid), Open Interest, funding, L/S ratios & squeeze risk signals.",
     inputSchema: {
       type: "object",
       properties: {
@@ -343,6 +343,7 @@ export interface McpExecutionOptions {
   apiBaseUrl?: string;
   buyerPrivateKey?: string;
   paymentSignatureHeader?: string;
+  userAgent?: string;
 }
 
 export async function callLatamX402Tool(
@@ -360,7 +361,11 @@ export async function callLatamX402Tool(
   }
 
   try {
-    const initialHeaders: Record<string, string> = { Accept: "application/json" };
+    const ua = opts.userAgent || "latam-x402-mcp-stdio/1.5.1";
+    const initialHeaders: Record<string, string> = {
+      Accept: "application/json",
+      "User-Agent": ua,
+    };
     if (opts.paymentSignatureHeader) {
       initialHeaders["PAYMENT-SIGNATURE"] = opts.paymentSignatureHeader;
     }
@@ -392,7 +397,7 @@ export async function callLatamX402Tool(
                 {
                   status: 402,
                   message:
-                    "This endpoint requires an x402 v2 Base USDC micropayment. Configure EVM_PRIVATE_KEY in your MCP client environment (or call the HTTP endpoint directly with an x402-enabled wallet).",
+                    "This endpoint requires an x402 v2 Base/Solana USDC micropayment. Configure EVM_PRIVATE_KEY in your MCP client environment (or call the HTTP endpoint directly with an x402-enabled wallet).",
                   endpoint: url,
                   paymentRequired: decodedPr,
                 },
@@ -413,7 +418,9 @@ export async function callLatamX402Tool(
       const payload = await httpClient.createPaymentPayload(paymentRequired);
       const payHeaders = httpClient.encodePaymentSignatureHeader(payload);
 
-      const res2 = await fetch(url, { headers: { Accept: "application/json", ...payHeaders } });
+      const res2 = await fetch(url, {
+        headers: { Accept: "application/json", "User-Agent": ua, ...payHeaders },
+      });
       const body2 = await res2.text();
       if (!res2.ok) {
         return {
@@ -481,7 +488,7 @@ export async function handleMcpJsonRpc(
         },
         serverInfo: {
           name: "latam-x402-mcp",
-          version: "1.5.0",
+          version: "1.5.1",
         },
       },
     };

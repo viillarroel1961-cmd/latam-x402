@@ -132,6 +132,29 @@ export function createApp() {
     ];
   };
 
+  // Rechazar placeholders literales (ej. /api/v1/bvc/{ticker}) antes de cobrar HTTP 402
+  app.use("/api/v1/bvc/:ticker", async (c, next) => {
+    let raw = c.req.param("ticker") || "";
+    try {
+      raw = decodeURIComponent(raw);
+    } catch {
+      // mantener valor original si el encoding es inválido
+    }
+    const cleaned = raw.trim();
+    if (!cleaned || /[{}<>:\s]/.test(cleaned) || cleaned.toUpperCase() === "TICKER") {
+      return c.json(
+        {
+          error: "Invalid BVC ticker placeholder",
+          received: cleaned,
+          hint: "Replace {ticker} with a real Caracas Stock Exchange symbol (e.g. /api/v1/bvc/BVCC, /api/v1/bvc/BNC, /api/v1/bvc/BPV, /api/v1/bvc/RST).",
+          catalog: "/api/v1/bvc",
+        },
+        400
+      );
+    }
+    await next();
+  });
+
   // Hook de registro de ventas (se ejecuta antes de paymentMiddleware para capturar
   // ruta exacta + query + tx_hash + buyer una vez liquidado el pago con HTTP 2xx)
   app.use("/api/v1/*", createSalesTrackingMiddleware(cfg));
@@ -371,7 +394,7 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     return c.json({
       name: "latam-x402",
-      version: "1.5.0",
+      version: "1.5.1",
       description:
         "LatAm FX Evidence & Market Data API (8-country LatAm FX/P2P & anomalies, Venezuela BCV & Bolsa de Caracas, Multi-exchange Crypto Liquidity & Signals, and Polymarket) monetized via x402 USDC on Base & Solana.",
       protocol: "x402-v2",
@@ -496,7 +519,7 @@ export function createApp() {
     return c.json({
       status: "ok",
       service: "latam-x402",
-      version: "1.5.0",
+      version: "1.5.1",
       now_utc: new Date(nowMs).toISOString(),
       x402: {
         network: cfg.network,
@@ -583,7 +606,7 @@ export function createApp() {
     c.header("Cache-Control", "public, s-maxage=300");
     return c.json({
       name: "latam-x402-mcp",
-      version: "1.5.0",
+      version: "1.5.1",
       transport: "streamable-http",
       endpoint: `${origin}/api/mcp`,
       toolsCount: MCP_TOOLS.length,
@@ -609,6 +632,7 @@ export function createApp() {
               const res = await handleMcpJsonRpc(item, {
                 apiBaseUrl: origin,
                 paymentSignatureHeader: paymentSig,
+                userAgent: "latam-x402-internal-mcp/1.5.1",
               });
               await trackMcpRpcInteraction({
                 method: String(item?.method || ""),
@@ -629,6 +653,7 @@ export function createApp() {
       const res = await handleMcpJsonRpc(body, {
         apiBaseUrl: origin,
         paymentSignatureHeader: paymentSig,
+        userAgent: "latam-x402-internal-mcp/1.5.1",
       });
       await trackMcpRpcInteraction({
         method: String(body?.method || ""),
