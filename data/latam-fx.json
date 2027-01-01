@@ -1,6 +1,6 @@
 {
   "market": "LATAM_FX_P2P",
-  "updated_at_utc": "2027-01-01T06:49:21.896Z",
+  "updated_at_utc": "2027-01-01T16:40:04.998Z",
   "sources": [
     "open.er-api.com",
     "dolarapi.com/ar",
@@ -13,9 +13,9 @@
     "highest_spread_country": {
       "code": "VE",
       "country": "Venezuela",
-      "spread_vs_official_pct": 17.76,
+      "spread_vs_official_pct": 18.34,
       "anomaly_level": "extreme",
-      "anomaly_score": 72
+      "anomaly_score": 80
     },
     "alert_count": 4,
     "thresholds": {
@@ -30,22 +30,22 @@
       "country": "Venezuela",
       "currency": "VES",
       "official_usd": 950.6469,
-      "parallel_usd": 1116.1495,
-      "usdt_p2p_buy": 1120,
-      "usdt_p2p_sell": 1119,
-      "usdt_p2p_mid": 1119.5,
+      "parallel_usd": 1120.5983,
+      "usdt_p2p_buy": 1124,
+      "usdt_p2p_sell": 1126.001,
+      "usdt_p2p_mid": 1125.0005,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 17.76,
-      "spread_change_24h_pp": -0.03,
+      "spread_vs_official_pct": 18.34,
+      "spread_change_24h_pp": 0.55,
       "anomaly_level": "extreme",
-      "anomaly_score": 72,
+      "anomaly_score": 80,
       "anomaly_reasons": [
         "spread_above_15pct",
         "parallel_market_divergence"
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "bcv.org.ve / ve.dolarapi.com",
@@ -60,20 +60,20 @@
       "currency": "ARS",
       "official_usd": 1655,
       "parallel_usd": 1715,
-      "usdt_p2p_buy": 1769.95,
-      "usdt_p2p_sell": 1762.02,
-      "usdt_p2p_mid": 1765.985,
+      "usdt_p2p_buy": 1763.9,
+      "usdt_p2p_sell": 1757.55,
+      "usdt_p2p_mid": 1760.725,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 6.71,
-      "spread_change_24h_pp": 0.04,
+      "spread_vs_official_pct": 6.39,
+      "spread_change_24h_pp": -0.28,
       "anomaly_level": "elevated",
-      "anomaly_score": 24,
+      "anomaly_score": 25,
       "anomaly_reasons": [
         "spread_above_3pct"
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "dolarapi.com/v1/dolares",
@@ -83,7 +83,7 @@
       },
       "mep_usd": 1667.5,
       "ccl_usd": 1750.6,
-      "cripto_usd": 1768.75
+      "cripto_usd": 1766
     },
     {
       "code": "CO",
@@ -91,12 +91,12 @@
       "currency": "COP",
       "official_usd": 3464.5765,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3432.99,
-      "usdt_p2p_sell": 3418.5,
-      "usdt_p2p_mid": 3425.745,
+      "usdt_p2p_buy": 3436.24,
+      "usdt_p2p_sell": 3412,
+      "usdt_p2p_mid": 3424.12,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": -1.12,
-      "spread_change_24h_pp": -1.59,
+      "spread_vs_official_pct": -1.17,
+      "spread_change_24h_pp": -1.64,
       "anomaly_level": "elevated",
       "anomaly_score": 20,
       "anomaly_reasons": [
@@ -104,7 +104,7 @@
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -119,18 +119,18 @@
       "currency": "BRL",
       "official_usd": 5.7172,
       "parallel_usd": null,
-      "usdt_p2p_buy": 5.7526,
-      "usdt_p2p_sell": 5.7525,
-      "usdt_p2p_mid": 5.7526,
+      "usdt_p2p_buy": 5.7477,
+      "usdt_p2p_sell": 5.7476,
+      "usdt_p2p_mid": 5.7477,
       "usdt_rate_source": "binance-spot-usdtbrl",
-      "spread_vs_official_pct": 0.62,
-      "spread_change_24h_pp": -0.75,
+      "spread_vs_official_pct": 0.53,
+      "spread_change_24h_pp": -0.84,
       "anomaly_level": "normal",
       "anomaly_score": 10,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -145,18 +145,18 @@
       "currency": "MXN",
       "official_usd": 20.0213,
       "parallel_usd": null,
-      "usdt_p2p_buy": 20.29,
-      "usdt_p2p_sell": 20.02,
-      "usdt_p2p_mid": 20.155,
+      "usdt_p2p_buy": 20.16,
+      "usdt_p2p_sell": 20.04,
+      "usdt_p2p_mid": 20.1,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 0.67,
-      "spread_change_24h_pp": 0.02,
+      "spread_vs_official_pct": 0.39,
+      "spread_change_24h_pp": -0.26,
       "anomaly_level": "normal",
-      "anomaly_score": 3,
+      "anomaly_score": 4,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -171,20 +171,20 @@
       "currency": "CLP",
       "official_usd": 1023.6682,
       "parallel_usd": null,
-      "usdt_p2p_buy": 1070.99,
-      "usdt_p2p_sell": 1057.5,
-      "usdt_p2p_mid": 1064.245,
+      "usdt_p2p_buy": 1064.29,
+      "usdt_p2p_sell": 1058.78,
+      "usdt_p2p_mid": 1061.535,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 3.96,
-      "spread_change_24h_pp": 0.16,
+      "spread_vs_official_pct": 3.7,
+      "spread_change_24h_pp": -0.1,
       "anomaly_level": "elevated",
-      "anomaly_score": 15,
+      "anomaly_score": 14,
       "anomaly_reasons": [
         "spread_above_3pct"
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -199,18 +199,18 @@
       "currency": "PEN",
       "official_usd": 3.5027,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3.515,
-      "usdt_p2p_sell": 3.49,
-      "usdt_p2p_mid": 3.5025,
+      "usdt_p2p_buy": 3.514,
+      "usdt_p2p_sell": 3.5,
+      "usdt_p2p_mid": 3.507,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": -0.01,
-      "spread_change_24h_pp": -0.1,
+      "spread_vs_official_pct": 0.12,
+      "spread_change_24h_pp": 0.03,
       "anomaly_level": "normal",
       "anomaly_score": 1,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
@@ -223,20 +223,20 @@
       "code": "BO",
       "country": "Bolivia",
       "currency": "BOB",
-      "official_usd": 11.86,
-      "parallel_usd": 12,
-      "usdt_p2p_buy": 12,
-      "usdt_p2p_sell": 11.94,
-      "usdt_p2p_mid": 11.97,
+      "official_usd": 11.9,
+      "parallel_usd": 12.02,
+      "usdt_p2p_buy": 12.02,
+      "usdt_p2p_sell": 11.97,
+      "usdt_p2p_mid": 11.995,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 0.93,
-      "spread_change_24h_pp": -0.17,
+      "spread_vs_official_pct": 0.8,
+      "spread_change_24h_pp": -0.3,
       "anomaly_level": "normal",
-      "anomaly_score": 5,
+      "anomaly_score": 6,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T06:49:21.896Z",
+        "observed_at_utc": "2027-01-01T16:40:04.998Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "bo.dolarapi.com/v1/dolares",
@@ -275,8 +275,8 @@
       {
         "date": "2027-01-01",
         "official_usd": 950.6469,
-        "usdt_p2p_mid": 1119.5,
-        "spread_vs_official_pct": 17.76
+        "usdt_p2p_mid": 1125.0005,
+        "spread_vs_official_pct": 18.34
       }
     ],
     "AR": [
@@ -307,8 +307,8 @@
       {
         "date": "2027-01-01",
         "official_usd": 1655,
-        "usdt_p2p_mid": 1765.985,
-        "spread_vs_official_pct": 6.71
+        "usdt_p2p_mid": 1760.725,
+        "spread_vs_official_pct": 6.39
       }
     ],
     "CO": [
@@ -339,8 +339,8 @@
       {
         "date": "2027-01-01",
         "official_usd": 3464.5765,
-        "usdt_p2p_mid": 3425.745,
-        "spread_vs_official_pct": -1.12
+        "usdt_p2p_mid": 3424.12,
+        "spread_vs_official_pct": -1.17
       }
     ],
     "BR": [
@@ -371,8 +371,8 @@
       {
         "date": "2027-01-01",
         "official_usd": 5.7172,
-        "usdt_p2p_mid": 5.7526,
-        "spread_vs_official_pct": 0.62
+        "usdt_p2p_mid": 5.7477,
+        "spread_vs_official_pct": 0.53
       }
     ],
     "MX": [
@@ -403,8 +403,8 @@
       {
         "date": "2027-01-01",
         "official_usd": 20.0213,
-        "usdt_p2p_mid": 20.155,
-        "spread_vs_official_pct": 0.67
+        "usdt_p2p_mid": 20.1,
+        "spread_vs_official_pct": 0.39
       }
     ],
     "CL": [
@@ -435,8 +435,8 @@
       {
         "date": "2027-01-01",
         "official_usd": 1023.6682,
-        "usdt_p2p_mid": 1064.245,
-        "spread_vs_official_pct": 3.96
+        "usdt_p2p_mid": 1061.535,
+        "spread_vs_official_pct": 3.7
       }
     ],
     "PE": [
@@ -467,8 +467,8 @@
       {
         "date": "2027-01-01",
         "official_usd": 3.5027,
-        "usdt_p2p_mid": 3.5025,
-        "spread_vs_official_pct": -0.01
+        "usdt_p2p_mid": 3.507,
+        "spread_vs_official_pct": 0.12
       }
     ],
     "BO": [
@@ -498,9 +498,9 @@
       },
       {
         "date": "2027-01-01",
-        "official_usd": 11.86,
-        "usdt_p2p_mid": 11.97,
-        "spread_vs_official_pct": 0.93
+        "official_usd": 11.9,
+        "usdt_p2p_mid": 11.995,
+        "spread_vs_official_pct": 0.8
       }
     ]
   }
