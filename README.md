@@ -1,69 +1,118 @@
-# latam-x402
+# latam-x402 — LatAm FX Evidence, BVC & Crypto Liquidity API
 
-Unified **LatAm FX Evidence & Market Data API** monetized natively with **[x402](https://x402.org) v2** (**USDC on Base & Solana** via **PayAI** facilitator — zero sign-up, instant autonomous settlement) **and Prepaid API Keys (`X-API-Key`)** for teams and MCP clients without an x402 wallet.
+**Live Portal & Interactive Simulator:** [https://latam-x402.vercel.app](https://latam-x402.vercel.app)
 
-## Why latam-x402?
-Financial data across Venezuela, LatAm FX/P2P spreads, Caracas equities, and Crypto derivatives normally lives fragmented across incompatible portals. **latam-x402** unifies and cross-values all of them in clean, timestamped JSON with auditable evidence:
+**latam-x402** is a production market-intelligence API and self-hosted **Remote MCP** server built for fintechs, remittance & treasury teams, quantitative bots, and autonomous AI agents.
 
-- **LatAm FX & Anomaly Radar (`/api/v1/latam-fx`, `/api/v1/latam-fx/anomalies`)** — Official FX vs. parallel/MEP/CCL vs. Binance USDT P2P/Spot spreads, anomaly scores, and 30d history across 8 countries (`VE`, `AR`, `CO`, `BR`, `MX`, `CL`, `PE`, `BO`).
-- **BCV & Venezuela FX (`/api/v1/bcv`)** — Official BCV USD & EUR rates, Binance P2P USDT/VES mid-price, real-time spread %, and rolling daily history.
-- **Bolsa de Valores de Caracas (`/api/v1/bvc`, `/api/v1/bvc/:ticker`)** — 38 BVC issuers normalized in **VES**, **USD (BCV)**, and **USD (USDT P2P)**.
-- **Crypto Liquidity & Signals (`/api/v1/liquidity`, `/api/v1/crypto/signals`, `/api/v1/crypto`)** — Multi-exchange Open Interest, funding, L/S ratios, liquidation magnet clusters, and pre-computed RSI/EMA/ATR indicators.
-- **Polymarket & Unified Ecosystem (`/api/v1/predictions`, `/api/v1/ecosystem`)** — Top liquid prediction markets and an all-in-one cross-market snapshot.
+Instead of maintaining fragile scrapers across fragmented Latin American portals, consume normalized, timestamped JSON with auditable provenance — accessible via **Prepaid API Keys (`X-API-Key`)**, autonomous **x402 v2** micropayments (**Base & Solana USDC** via PayAI), or **Remote MCP** (`/api/mcp`).
 
-## Pricing (Base USDC via x402)
+---
 
-| Endpoint | Price | Description |
-|---|---|---|
-| `GET /` | Free | Interactive HTML landing with live LatAm FX preview (`?format=json` for raw JSON) |
-| `GET /api/health` | Free | Live status, feed freshness (`age_seconds`, `stale`) & runtime stats |
-| `GET /api/demo/latam-fx` | Free | Live free sample: VE & AR official FX vs Binance USDT P2P, spread & anomaly score |
-| `GET /api/demo/bcv` | Free | Live free sample: Venezuela BCV USD/EUR + USDT P2P snapshot (no history) |
-| `GET /api/docs` / `/api/openapi.json` | Free | OpenAPI 3.1 + x402 discovery manifest + API Key auth spec |
-| `GET /api/key/status` | Free | Verify a Prepaid API Key (`X-API-Key`) without consuming quota |
-| `GET /api/v1/latam-fx` | `$0.01` | 8 LatAm countries official vs parallel/MEP/CCL vs Binance USDT P2P/Spot + evidence & 30d history (`?country=AR`) |
-| `GET /api/v1/latam-fx/anomalies` | `$0.01` | Ranked LatAm FX spread anomalies, severity scores & daily spread jumps (`?minLevel=elevated`) |
-| `GET /api/v1/bcv` | `$0.005` | BCV USD/EUR + USDT P2P + spread + rolling daily history (`?days=30`) |
-| `GET /api/v1/bvc` | `$0.01` | Bolsa de Caracas in VES, USD BCV & USD P2P (`?onlyPriced=true`) |
-| `GET /api/v1/bvc/:ticker` | `$0.01` | Single BVC issuer (e.g. `BVCC`, `BNC`, `MVZ.A`, `RST`) |
-| `GET /api/v1/liquidity` | `$0.01` | Multi-exchange liquidation clusters (Binance, Bybit, OKX, Hyperliquid), OI, funding, L/S & squeeze risk (`?symbol=BTC`) |
-| `GET /api/v1/crypto` | `$0.005` | Global crypto spot 24h + funding (`?symbol=BTC`) |
-| `GET /api/v1/crypto/signals` | `$0.005` | Pre-computed RSI(14) 4h/1d, EMA 20/50/200, ATR%, 20d S/R, trend & funding (`?symbol=BTC`) |
-| `GET /api/v1/predictions` | `$0.005` | Most liquid Polymarket prediction markets (`?topic=crypto&limit=20`) |
-| `GET /api/v1/ecosystem` | `$0.015` | Full unified cross-market snapshot + LatAm ratios (`?sections=all`) |
+## Core Data Services
 
-## Prepaid API Key (No x402 Wallet Required)
-Any `/api/v1/*` endpoint and the self-hosted Remote MCP (`/api/mcp`) accept a prepaid key via `X-API-Key: <key>` or `Authorization: Bearer <key>` to bypass HTTP 402.
-- Verify a key free: `curl -s -H "X-API-Key: YOUR_KEY" https://latam-x402.vercel.app/api/key/status`
-- Request a trial or prepaid key (USDC/USDT on Base, Solana, or TRC20): `viillarroel1961@gmail.com`
+- **LatAm FX Evidence & Anomaly Radar (`/api/v1/latam-fx`, `/api/v1/latam-fx/anomalies`)**  
+  Official exchange rate vs. parallel/MEP/CCL vs. Binance USDT P2P/Spot spreads across **8 LatAm countries** (`VE`, `AR`, `CO`, `BR`, `MX`, `CL`, `PE`, `BO`), with 0–100 anomaly scoring, 24h spread jumps, auditable source provenance, and rolling 30-day history.
+- **Venezuela BCV & USDT P2P Spread (`/api/v1/bcv`)**  
+  Official Central Bank of Venezuela (BCV) USD & EUR rates paired with live Binance P2P USDT/VES mid-price, spread %, and rolling daily history (`?days=30..365`).
+- **Caracas Stock Exchange in USD (`/api/v1/bvc`, `/api/v1/bvc/:ticker`)**  
+  38 Bolsa de Valores de Caracas (BVC) equities normalized simultaneously in **VES**, **USD (BCV)**, and **USD (USDT P2P)**, plus daily turnover and volume.
+- **Multi-Exchange Crypto Liquidity & Technical Signals (`/api/v1/liquidity`, `/api/v1/crypto/signals`, `/api/v1/crypto`)**  
+  Aggregated Open Interest, funding, global Long/Short ratios, leverage liquidation magnet clusters (`100x`/`50x`/`25x`/`10x`), squeeze risk regimes, and pre-computed RSI(14), EMA 20/50/200, ATR%, and 20d S/R levels.
+- **Polymarket & Unified Ecosystem (`/api/v1/predictions`, `/api/v1/ecosystem`)**  
+  Top 40 liquid Polymarket prediction markets and an all-in-one cross-market JSON payload with LatAm ratios.
 
-## Documentation & Examples
-- Runnable Node.js examples (Treasury FX Guard, Remittance Quote, BVC + Crypto Research): [`examples/`](./examples/README.md)
-- Full API reference & real JSON response examples (ES): [`DOCS.md`](./DOCS.md)
-- MCP Server installation (Claude Desktop, Cursor, Cline, Windsurf): [`llms-install.md`](./llms-install.md)
-- Remote MCP endpoint (Streamable HTTP, self-hosted): `https://latam-x402.vercel.app/api/mcp`
-- Machine-readable OpenAPI 3.1: `https://latam-x402.vercel.app/openapi.json`
-- x402 discovery manifest: `https://latam-x402.vercel.app/.well-known/x402.json`
-- Agent Resource Directory: `https://latam-x402.vercel.app/.well-known/ard.json`
-- LLM index: `https://latam-x402.vercel.app/llms.txt`
-- Merchant page (x402scan / Poncho): `https://tryponcho.com/m/latam-x402.vercel.app`
+---
 
-## Local Development
+## Access Modes & Plans
 
+| Mode | Best For | Pricing | Highlights |
+|---|---|---|---|
+| **Pay-Per-Call (`x402 v2`)** | Autonomous AI agents & scripts | `$0.005` – `$0.015` USDC / call | Base & Solana Mainnet via PayAI. Zero sign-up, instant on-chain settlement. |
+| **Prepaid API Key (`X-API-Key`)** | Fintechs, apps & MCP users (no wallet) | **Free Trial** · `$15`–`$39`/mo | Unlocks all 10 `/api/v1/*` routes and all 13 Remote MCP tools. Payable in USDC/USDT (Base, Solana, TRC20). |
+| **Custom Feeds & Alerts** | Treasury desks & remittance platforms | Custom | Higher refresh frequency (5–15 min), Telegram/Webhook spread jump alerts, or additional LatAm corridors. |
+
+> **Request a Free Trial or Prepaid Key:** email `viillarroel1961@gmail.com` with subject `latam-x402 Prepaid API Key Request`.
+
+---
+
+## Quickstart (Try Live in 10 Seconds)
+
+### 1. Free Live Samples (No Key or Wallet Required)
 ```bash
-npm install
-npm run sync      # Fetches fresh snapshots into data/*.json
-npm run typecheck # Verifies TypeScript types
-npm run dev       # Starts server on http://localhost:3000
+# Live Venezuela & Argentina FX vs. Binance USDT P2P + anomaly score
+curl -s https://latam-x402.vercel.app/api/demo/latam-fx
+
+# Live Venezuela BCV USD/EUR + USDT P2P snapshot
+curl -s https://latam-x402.vercel.app/api/demo/bcv
 ```
 
-## Deploy to Vercel ($0)
+### 2. Authenticated Request via Prepaid API Key
+```bash
+# Verify your key without consuming quota (free)
+curl -s -H "X-API-Key: YOUR_KEY" https://latam-x402.vercel.app/api/key/status
 
-1. Push repo to GitHub (`viillarroel1961-cmd/latam-x402`).
-2. Import in Vercel and set Environment Variables:
-   - `PAY_TO_ADDRESS` = your MetaMask EVM address (`0x...`)
-   - `X402_NETWORK` = `eip155:84532` (Base Sepolia testnet first) → switch to `eip155:8453` (Base Mainnet) after testing
-   - `X402_FACILITATOR_URL` = `https://facilitator.payai.network`
-   - `DATA_REMOTE_BASE_URL` = `https://raw.githubusercontent.com/viillarroel1961-cmd/latam-x402/main/data`
-   - *(Optional sales tracking hook)* `SALES_SHEET_WEBHOOK_URL`, `SALES_SHEET_KEY`, `SALES_SHEET_ID` (Google Sheets via Apps Script) and/or `SALES_WEBHOOK_URL` (Discord or JSON webhook)
-3. Enable GitHub Actions workflow (`Sync Market Data`) so `data/*.json` refreshes every 2 hours automatically.
+# Fetch full 8-country LatAm FX anomaly radar
+curl -s -H "X-API-Key: YOUR_KEY" https://latam-x402.vercel.app/api/v1/latam-fx/anomalies
+```
+
+### 3. Connect via Remote MCP (Claude Desktop, Cursor, Windsurf)
+```json
+{
+  "mcpServers": {
+    "latam-x402": {
+      "url": "https://latam-x402.vercel.app/api/mcp",
+      "headers": {
+        "X-API-Key": "OPTIONAL_PREPAID_API_KEY"
+      }
+    }
+  }
+}
+```
+Includes **3 free tools** out of the box (`get_api_health`, `get_latam_fx_sample`, `get_bcv_sample`) + **10 paid tools** unlocked via `X-API-Key` or `x402`. Full MCP setup guide: [`llms-install.md`](./llms-install.md).
+
+### 4. Runnable Use-Case Examples (Node.js ≥20, Zero Dependencies)
+Ready-to-run scripts in [`examples/`](./examples/README.md):
+- [`examples/treasury-fx-guard.mjs`](./examples/treasury-fx-guard.mjs) — Evaluates USD→LatAm payouts (`APPROVE` / `MANUAL_REVIEW` / `BLOCK_AND_ESCALATE`) with implied USD FX gap.
+- [`examples/remittance-quote.mjs`](./examples/remittance-quote.mjs) — Auditable official vs. USDT P2P remittance quote calculator.
+- [`examples/research-bvc-crypto.mjs`](./examples/research-bvc-crypto.mjs) — Combined Caracas Stock Exchange + multi-exchange crypto liquidity briefing.
+
+---
+
+## Endpoints & x402 Pricing
+
+| Endpoint | Price (x402) | Description |
+|---|---|---|
+| `GET /` | Free | Interactive bilingual web portal & live Treasury/Remittance simulator (`?format=json` for raw JSON) |
+| `GET /api/health` | Free | Service health, auth status & UTC freshness timestamps across all 8 feeds |
+| `GET /api/demo/latam-fx` | Free | Live sample: VE & AR official FX vs. Binance USDT P2P, spread & anomaly score |
+| `GET /api/demo/bcv` | Free | Live sample: Venezuela BCV USD/EUR + USDT P2P snapshot |
+| `GET /api/key/status` | Free | Validate a Prepaid API Key (`X-API-Key` / `Bearer`) without consuming quota |
+| `GET /api/docs` / `/openapi.json` | Free | OpenAPI 3.1 specification + `x-x402` & `ApiKeyAuth` security schemes |
+| `GET /api/v1/latam-fx` | `$0.01` | 8 LatAm countries official vs. parallel vs. USDT P2P + evidence & 30d history (`?country=AR`) |
+| `GET /api/v1/latam-fx/anomalies` | `$0.01` | Ranked LatAm FX spread anomalies, severity scores & daily spread jumps (`?minLevel=elevated`) |
+| `GET /api/v1/bcv` | `$0.005` | BCV USD/EUR + USDT P2P + spread + rolling daily history (`?days=30`) |
+| `GET /api/v1/bvc` | `$0.01` | Bolsa de Caracas (38 equities) in VES, USD BCV & USD P2P (`?onlyPriced=true`) |
+| `GET /api/v1/bvc/:ticker` | `$0.01` | Single BVC equity quote (e.g. `BVCC`, `BNC`, `BPV`, `MVZ.A`, `RST`) |
+| `GET /api/v1/liquidity` | `$0.01` | Multi-exchange liquidation clusters, OI, funding, L/S & squeeze risk (`?symbol=BTC`) |
+| `GET /api/v1/crypto/signals` | `$0.005` | Pre-computed RSI(14) 4h/1d, EMA 20/50/200, ATR%, 20d S/R & trend (`?symbol=BTC`) |
+| `GET /api/v1/crypto` | `$0.005` | Global crypto spot 24h prices, volume & perpetual funding (`?symbol=BTC`) |
+| `GET /api/v1/predictions` | `$0.005` | Top 40 liquid Polymarket prediction markets (`?topic=crypto&limit=20`) |
+| `GET /api/v1/ecosystem` | `$0.015` | Unified cross-market snapshot + LatAm ratios (`?sections=all`) |
+
+---
+
+## Security & Provenance
+- **Non-Custodial Payments:** x402 payments settle directly on-chain (Base & Solana USDC) via PayAI; no user funds or private keys are held on the server.
+- **Hardened Authentication & HTTP:** Constant-time `SHA-256` API key verification (`timingSafeEqual`), per-key expiration, `HTTP 429` anti-bruteforce rate limiting, strict per-request nonce CSP, HSTS preload, and `X-Frame-Options: DENY`.
+- **Auditable Data:** Every feed carries UTC timestamps, source provenance, and methodology notes.
+
+## Machine Discovery & Reference
+- Interactive Portal: `https://latam-x402.vercel.app/`
+- Full API Reference (ES): [`DOCS.md`](./DOCS.md)
+- OpenAPI 3.1: `https://latam-x402.vercel.app/openapi.json`
+- x402 Discovery Manifest: `https://latam-x402.vercel.app/.well-known/x402.json`
+- Agent Resource Directory: `https://latam-x402.vercel.app/.well-known/ard.json`
+- LLM Index: `https://latam-x402.vercel.app/llms.txt`
+- Remote MCP (Streamable HTTP): `https://latam-x402.vercel.app/api/mcp`
+- Merchant Page (x402scan / Poncho): `https://tryponcho.com/m/latam-x402.vercel.app`
+- Commercial / Trial Key Inquiries: `viillarroel1961@gmail.com`
