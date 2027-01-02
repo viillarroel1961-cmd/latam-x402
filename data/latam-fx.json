@@ -1,6 +1,6 @@
 {
   "market": "LATAM_FX_P2P",
-  "updated_at_utc": "2027-01-01T23:34:17.966Z",
+  "updated_at_utc": "2027-01-02T06:05:17.884Z",
   "sources": [
     "open.er-api.com",
     "dolarapi.com/ar",
@@ -13,11 +13,11 @@
     "highest_spread_country": {
       "code": "VE",
       "country": "Venezuela",
-      "spread_vs_official_pct": 18.18,
+      "spread_vs_official_pct": 18.08,
       "anomaly_level": "extreme",
-      "anomaly_score": 78
+      "anomaly_score": 74
     },
-    "alert_count": 4,
+    "alert_count": 3,
     "thresholds": {
       "elevated": "abs(spread) >= 3% or 24h jump >= 1pp",
       "high": "abs(spread) >= 8% or 24h jump >= 2pp",
@@ -30,27 +30,27 @@
       "country": "Venezuela",
       "currency": "VES",
       "official_usd": 950.6469,
-      "parallel_usd": 1124.6813,
-      "usdt_p2p_buy": 1124,
-      "usdt_p2p_sell": 1123,
-      "usdt_p2p_mid": 1123.5,
+      "parallel_usd": 1119.2667,
+      "usdt_p2p_buy": 1123.99,
+      "usdt_p2p_sell": 1121,
+      "usdt_p2p_mid": 1122.495,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 18.18,
-      "spread_change_24h_pp": 0.39,
+      "spread_vs_official_pct": 18.08,
+      "spread_change_24h_pp": -0.1,
       "anomaly_level": "extreme",
-      "anomaly_score": 78,
+      "anomaly_score": 74,
       "anomaly_reasons": [
         "spread_above_15pct",
         "parallel_market_divergence"
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "bcv.org.ve / ve.dolarapi.com",
         "usdt_source": "binance-p2p",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       }
     },
@@ -60,56 +60,54 @@
       "currency": "ARS",
       "official_usd": 1655,
       "parallel_usd": 1715,
-      "usdt_p2p_buy": 1765,
-      "usdt_p2p_sell": 1760.15,
-      "usdt_p2p_mid": 1762.575,
+      "usdt_p2p_buy": 1768.9,
+      "usdt_p2p_sell": 1760.72,
+      "usdt_p2p_mid": 1764.81,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 6.5,
-      "spread_change_24h_pp": -0.17,
+      "spread_vs_official_pct": 6.64,
+      "spread_change_24h_pp": 0.14,
       "anomaly_level": "elevated",
-      "anomaly_score": 24,
+      "anomaly_score": 25,
       "anomaly_reasons": [
         "spread_above_3pct"
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "dolarapi.com/v1/dolares",
         "usdt_source": "binance-p2p",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       },
       "mep_usd": 1667.5,
       "ccl_usd": 1750.6,
-      "cripto_usd": 1765.99
+      "cripto_usd": 1765.54
     },
     {
       "code": "CO",
       "country": "Colombia",
       "currency": "COP",
-      "official_usd": 3464.5765,
+      "official_usd": 3460.7091,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3423.99,
-      "usdt_p2p_sell": 3418,
-      "usdt_p2p_mid": 3420.995,
+      "usdt_p2p_buy": 3443.72,
+      "usdt_p2p_sell": 3413,
+      "usdt_p2p_mid": 3428.36,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": -1.26,
-      "spread_change_24h_pp": -1.73,
-      "anomaly_level": "elevated",
-      "anomaly_score": 22,
-      "anomaly_reasons": [
-        "daily_spread_jump_gte_1pp"
-      ],
+      "spread_vs_official_pct": -0.93,
+      "spread_change_24h_pp": 0.33,
+      "anomaly_level": "normal",
+      "anomaly_score": 7,
+      "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
         "usdt_source": "binance-p2p",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       }
     },
@@ -117,25 +115,25 @@
       "code": "BR",
       "country": "Brazil",
       "currency": "BRL",
-      "official_usd": 5.7172,
+      "official_usd": 5.7174,
       "parallel_usd": null,
-      "usdt_p2p_buy": 5.7457,
-      "usdt_p2p_sell": 5.7456,
-      "usdt_p2p_mid": 5.7456,
+      "usdt_p2p_buy": 5.7431,
+      "usdt_p2p_sell": 5.743,
+      "usdt_p2p_mid": 5.7431,
       "usdt_rate_source": "binance-spot-usdtbrl",
-      "spread_vs_official_pct": 0.5,
-      "spread_change_24h_pp": -0.87,
+      "spread_vs_official_pct": 0.45,
+      "spread_change_24h_pp": -0.05,
       "anomaly_level": "normal",
-      "anomaly_score": 10,
+      "anomaly_score": 2,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
         "usdt_source": "binance-spot-usdtbrl",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       }
     },
@@ -143,25 +141,25 @@
       "code": "MX",
       "country": "Mexico",
       "currency": "MXN",
-      "official_usd": 20.0213,
+      "official_usd": 20.0284,
       "parallel_usd": null,
-      "usdt_p2p_buy": 20.13,
-      "usdt_p2p_sell": 20.04,
-      "usdt_p2p_mid": 20.085,
+      "usdt_p2p_buy": 20.26,
+      "usdt_p2p_sell": 20.11,
+      "usdt_p2p_mid": 20.185,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 0.32,
-      "spread_change_24h_pp": -0.33,
+      "spread_vs_official_pct": 0.78,
+      "spread_change_24h_pp": 0.46,
       "anomaly_level": "normal",
-      "anomaly_score": 4,
+      "anomaly_score": 7,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
         "usdt_source": "binance-p2p",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       }
     },
@@ -169,14 +167,14 @@
       "code": "CL",
       "country": "Chile",
       "currency": "CLP",
-      "official_usd": 1023.6682,
+      "official_usd": 1023.6141,
       "parallel_usd": null,
-      "usdt_p2p_buy": 1061.86,
-      "usdt_p2p_sell": 1060,
-      "usdt_p2p_mid": 1060.93,
+      "usdt_p2p_buy": 1065,
+      "usdt_p2p_sell": 1054,
+      "usdt_p2p_mid": 1059.5,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 3.64,
-      "spread_change_24h_pp": -0.16,
+      "spread_vs_official_pct": 3.51,
+      "spread_change_24h_pp": -0.13,
       "anomaly_level": "elevated",
       "anomaly_score": 14,
       "anomaly_reasons": [
@@ -184,12 +182,12 @@
       ],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
         "usdt_source": "binance-p2p",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       }
     },
@@ -197,25 +195,25 @@
       "code": "PE",
       "country": "Peru",
       "currency": "PEN",
-      "official_usd": 3.5027,
+      "official_usd": 3.5026,
       "parallel_usd": null,
-      "usdt_p2p_buy": 3.514,
-      "usdt_p2p_sell": 3.502,
+      "usdt_p2p_buy": 3.516,
+      "usdt_p2p_sell": 3.5,
       "usdt_p2p_mid": 3.508,
       "usdt_rate_source": "binance-p2p",
       "spread_vs_official_pct": 0.15,
-      "spread_change_24h_pp": 0.06,
+      "spread_change_24h_pp": 0,
       "anomaly_level": "normal",
       "anomaly_score": 1,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "open.er-api.com",
         "usdt_source": "binance-p2p",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       }
     },
@@ -225,23 +223,23 @@
       "currency": "BOB",
       "official_usd": 11.9,
       "parallel_usd": 12.02,
-      "usdt_p2p_buy": 12.01,
-      "usdt_p2p_sell": 11.97,
-      "usdt_p2p_mid": 11.99,
+      "usdt_p2p_buy": 12.03,
+      "usdt_p2p_sell": 11.98,
+      "usdt_p2p_mid": 12.005,
       "usdt_rate_source": "binance-p2p",
-      "spread_vs_official_pct": 0.76,
-      "spread_change_24h_pp": -0.34,
+      "spread_vs_official_pct": 0.88,
+      "spread_change_24h_pp": 0.12,
       "anomaly_level": "normal",
-      "anomaly_score": 6,
+      "anomaly_score": 4,
       "anomaly_reasons": [],
       "confidence": "high",
       "evidence": {
-        "observed_at_utc": "2027-01-01T23:34:17.966Z",
+        "observed_at_utc": "2027-01-02T06:05:17.884Z",
         "official_live": true,
         "usdt_live": true,
         "official_source": "bo.dolarapi.com/v1/dolares",
         "usdt_source": "binance-p2p",
-        "history_days": 5,
+        "history_days": 6,
         "methodology": "Median of top-5 Binance P2P BUY/SELL USDT ads (or Spot USDT/FIAT bookTicker fallback) compared against official FX rate."
       }
     }
@@ -277,6 +275,12 @@
         "official_usd": 950.6469,
         "usdt_p2p_mid": 1123.5,
         "spread_vs_official_pct": 18.18
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 950.6469,
+        "usdt_p2p_mid": 1122.495,
+        "spread_vs_official_pct": 18.08
       }
     ],
     "AR": [
@@ -309,6 +313,12 @@
         "official_usd": 1655,
         "usdt_p2p_mid": 1762.575,
         "spread_vs_official_pct": 6.5
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 1655,
+        "usdt_p2p_mid": 1764.81,
+        "spread_vs_official_pct": 6.64
       }
     ],
     "CO": [
@@ -341,6 +351,12 @@
         "official_usd": 3464.5765,
         "usdt_p2p_mid": 3420.995,
         "spread_vs_official_pct": -1.26
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 3460.7091,
+        "usdt_p2p_mid": 3428.36,
+        "spread_vs_official_pct": -0.93
       }
     ],
     "BR": [
@@ -373,6 +389,12 @@
         "official_usd": 5.7172,
         "usdt_p2p_mid": 5.7456,
         "spread_vs_official_pct": 0.5
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 5.7174,
+        "usdt_p2p_mid": 5.7431,
+        "spread_vs_official_pct": 0.45
       }
     ],
     "MX": [
@@ -405,6 +427,12 @@
         "official_usd": 20.0213,
         "usdt_p2p_mid": 20.085,
         "spread_vs_official_pct": 0.32
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 20.0284,
+        "usdt_p2p_mid": 20.185,
+        "spread_vs_official_pct": 0.78
       }
     ],
     "CL": [
@@ -437,6 +465,12 @@
         "official_usd": 1023.6682,
         "usdt_p2p_mid": 1060.93,
         "spread_vs_official_pct": 3.64
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 1023.6141,
+        "usdt_p2p_mid": 1059.5,
+        "spread_vs_official_pct": 3.51
       }
     ],
     "PE": [
@@ -467,6 +501,12 @@
       {
         "date": "2027-01-01",
         "official_usd": 3.5027,
+        "usdt_p2p_mid": 3.508,
+        "spread_vs_official_pct": 0.15
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 3.5026,
         "usdt_p2p_mid": 3.508,
         "spread_vs_official_pct": 0.15
       }
@@ -501,6 +541,12 @@
         "official_usd": 11.9,
         "usdt_p2p_mid": 11.99,
         "spread_vs_official_pct": 0.76
+      },
+      {
+        "date": "2027-01-02",
+        "official_usd": 11.9,
+        "usdt_p2p_mid": 12.005,
+        "spread_vs_official_pct": 0.88
       }
     ]
   }
